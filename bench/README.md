@@ -14,4 +14,4 @@ Red: the tests noticed, or it could not be built. The summary says which. Green:
 | [`assessment.py`](assessment.py#L114) | [rkendel1/boundry-review](https://github.com/rkendel1/boundry-review/blob/69da2d85f96199808243d30b8bfef9fcd3d7465d/src/boundry_review/assessment.py) | 114: Can a made-up quotation pass as evidence? |
 | [`DecisionRuntime.ts`](DecisionRuntime.ts#L188) | [rkendel1/browser-agent-runtime](https://github.com/rkendel1/browser-agent-runtime/blob/772198c85eac1a1b4c5b8067607ab0e770ea3473/src/runtime/DecisionRuntime.ts) | 188: 51% of what? |
 
-[How to do it in a fork](../questions/check.md#change-a-line-yourself)
+[How to do it in a fork](../evidence/check.md#change-a-line-yourself)

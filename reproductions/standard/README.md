@@ -10,3 +10,5 @@ npm ci && npm test
 ```
 
 It needs Node 24, on Linux or macOS.
+
+[What is still there after the process was killed?](../../evidence/crash.md) · [Can a permission be taken back while the work is going on?](../../evidence/revoke.md)

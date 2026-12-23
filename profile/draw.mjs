@@ -2,8 +2,8 @@
 // something was checked. Text in GitHub's voice uses the system's letters. Everything else is drawn as outlines.
 import { begin, defs, face, fit, measure, outline } from './type.mjs';
 export const THEMES = {
-  light: { page: '#ffffff', ink: '#1f2328', quiet: '#59636e', line: '#d1d9e0', g: ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329'], add: '#dafbe1', gutter: '#aceebb', hot: '#bc4c00', tip: '#25292e' },
-  dark: { page: '#0d1117', ink: '#f0f6fc', quiet: '#9198a1', line: '#3d444d', g: ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364'], add: '#12261e', gutter: '#1c4428', hot: '#f4a759', tip: '#3d444d' },
+  light: { page: '#ffffff', ink: '#1f2328', quiet: '#59636e', line: '#d1d9e0', g: ['#eff2f5', '#aceebb', '#4ac26b', '#2da44e', '#116329'], add: '#dafbe1', gutter: '#aceebb', hot: '#bc4c00', tip: '#25292e', brick: '#59636e', mortar: '#ffffff' },
+  dark: { page: '#0d1117', ink: '#f0f6fc', quiet: '#9198a1', line: '#3d444d', g: ['#151b23', '#033a16', '#196c2e', '#2ea043', '#56d364'], add: '#12261e', gutter: '#1c4428', hot: '#f4a759', tip: '#3d444d', brick: '#3d444d', mortar: '#f0f6fc' },
 };
 const UI = `-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif`;
 export const tight = face('sans', { wdth: 62, wght: 640 }), broad = face('sans', { wdth: 118, wght: 440 }), plain = face('sans', { wdth: 88, wght: 480 });

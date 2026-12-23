@@ -13,11 +13,13 @@ import { firstChange } from '../experiments/bench.mjs';
 import { hear, limit, LIMITS } from '../experiments/hear.mjs';
 import { counts, failing } from '../experiments/parse.mjs';
 import { clean, say } from '../experiments/record.mjs';
-import { plan, stretch } from '../profile/fall.mjs';
+import { MACHINERY, plan, stretch } from '../profile/fall.mjs';
+import { links } from '../profile/pages.mjs';
+import { COMMITS, NINE, QUESTIONS } from '../profile/questions.mjs';
 import { expected, resultOf } from '../profile/state.mjs';
 const { parse } = createRequire(new URL('../profile/package.json', import.meta.url))('yaml');
 const root = new URL('../', import.meta.url), text = (f) => readFileSync(new URL(f, root), 'utf8'), json = (f) => JSON.parse(text(f)), { experiments } = json('experiments/experiments.json'), X = Object.fromEntries(experiments.map((x) => [x.slug, x]));
-const PAGES = ['README.md', ...readdirSync(new URL('questions/', root)).map((f) => `questions/${f}`)], WRITTEN = [...PAGES, 'bench/README.md', 'reproductions/invoices/README.md'];
+const folder = (d) => readdirSync(new URL(d, root)).map((f) => d + f), PAGES = ['README.md', ...folder('questions/'), ...folder('evidence/')], WRITTEN = [...PAGES, 'bench/README.md', 'reproductions/invoices/README.md', 'reproductions/standard/README.md'];
 /** A result in which everything does what the page says. */
 const good = (slug) => ({ experiment: X[slug].id, commit: X[slug].commit, lines: X[slug].wrong.map((w) => w.line), at: '2026-12-21T05:00Z', written: { result: 'past', passed: 9, failed: 0, seconds: 1 }, wrong: X[slug].wrong.map((w) => ({ result: w.expect, passed: 8, failed: w.expect === 'past' ? 0 : 1, seconds: 1, ...(w.expect === 'past' ? {} : { by: ['a test'] }) })) });
 
@@ -88,26 +90,41 @@ test('every experiment on the page was run on GitHub, and every test that caught
 });
 test('the cent: 375.73 is right, 375.75 is the broken result, and both are in the table', () => {
   const rows = text('record/cells.csv').trim().split('\n').slice(1), k2 = rows.find((r) => r.startsWith('Orders,K2,')), r = resultOf(X.cent, json('record/runs.json')); assert.equal(k2, 'Orders,K2,changed,375.73,375.75,375,H2+I2+J2');
-  assert.deepEqual([rows.length, rows.filter((l) => l.split(',')[2] === 'changed').length], [r.written.measured[1], r.written.measured[1] - r.wrong[0].measured[0]]); assert.match(text('README.md'), /holds 375\.73\. With this line it comes to 375\.75/); assert.match(text('questions/cent.md'), /workbook has 375\.73, and the engine gets 375\.73/);
+  assert.deepEqual([rows.length, rows.filter((l) => l.split(',')[2] === 'changed').length], [r.written.measured[1], r.written.measured[1] - r.wrong[0].measured[0]]); const page = text('evidence/cent.md'); assert.match(page, /The workbook has 375\.73, and the engine gets 375\.73 as well/); assert.match(page, /the result is 375\.75\./);
 });
-test('every repository is on the wall once, lands on one question, and is listed there with its own numbers', () => {
-  const work = json('profile/work.json'), made = json('record/work.json').repositories, names = work.questions.flatMap((q) => Object.keys(q.repositories)), page = text('questions/work.md');
-  assert.equal(new Set(names).size, names.length); assert.deepEqual(Object.keys(made).sort(), [...names].sort()); assert.match(text('README.md'), new RegExp(`${names.length} public repositories`)); assert.ok(names.includes(work.questions[0].quote[0]));
-  for (const q of work.questions) { assert.ok(q.repositories[q.quote[0]], `${q.id}: the quotation is from one of its own`); assert.ok(text('README.md').includes(`fell-${q.id}-light-wide.svg`)); for (const [name, [started]] of Object.entries(q.repositories)) { assert.match(started, /^2026-(0[89]|1[0-2])-\d\d$/, name); assert.ok(made[name].last >= '2026-08', name); assert.match(page, new RegExp(`/${name}\\) .+ ${made[name].commits.toLocaleString('en-US')} commit`), name); assert.equal(page.split(`\n- [**${name}**](https://github.com/rkendel1/${name}) `).length - 1, 1, name); } }
-  for (const v of Object.values(made)) assert.equal(v.person + v.agent + v.other, v.commits);
+test('the profile asks before it names: no repository, and no count of commits, comes before or among the questions', () => {
+  const work = json('profile/work.json'), names = [...Object.keys(work.repositories), ...Object.keys(work.also), ...Object.keys(COMMITS)], readme = text('README.md'), shown = readme.replace(/\]\([^)]*\)|(?:href|src|srcset)="[^"]*"/g, '');
+  for (const n of names.filter((v) => v !== 'boundry')) assert.doesNotMatch(shown, new RegExp(`(?<![\\w-])${n}(?![\\w-])`), n);
+  assert.doesNotMatch(readme, /github\.com\/rkendel1\/(?!github-cover)/); let at = -1; for (const q of QUESTIONS) { const i = readme.indexOf(`<a href="questions/${q.id}.md">`); assert.ok(i > at, q.id); at = i; assert.ok(readme.includes(`alt="${q.question} ${q.finding}"`), q.id); }
+  for (const f of [...WRITTEN, 'record/uses.json', 'profile/work.json']) assert.doesNotMatch(text(f), /\d[\d,.]* (?:commits?\b|of [\d,.]+ commits)|2[,.]?424|3[,.]?992/i, f);
+});
+test('every question has its whole investigation, and every statement in it says what it is and what it does not show', () => {
+  for (const q of QUESTIONS) {
+    const page = text(`questions/${q.id}.md`); let at = 0; for (const h of ['<h1>', '> **The principle.**', '## What was tried', '## What failed, or changed the answer', '## What exists today', '## What stays private', '## Still open']) { const i = page.indexOf(h); assert.ok(i > at, `${q.id}: ${h}`); at = i; }
+    const items = [...(q.exists.code ?? []), ...(q.exists.copy ?? [])]; assert.ok(items.length >= 3 && q.tried.length >= 3 && q.open.length >= 2, q.id); assert.ok(new Set(JSON.stringify(q).match(/(?<=\]\()[\w-]+(?=:)/g)).size >= 2, `${q.id}: more than one project stands behind it`);
+    for (const [state, says, not] of items) { assert.match(state, /^(Implemented|Tested|Observed)$/); assert.match(says, /\]\(/, says); assert.ok(not && !/\.$/.test(not), says); assert.ok(page.includes(links(`- **${state}.** ${says}<br><sub>Does not show: ${not}.</sub>`, '../')), says); }
+    assert.ok(page.includes(q.private ? '**Private implementation.**' : 'Nothing private is needed'), q.id);
+  }
+});
+test('the nine tests are all there, each with what is missing, and none is called passed that is not', () => {
+  const page = text('questions/nine-tests.md'), readme = text('README.md'); assert.equal(NINE.length, 9); for (const [when, , state, shows, lacks] of NINE) { assert.ok(['shown', 'part', 'open'].includes(state)); assert.ok(shows && lacks); assert.ok(page.includes(`**${when} → `), when); assert.ok(readme.includes(when), when); if (state !== 'open') assert.match(shows, /\]\(/, when); }
+});
+test('every repository is on the list once, with its day', () => {
+  const work = json('profile/work.json'), names = Object.keys(work.repositories), page = text('evidence/repositories.md'); assert.deepEqual(Object.keys(json('record/uses.json')), names);
+  for (const [name, [day, says]] of [...Object.entries(work.repositories), ...Object.entries(work.also)]) { assert.match(day, /^2026-(0[89]|1[0-2])-\d\d$/, name); assert.ok(says.length <= 110, name); assert.equal(page.split(`[**${name}**](https://github.com/rkendel1/${name})`).length - 1, 1, name); }
+  for (const n of Object.keys(COMMITS)) assert.ok(work.repositories[n] ?? work.also[n], `${n} is used as evidence`);
 });
 test('a brick leaves one picture and enters the next at the same moment, speed and place', () => {
-  const work = json('profile/work.json'), made = json('record/work.json');
   for (const narrow of [false, true]) {
-    const P = plan(work, made, narrow), of = (b, from, to) => stretch(b, from, to), near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m}: ${a} ${b}`);
+    const P = plan(QUESTIONS, narrow), near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m}: ${a} ${b}`); assert.equal(new Set(P.bricks.map((b) => b.name)).size, MACHINERY.length);
     for (const b of P.bricks) {
-      assert.ok(b.x >= 0 && b.x + P.w <= P.W && b.lx >= P.left && b.lx + P.w <= P.W + 1, b.name); assert.ok(b.ly >= 0 && b.ly + P.h < P.strips[b.q].H, b.name);
-      let edge = P.hero - b.y; const wall = of(b, 0, edge); near(wall.ta, 0, b.name); for (const s of P.strips.slice(0, b.q)) { const m = of(b, s.top - b.y, s.top + s.H - b.y); near(m.ta, of(b, 0, edge).tb, `${b.name} enters ${s.id}`); edge = s.top + s.H - b.y; near(m.xb, of(b, 0, edge).xb, b.name); }
-      near(of(b, 0, P.strips[b.q].top + b.ly - b.y).tb, b.T, `${b.name} lands`);
+      assert.ok(b.x >= 0 && b.x + P.w <= P.W && b.lx >= 0 && b.lx + P.w <= P.W + 1, b.name); assert.ok(b.ly >= P.ground.head && b.ly + P.h <= P.ground.H, b.name);
+      let last = stretch(b, 0, P.hero - b.y); near(last.ta, 0, b.name); for (const s of [P.invite, ...P.strips]) { const m = stretch(b, s.top - b.y, s.top + s.H - b.y); near(m.ta, last.tb, `${b.name} enters ${s.id}`); near(m.xa, last.xb, `${b.name} enters ${s.id}`); last = m; }
+      near(P.invite.top, P.hero, 'the first strip'); near(P.ground.top, P.strips.at(-1).top + P.strips.at(-1).H, 'the ground'); near(stretch(b, 0, P.ground.top + b.ly - b.y).tb, b.T, `${b.name} lands`);
     }
-    assert.ok(P.end < 9, 'it is over in nine seconds');
+    assert.ok(P.landed < 6, 'it is over in six seconds');
   }
-  for (const f of readdirSync(new URL('assets/', root)).filter((n) => /^(wall|fell)/.test(n))) { const s = text(`assets/${f}`); assert.match(s, /prefers-reduced-motion:no-preference/, f); assert.doesNotMatch(s, /infinite/, f); }
+  for (const f of readdirSync(new URL('assets/', root)).filter((n) => !/^(cent|unsure)/.test(n))) { const s = text(`assets/${f}`); assert.match(s, /prefers-reduced-motion:no-preference/, f); assert.doesNotMatch(s, /infinite/, f); }
 });
 test('the bench holds exact copies, unless somebody is trying something', () => { for (const x of experiments.filter((e) => e.bench)) { const b = readFileSync(new URL(`bench/${x.bench}`, root)); assert.equal(createHash('sha256').update(b).digest('hex'), x.sha256, x.bench); assert.ok(b.toString().split('\n')[x.at - 1].includes(x.line)); } assert.deepEqual(firstChange('a\nb', 'a\nc'), { line: 2, was: 'b', now: 'c' }); });
 test('every link inside the repository leads somewhere, and every heading that is linked exists', () => {
@@ -118,12 +135,12 @@ test('every link inside the repository leads somewhere, and every heading that i
     if (/^L\d+$/.test(hash ?? '')) assert.ok(text(file).split('\n').length >= +hash.slice(1), `${f} → ${to}`);
   }
 });
-test('every page says what is implemented, tested, observed, reproduced and not established', () => { for (const f of PAGES.filter((p) => !/README|private|check|work/.test(p))) for (const w of ['Implemented', 'Tested', 'Observed', 'Independently reproduced', 'Not established']) assert.ok(text(f).includes(`| **${w}** |`), `${f}: ${w}`); });
+test('every page says what is implemented, tested, observed, reproduced and not established', () => { for (const f of folder('evidence/').filter((p) => !/private|check|repositories/.test(p))) for (const w of ['Implemented', 'Tested', 'Observed', 'Independently reproduced', 'Not established']) assert.ok(text(f).includes(`| **${w}** |`), `${f}: ${w}`); });
 test('links to code in other repositories always name a commit', () => { for (const f of WRITTEN) assert.doesNotMatch(text(f).replace(/github\.com\/rkendel1\/github-cover\/\S+/g, ''), /github\.com\/[\w.-]+\/[\w.-]+\/blob\/(?![0-9a-f]{40}\/)/, f); });
 test('no page holds an address or a key, and drawings load nothing', () => { for (const f of WRITTEN) assert.doesNotMatch(text(f), /[\w.]+@[\w-]+\.(?:com|dev|io)|gh[pos]_\w{20}|\bsk-\w{16}/, f); for (const f of readdirSync(new URL('assets/', root))) assert.doesNotMatch(text(`assets/${f}`), /<script|@import|href="http|url\(http|<foreignObject/, f); });
 test('the profile speaks in the first person only in sentences that Randy Kendel wrote', () => {
   const written = ["I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build systems that turn intent into working software.", 'Cross-examine me.'];
-  for (const f of WRITTEN) { let t = text(f); for (const w of [...written, ...json('profile/work.json').questions.flatMap((q) => Object.keys(q.repositories))]) t = t.replaceAll(w, ''); t = t.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/(?:href="|\()(?:#|https?:|\.\.?\/)[^)"\s]+/g, ''); assert.deepEqual(t.match(/.{0,40}\b(?:I|I['’](?:m|ve|d|ll)|me|my|mine|myself)\b.{0,40}/g), null, f); }
+  for (const f of WRITTEN) { let t = text(f); for (const w of [...written, ...Object.keys(json('profile/work.json').repositories)]) t = t.replaceAll(w, ''); t = t.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/(?:href="|\()(?:#|https?:|\.\.?\/)[^)"\s]+/g, ''); assert.deepEqual(t.match(/.{0,40}\b(?:I|I['’](?:m|ve|d|ll)|me|my|mine|myself)\b.{0,40}/g), null, f); }
 });
 
 // The visitor's path from issue to answer, against a stand-in for GitHub. On GitHub it can only run from the default branch.

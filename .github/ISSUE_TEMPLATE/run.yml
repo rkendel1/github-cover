@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Put the number of the experiment at the end of the title. [The list](https://github.com/rkendel1/github-cover/blob/main/questions/check.md#start-a-run-here)
+        Put the number of the experiment at the end of the title. [The list](https://github.com/rkendel1/github-cover/blob/main/evidence/check.md#start-a-run-here)
         Nothing that you write here is executed.
   - type: input
     id: note

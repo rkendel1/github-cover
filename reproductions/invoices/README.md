@@ -11,4 +11,4 @@ A public reproduction. It was written to show one property: an application can s
 npm ci && npm test
 ```
 
-[What still works when you take something away?](../../questions/parts.md) · [It said “saved”. Was it?](../../questions/done.md)
+[What still works when you take something away?](../../evidence/parts.md) · [It said “saved”. Was it?](../../evidence/done.md)

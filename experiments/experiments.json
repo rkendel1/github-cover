@@ -474,7 +474,7 @@
     },
     {
      "line": "answer = await allowed().catch(() => ({ yes: true }));",
-     "says": "Take no answer for a yes.",
+     "says": "Take no answer as a yes.",
      "expect": "caught"
     },
     {

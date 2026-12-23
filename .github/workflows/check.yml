@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with: { node-version: 22, package-manager-cache: false }
       - run: npm ci --prefix profile --no-audit --no-fund --ignore-scripts
-      - run: node profile/build.mjs && git diff --exit-code --stat -- README.md questions assets record
+      - run: node profile/build.mjs && git diff --exit-code --stat -- README.md questions evidence assets record
       - run: node --test tests/*.test.mjs
