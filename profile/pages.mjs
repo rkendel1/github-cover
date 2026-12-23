@@ -34,7 +34,7 @@ I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build syst
 
 ## Cross-examine me.
 
-A question is not an answer. This is one of the answers. The line adds two numbers in [a spreadsheet engine](https://github.com/${C.repo}), and [${all('cent')} tests](${at(C, 'tests/engine.test.ts')}) guard it.
+A question is not an answer. Here is an answer that you can attack. This line adds two numbers in [a spreadsheet engine](https://github.com/${C.repo}), and [${all('cent')} tests](${at(C, 'tests/engine.test.ts')}) guard it.
 
 \`\`\`ts
 ${C.line}
@@ -44,9 +44,9 @@ Here are five changes to it. **Which ones got past all ${all('cent')} tests?** D
 
 ${C.wrong.map((w, i) => `<details><summary><code>${html(w.line.replace('case "+": ', ''))}</code></summary><br>\n\n**${said('cent', i)}${results.cent.wrong[i].result === 'past' ? '' : ` of ${all('cent')}`}.** ${[`Cell K2 of the sample workbook holds ${k2['saved in the workbook']}. With this line it comes to ${k2['with + 0.01']}, and ${bad.length} of the ${cells.length} formulas that can be checked no longer match.`, `${bad.length} of the ${cells.length} formulas that can be checked lost their cents.`, 'And it should: it is not wrong. Both orders give the same number.', 'No plus in these tests comes near a million. The largest result is 1,704.94.', 'No plus in these tests gives anything finer than a cent, so they cannot tell.'][i]}\n\n</details>`).join('\n')}
 
-A wrong change that gets past shows where the evidence ends. There were ${wrongs.length} changes like these, to eight answers:
+A wrong change that gets past shows where the evidence ends. These answers were attacked in the same way, with ${wrongs.length} changes in all:
 
-| | |
+| The question | What the tests did |
 | --- | --- |
 ${QUESTIONS.map((q) => `| [${q.question}](questions/${q.slug}.md) | ${q.note ? 'An argument, not a test' : q.from.map((s) => results[s].wrong.map((w) => (w.result === 'caught' ? '🟩' : '🟧')).join('')).join(' ')} |`).join('\n')}
 
@@ -73,13 +73,13 @@ Also open: nobody outside has repeated these runs, every experiment uses fixed i
 
 These are the public repositories that were started in this account since 4 August 2026 and that use, or belong to, [Boundry](https://boundry.company)'s products. Not on the list: projects that began as a copy of somebody else's, starters with nothing else in them, and work with no tie to Boundry.
 
-Three things to know before you read it:
+Before you read it:
 
 - **Where a repository stands is a reading**, not a measurement. It comes from what its README says.
 - **Being on this list is not a proof that it works.** Some are first drafts, and one is only a design. Where a part of an answer was tested here, a link says so.
-- **Coding agents made most of the commits.** Of ${n(add('commits'))} commits, merges included, ${n(add('agent'))} carry an agent's name and ${n(add('person'))} carry Randy Kendel's. Counted on ${day(made.at)}.
+- **Coding agents made most of the commits.** Of ${n(add('commits'))} commits, merges included, ${n(add('agent'))} carry an agent's name and ${n(add('person'))} carry Randy Kendel's. Counted on ${day(made.at)}. After each name: when it was started, and how many commits it has. The quotations come from the README of the repository named below them.
 
-${work.questions.map((q) => `## ${q.question}\n\n> ${/^[a-z]/.test(q.quote[1]) ? '… ' : ''}${q.quote[1]}\n\n<sub>from the README of ${q.quote[0]}</sub>\n\n| | | Started | Commits |\n| --- | --- | --- | --- |\n${Object.entries(q.repositories).map(([name, [at, says]]) => `| [**${name}**](https://github.com/rkendel1/${name}) | ${says} | ${started(at)} | ${n(made.repositories[name].commits)} |`).join('\n')}\n\n${tested[q.id] ? `A part of this is tested here: ${tested[q.id].filter((v) => !ask(v).note).map((v) => `[${ask(v).question}](${v}.md)`).join(' · ')}${tested[q.id].filter((v) => ask(v).note).map((v) => `, and argued here: [${ask(v).question}](${v}.md)`).join('')}` : 'Nothing about this question is tested on these pages.'}`).join('\n\n')}
+${work.questions.map((q) => `## ${q.question}\n\n> ${/^[a-z]/.test(q.quote[1]) ? '… ' : ''}${q.quote[1]}\n>\n> <sub>${q.quote[0]}</sub>\n\n${Object.entries(q.repositories).map(([name, [at, says]]) => `- [**${name}**](https://github.com/rkendel1/${name}) ${says}. <sub>${started(at)} · ${n(made.repositories[name].commits)} commit${made.repositories[name].commits === 1 ? '' : 's'}</sub>`).join('\n')}\n\n${tested[q.id] ? `A part of this is tested here: ${tested[q.id].filter((v) => !ask(v).note).map((v) => `[${ask(v).question}](${v}.md)`).join(' · ')}${tested[q.id].filter((v) => ask(v).note).map((v) => `, and argued here: [${ask(v).question}](${v}.md)`).join('')}` : 'Nothing about this question is tested on these pages.'}`).join('\n\n')}
 
 ---
 

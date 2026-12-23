@@ -6,7 +6,7 @@ I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build syst
 
 ## Cross-examine me.
 
-A question is not an answer. This is one of the answers. The line adds two numbers in [a spreadsheet engine](https://github.com/rkendel1/xls-intel), and [19 tests](https://github.com/rkendel1/xls-intel/blob/caf82003154f7440d1b309be9747ac960f175348/tests/engine.test.ts) guard it.
+A question is not an answer. Here is an answer that you can attack. This line adds two numbers in [a spreadsheet engine](https://github.com/rkendel1/xls-intel), and [19 tests](https://github.com/rkendel1/xls-intel/blob/caf82003154f7440d1b309be9747ac960f175348/tests/engine.test.ts) guard it.
 
 ```ts
 case "+": return a + b;
@@ -40,9 +40,9 @@ Here are five changes to it. **Which ones got past all 19 tests?** Decide first,
 
 </details>
 
-A wrong change that gets past shows where the evidence ends. There were 35 changes like these, to eight answers:
+A wrong change that gets past shows where the evidence ends. These answers were attacked in the same way, with 35 changes in all:
 
-| | |
+| The question | What the tests did |
 | --- | --- |
 | [Would anyone notice one wrong cent?](questions/cent.md) | 🟩🟩🟧🟧🟧 |
 | [Can a made-up quotation pass as evidence?](questions/quotation.md) | 🟩🟩🟩🟧🟧 |
