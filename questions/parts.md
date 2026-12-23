@@ -35,7 +35,7 @@ The smallest amount is a cent: `s.number({ minimum: 0.01 })`. With `s.number({ m
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | A public reproduction. The operations run on the published AppPort package, the records on FeltDB, and the choice of service comes from a real Resolver server. Permissions are a short list, because AuthBoundry needs a server that is not public |
 | **Tested** | 14 tests |

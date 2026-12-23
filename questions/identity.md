@@ -44,7 +44,7 @@ Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | Both comparisons, in the public code linked above |
 | **Tested** | 26 tests in Rust, 330 in JavaScript. Two example programs, in Rust and Go. Two registries in memory, reached over HTTP |

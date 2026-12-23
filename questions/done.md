@@ -70,7 +70,7 @@ There are three answers here as well: it was read back, it was not, and nobody s
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | The payment: [a public reproduction](../reproductions/invoices), written for this page on published packages. The read-back: [public code](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts#L128) |
 | **Tested** | 14 tests for the payment, 21 for bx. In the bx tests, the answers of the application are supplied by the test |

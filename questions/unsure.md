@@ -29,7 +29,7 @@ One half was chosen. These tests hold it between 18% and 98%, and say nothing ab
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | The measurement and the flag, in [public code](https://github.com/rkendel1/browser-agent-runtime/blob/772198c85eac1a1b4c5b8067607ab0e770ea3473/src/runtime/DecisionRuntime.ts#L188) |
 | **Tested** | 78 tests. The probabilities are fixed numbers in the test |

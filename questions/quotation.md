@@ -80,7 +80,7 @@ if (outcome === "succeeded") {
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | The check, in [public code](https://github.com/rkendel1/boundry-review/tree/69da2d85f96199808243d30b8bfef9fcd3d7465d). It opens the cited file and looks near the cited lines |
 | **Tested** | 195 tests, with missing text, missing files, missing lines, and text from elsewhere in the file |

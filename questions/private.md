@@ -2,9 +2,9 @@
 
 # What you can't check
 
-Most of the work is private. These four words say what you are looking at.
+Most of the work is private. These four labels say what you are looking at.
 
-| | |
+| Label | What it means |
 | --- | --- |
 | **Public implementation** | The real code. You can read it and run it |
 | **Public reproduction** | Written for this page to show one property. It is not the original, and it proves nothing about the original |
@@ -43,6 +43,6 @@ flowchart LR
 | **Org EVE** | An agent that works across the applications of an organization. It can propose, and not approve. It derives from eve, Vercel's open-source framework | **Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). **Public implementation:** [the test that it cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130), in bx | Runs with other models, and in real use |
 | **Intent** | Turns what somebody wants, once it is allowed, into a controlled operation | **Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/) | Everything |
 
-Boundry's own statement is on [its evidence page](https://boundry.company/evidence/): no capability there should be read as operationally verified.
+Boundry's own statement is on [its evidence page](https://boundry.company/stack/evidence/): no capability there should be read as operationally verified.
 
 [Say what you would need to see](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=Private%20work)

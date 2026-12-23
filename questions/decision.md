@@ -66,7 +66,7 @@ These are the reasons. **Pick the one that you trust least.** Then open it and s
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | Chromium, in the public repository [agent-search](https://github.com/rkendel1/agent-search) |
 | **Tested** | By the test linked above. In it, Obscura’s own block on private addresses was switched off, so that an escape could be seen |

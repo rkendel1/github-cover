@@ -29,7 +29,7 @@ Only the five tests about changes were run here. The rest of the repository has 
 
 ## What this shows, and what it does not
 
-| | |
+| | On this question |
 | --- | --- |
 | **Implemented** | Client and server, in [public code](https://github.com/rkendel1/resolver/tree/775d44cd186d048348262b0fee46a80eb54c5fd9/packages) |
 | **Tested** | 5 tests, with a server and a client in one process and made-up keys |

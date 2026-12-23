@@ -22,7 +22,7 @@ export function pages({ experiments, results, graph, commit, cells, quotations, 
   const tried = (s, why) => ['| Instead of the real line | The tests |', '| --- | --- |', ...X[s].wrong.map((w, i) => `| ${w.says}${w.line ? `<br><code>${html(w.line).replace(/\|/g, '&#124;')}</code>` : ''} | ${results[s].wrong[i].result === 'past' ? `**${said(s, i)}.**` : `${said(s, i)}.`}${why?.[i] ? ` ${why[i]}` : ''} |`)].join('\n');
   const red = (s) => (breaks[s] ? `It was also done for real, once: [the changed line](${REPO}/commit/${breaks[s].commit}), and [the run on GitHub](${breaks[s].run}) that turned ${breaks[s].red ? 'red' : 'green, because no test noticed'}.` : '');
   const head = (slug, lead) => { const q = QUESTIONS.find((v) => v.slug === slug); return `[← All questions](../README.md#eight-questions)\n\n# ${q.question}\n\n${lead}\n`; };
-  const foot = (slug, rows) => { const i = QUESTIONS.findIndex((v) => v.slug === slug), next = QUESTIONS[(i + 1) % QUESTIONS.length]; return `\n## What this shows, and what it does not\n\n| | |\n| --- | --- |\n${Object.entries(rows).map(([k, v]) => `| **${k}** | ${v} |`).join('\n')}\n\n[Give a reason why this is wrong](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent(QUESTIONS[i].question)}) ${QUESTIONS[i].from.length ? '· [Change the line yourself](check.md#change-a-line-yourself) ' : ''}· Next: [${next.question}](${next.slug}.md)\n`; };
+  const foot = (slug, rows) => { const i = QUESTIONS.findIndex((v) => v.slug === slug), next = QUESTIONS[(i + 1) % QUESTIONS.length]; return `\n## What this shows, and what it does not\n\n| | On this question |\n| --- | --- |\n${Object.entries(rows).map(([k, v]) => `| **${k}** | ${v} |`).join('\n')}\n\n[Give a reason why this is wrong](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent(QUESTIONS[i].question)}) ${QUESTIONS[i].from.length ? '· [Change the line yourself](check.md#change-a-line-yourself) ' : ''}· Next: [${next.question}](${next.slug}.md)\n`; };
   const nobody = `Not yet. [Be the first](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent('I ran it myself')})`, wrongs = experiments.flatMap((x) => results[x.slug].wrong), past = wrongs.filter((w) => w.result === 'past').length, sum = Math.max(...cells.map((c) => +c['saved in the workbook']).filter(Number.isFinite)), k2 = cells.find((c) => c.sheet === 'Orders' && c.cell === 'K2'), bad = cells.filter((c) => c.noticed);
   const out = {}, C = X.cent, day1 = 'https://github.com/rkendel1?tab=overview&from=2026-12-21&to=2026-12-21', born = `https://github.com/${commit.repo}`;
 
@@ -313,9 +313,9 @@ ${foot('decision', {
 
 # What you can't check
 
-Most of the work is private. These four words say what you are looking at.
+Most of the work is private. These four labels say what you are looking at.
 
-| | |
+| Label | What it means |
 | --- | --- |
 | **Public implementation** | The real code. You can read it and run it |
 | **Public reproduction** | Written for this page to show one property. It is not the original, and it proves nothing about the original |
@@ -354,7 +354,7 @@ flowchart LR
 | **Org EVE** | An agent that works across the applications of an organization. It can propose, and not approve. It derives from eve, Vercel's open-source framework | **Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). **Public implementation:** [the test that it cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130), in bx | Runs with other models, and in real use |
 | **Intent** | Turns what somebody wants, once it is allowed, into a controlled operation | **Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/) | Everything |
 
-Boundry's own statement is on [its evidence page](https://boundry.company/evidence/): no capability there should be read as operationally verified.
+Boundry's own statement is on [its evidence page](https://boundry.company/stack/evidence/): no capability there should be read as operationally verified.
 
 [Say what you would need to see](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent('Private work')})
 `;
@@ -405,7 +405,7 @@ It fetches the original repository at a fixed commit, runs its tests, and then r
 
 ## What the words mean
 
-| | |
+| Word | Here it means |
 | --- | --- |
 | **Implemented** | The code is there. Nothing is said about whether it works |
 | **Tested** | A test runs it. The test names what it covers |

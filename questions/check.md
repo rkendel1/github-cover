@@ -51,7 +51,7 @@ It fetches the original repository at a fixed commit, runs its tests, and then r
 
 ## What the words mean
 
-| | |
+| Word | Here it means |
 | --- | --- |
 | **Implemented** | The code is there. Nothing is said about whether it works |
 | **Tested** | A test runs it. The test names what it covers |
