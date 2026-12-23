@@ -40,7 +40,7 @@ curl -sL https://raw.githubusercontent.com/rkendel1/github-cover/main/record/hel
 
 Two separate projects, and the same line gets past both. Eight characters are enough to notice an accident. They are not enough against somebody who looks for a second file with the same beginning, and no test here plays that part.
 
-Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-runtime/src/lib.rs#L724), [distribution-protocol](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/protocol/src/acquire.mjs#L197). 
+Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-runtime/src/lib.rs#L724), [distribution-protocol](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/protocol/src/acquire.mjs#L197). It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/001e7441b9361dce9671ddef552d22e87c026c4d), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430726166) that turned green, because no test noticed.
 
 ## What this shows, and what it does not
 

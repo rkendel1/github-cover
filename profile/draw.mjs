@@ -92,13 +92,13 @@ export function wall(cells, theme, narrow) {
   const part = (sheet, x0, y0) => { const own = at.filter((c) => c.sheet === sheet), cols = [...new Set(own.map((c) => c.col))].sort(), rows = own.map((c) => c.row), lo = Math.min(...rows), hi = Math.max(...rows); let b = ''; const pos = (c) => [x0 + (c.row - lo) * p, y0 + cols.indexOf(c.col) * p];
     b += words(plain, sheet, narrow ? 24 : 26, x0, y0 - (narrow ? 34 : 38), C.ink); for (let r = lo; r <= hi; r++) if (true) b += ui(String(r), narrow ? 15 : 17, r1(x0 + (r - lo) * p + s / 2), y0 - 12, C.quiet, 'text-anchor="middle"');
     cols.forEach((c, i) => { b += ui(c, narrow ? 17 : 19, x0 - 12, r1(y0 + i * p + s * 0.66), C.quiet, 'text-anchor="end"'); });
-    for (const c of own) { const [x, y] = pos(c); b += square(x, y, s, c.noticed ? C.hot : C.g[3], c.noticed ? ' class="h"' : ''); } return { b, w: (hi - lo + 1) * p, h: cols.length * p, pos }; };
+    for (const c of own) { const [x, y] = pos(c); b += square(x, y, s, c.changed ? C.hot : C.g[3], c.changed ? ' class="h"' : ''); } return { b, w: (hi - lo + 1) * p, h: cols.length * p, pos }; };
   const o = part('Orders', left, T), k2 = at.find((c) => c.sheet === 'Orders' && c.cell === 'K2'), [kx, ky] = o.pos(k2); let b = o.b, H = T + o.h;
   if (narrow) { const y = H + 190, a = part('Summary', left, y), c = part('Customers', left + 9.6 * p, y); b += a.b + c.b; H = y + Math.max(a.h, c.h); } else { const x = left + o.w + 80, a = part('Summary', x, T), c = part('Customers', x, T + a.h + 96); b += a.b + c.b; }
   b = words(plain, 'One square is one formula of the workbook', narrow ? 26 : 30, 0, narrow ? 30 : 32, C.ink) + b;
   const cy = ky + s + (narrow ? 38 : 44); 
   b += `<path d="M${r1(kx + s / 2)} ${r1(ky + s + 4)}V${r1(cy - 20)}" stroke="${C.hot}" stroke-width="3"/>${words(plain, `K2 should be ${k2['saved in the workbook']}. Now it is ${k2['with + 0.01']}`, narrow ? 24 : 30, left, cy + (narrow ? 4 : 8), C.hot)}`;
-  return svg(W, Math.round(Math.max(H, cy + 24) + 6), `${cells.length} squares, one for each formula in the workbook that can be checked. ${cells.filter((c) => c.noticed).length} of them, all in column K of the sheet Orders, changed when one cent was added to every plus. K2 should be ${k2['saved in the workbook']} and became ${k2['with + 0.01']}.`, b,
+  return svg(W, Math.round(Math.max(H, cy + 24) + 6), `${cells.length} squares, one for each formula in the workbook that can be checked. ${cells.filter((c) => c.changed).length} of them, all in column K of the sheet Orders, changed when one cent was added to every plus. K2 should be ${k2['saved in the workbook']} and became ${k2['with + 0.01']}.`, b,
     `@media(prefers-reduced-motion:no-preference){.h{animation:h 1.2s 1s ease-in-out backwards}}@keyframes h{from{fill:${C.g[3]}}}`);
 }
 

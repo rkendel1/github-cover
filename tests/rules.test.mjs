@@ -86,8 +86,8 @@ test('every experiment on the page was run on GitHub, and every test that caught
   for (const x of experiments) { const r = resultOf(x, record); assert.ok(r, x.slug); assert.match(r.url, /^https:\/\/github\.com\/rkendel1\/github-cover\/actions\/runs\/\d+$/); assert.ok(all.includes(r.url), `${x.slug}: the page links to its run`); for (const w of r.wrong) for (const n of w.by ?? []) assert.ok(x.tests[n], `${x.slug}: ${n}`); }
 });
 test('the cent: 375.73 is right, 375.75 is the broken result, and both are in the table', () => {
-  const rows = text('record/cells.csv').trim().split('\n').slice(1), k2 = rows.find((r) => r.startsWith('Orders,K2,')), r = resultOf(X.cent, json('record/runs.json')); assert.equal(k2, 'Orders,K2,H2+I2+J2,375.73,375.75,375,yes');
-  assert.deepEqual([rows.length, rows.filter((l) => l.endsWith(',yes')).length], [r.written.measured[1], r.written.measured[1] - r.wrong[0].measured[0]]); assert.match(text('README.md'), /holds 375\.73\. With this line it comes to 375\.75/); assert.match(text('questions/cent.md'), /workbook has 375\.73, and the engine gets 375\.73/);
+  const rows = text('record/cells.csv').trim().split('\n').slice(1), k2 = rows.find((r) => r.startsWith('Orders,K2,')), r = resultOf(X.cent, json('record/runs.json')); assert.equal(k2, 'Orders,K2,yes,375.73,375.75,375,H2+I2+J2');
+  assert.deepEqual([rows.length, rows.filter((l) => l.split(',')[2] === 'yes').length], [r.written.measured[1], r.written.measured[1] - r.wrong[0].measured[0]]); assert.match(text('README.md'), /holds 375\.73\. With this line it comes to 375\.75/); assert.match(text('questions/cent.md'), /workbook has 375\.73, and the engine gets 375\.73/);
 });
 test('the opening tells the truth: the squares add up, and the agent’s commit is not counted among them', () => {
   const g = json('record/graph.json'), c = json('record/commit.json'), svg = text('assets/opening-light-wide.svg'); assert.equal(g.total, 8312); assert.equal(c.lines.length, 10405); assert.match(svg, /not one of the 22/); assert.match(svg, /year to 23 December 2026/); assert.ok(text('README.md').includes(`/commit/${c.commit}`));

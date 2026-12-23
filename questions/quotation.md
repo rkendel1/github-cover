@@ -78,6 +78,8 @@ if (outcome === "succeeded") {
 | Ignore capital letters.<br><code>if ne.lower() not in _norm(region).lower():</code> | **Got past all 195.** A quotation in the wrong case would be kept. |
 | Check only the first 12 characters.<br><code>if ne[:12] not in _norm(region):</code> | **Got past all 195.** The rest of the quotation could say anything. |
 
+It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/f0aec1d33fa1a8bd41ddff3b5a035d7d3b9582b6), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430705865) that turned red.
+
 ## What this shows, and what it does not
 
 | | On this question |

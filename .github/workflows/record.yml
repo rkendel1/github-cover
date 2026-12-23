@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches-ignore: [main]
-    paths: ['experiments/**', 'reproductions/**', '.github/workflows/experiment.yml', '.github/workflows/record.yml']
+    paths: ['experiments/experiments.json', 'experiments/run.mjs', 'experiments/parse.mjs', 'experiments/report.mjs', 'reproductions/**', '.github/workflows/experiment.yml', '.github/workflows/record.yml']
 permissions: {}
 jobs:
   list:

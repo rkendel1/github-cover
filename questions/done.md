@@ -68,6 +68,8 @@ There are three answers here as well: it was read back, it was not, and nobody s
 | Take silence as a yes.<br><code>const checked = r.effect === "read" &#124;&#124; a.verified !== false;</code> | **Got past all 21.** In every test that finishes a change, somebody says yes or no. Silence is never tried. |
 | Ask for a read-back even after reading.<br><code>const checked = a.verified === true;</code> | Caught by 7. Then reading would need a second reading. |
 
+It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/7eb500c7e87b24591abc8248436f833ae943f31c), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430717667) that turned red.
+
 ## What this shows, and what it does not
 
 | | On this question |

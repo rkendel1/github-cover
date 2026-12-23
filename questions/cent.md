@@ -26,6 +26,8 @@ Take K2. The workbook has 375.73, and the engine gets 375.73 as well. Its formul
 | Forget every sum above a million.<br><code>case "+": return a + b &gt; 1e6 ? 0 : a + b;</code> | **Got past all 19.** The largest number in the workbook is 3,701.93, so a million never comes up. |
 | Round every sum to a whole cent.<br><code>case "+": return Math.round((a + b) * 100) / 100;</code> | **Got past all 19.** Nothing in these tests depends on less than a cent. |
 
+It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/21550cc8346751dbd6b6a9afafad65a9497d0453), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430696225) that turned red.
+
 ## What this shows, and what it does not
 
 | | On this question |

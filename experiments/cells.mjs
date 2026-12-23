@@ -18,5 +18,5 @@ function engine(line) {
 const [good, cent, trunc] = [x.line, x.wrong[0].line, x.wrong[1].line].map(engine), value = (r, s, c, saved) => { const m = r.wrong.find((w) => w[0] === s && w[1] === c); return m ? m[2] : saved; };
 if (good.wrong.length || good.checked !== good.cells.length) throw new Error('the original does not match every saved value');
 const q = (v) => { const s = v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-writeFileSync(new URL('../record/cells.csv', import.meta.url), ['sheet,cell,formula,saved in the workbook,with + 0.01,without cents,noticed', ...good.cells.map(([s, c, f, v]) => { const a = value(cent, s, c, v), b = value(trunc, s, c, v); return [s, c, f, v, a, b, a !== v || b !== v ? 'yes' : ''].map(q).join(','); })].join('\n') + '\n');
+writeFileSync(new URL('../record/cells.csv', import.meta.url), ['sheet,cell,changed,saved in the workbook,with + 0.01,without cents,formula', ...good.cells.map(([s, c, f, v]) => { const a = value(cent, s, c, v), b = value(trunc, s, c, v); return [s, c, a !== v || b !== v ? 'yes' : '', v, a, b, f].map(q).join(','); })].join('\n') + '\n');
 console.log(good.checked, cent.wrong.length, trunc.wrong.length);
