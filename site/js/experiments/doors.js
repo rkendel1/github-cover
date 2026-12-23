@@ -19,7 +19,7 @@ export default async function ({ stage, happened }) {
     const out = KINDS.filter(([id]) => r.arrived[id]); let fresh = 0;
     KINDS.forEach(([id, file], i) => { const li = page.children[i], got = r.arrived[id], not = r.stopped.includes(file); li.className = got ? 'no' : ''; li.lastChild.textContent = got ? 'got out' : not ? 'stopped' : id === 'imported' && !r.arrived.style ? 'never asked for' : 'no answer'; });
     for (const [id] of out) if (!known.has(id)) { known.add(id); fresh++; } draw();
-    happened(out.length ? `${out.length} of 6 requests got out.${fresh ? ' They were not on your list, because nobody thought of them. They are now.' : ''}` : all ? 'Nothing got out. This rule needs no list, so it cannot be missing an entry.' : 'Nothing got out. The list is complete for this page. Is it complete for the next one?', out.length ? 'no' : '');
+    happened(out.length ? `${out.length} of 6 requests got out.${fresh ? ' They were not on your list, because nobody thought of them. They are now.' : ''}` : all ? 'Nothing got out. This rule needs no list, so no entry can be missing. It still needs a browser that applies it to every request.' : 'Nothing got out. The list is complete for this page. Is it complete for the next one?', out.length ? 'no' : '');
   };
   draw(); await go();
 }

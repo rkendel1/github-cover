@@ -10,9 +10,9 @@ This page is only the door. Behind it, you can change a line of real code and se
 
 ### The site is not published yet
 
-To open it from a copy of this repository, with Node 22 or later: `npm ci && npm run dev`
+To open it from a copy of this repository, with Node 22 or later: `npm ci --ignore-scripts && npm run dev`
 
-Or start with a question:
+It starts from four questions:
 
 - Is it still the same software when it moves?
 - It said it was done. Was it?

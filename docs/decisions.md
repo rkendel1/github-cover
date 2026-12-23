@@ -8,9 +8,9 @@ Made on 23 December 2026, while the profile became a site.
 
 **Run the original code where a browser can.** Drawing a result would have been easier. It would also have been a picture of a claim. So six of the eight experiments start from original files, and the other two are labelled as reproductions. The cost is a folder with 106 copied files. A test compares each with its Git hash, and another command compares them with GitHub.
 
-**One line with a gap.** Every experiment with original code offers the exact line that GitHub breaks. That connects the page to the recorded result. A check in the build fails if the two are not the same line.
+**One line with a gap.** Five of the six experiments with original code offer the exact line that GitHub breaks. The sixth has a switch for the same check. That connects the page to the recorded result. A check in the build fails if the two are not the same line.
 
-**Visitors may write code, and only for themselves.** The text runs in a worker in their own browser, under a policy that blocks every address except the site and the optional model. It is never read from the address, so a link cannot carry it. On GitHub visitors still can only choose a number from one to seven.
+**Visitors may write code, and only for themselves.** The text runs in a worker in their own browser, under a policy that blocks every address except the site and the source of the optional model. It is never read from the address, so a link cannot carry it. On GitHub visitors still can only choose a number from one to seven.
 
 **Questions first, repositories second.** The four areas are questions that somebody could have without knowing any of the repositories. The repositories appear as evidence inside them.
 

@@ -2,7 +2,7 @@
 
 [← Profile](../README.md)
 
-There are two things in this repository: a short profile page, and a site that it leads to. The site is static. It has no server, no database and no outside service, and everything that happens on it happens in the visitor's browser.
+There are two things in this repository: a short profile page, and a site that it leads to. The site is static. It has no server, no database and no outside service, except Hugging Face for a visitor who loads the optional model. Everything that happens on it happens in the visitor's browser.
 
 ## What runs in an experiment
 
@@ -17,13 +17,13 @@ There are two things in this repository: a short profile page, and a site that i
 | Switch the provider under a running client | The client of `resolver`. The server is a stand-in | Original |
 | Forget one way out | A page that asks for six things. It repeats the shape of a test in `agent-search` | Reproduction |
 
-The original files are exact copies at fixed commits, in [`originals/`](../originals/README.md). One line of each has a gap. The page fills it with the original text, with the fault that GitHub tests, or with what the visitor writes. That text runs in a background worker in the visitor's own browser. It is not in the address and it is not sent anywhere.
+The original files are exact copies at fixed commits, in [`originals/`](../originals/README.md). In five of the experiments, one line has a gap. The page fills it with the original text, with the fault that GitHub tests, or with what the visitor writes. That text runs in a background worker in the visitor's own browser. It is not in the address and it is not sent anywhere.
 
-The invoice application on the architecture page is [one readable file](../site/run/invoices.js). It runs on the published packages of AppPort and FeltDB and on the resolver's client. The payment services, the resolver's server and the host are stand-ins, and the page says so.
+The invoice application on the architecture page is [one readable file](../site/run/invoices.js). It runs on the published packages of AppPort and FeltDB and on the resolver's client. The payment services, the resolver's server and the host are stand-ins, and the page says so. Node's file system, hash function and test runner have [stand-ins](../site/stand-ins/) too.
 
 ## Where the results come from
 
-Each of the seven exhibits is a test in a public repository, at a fixed commit. GitHub runs it as written, breaks one line, and runs it again. The numbers on the site and on the proof pages come from the last run that did both, in [`record/runs.json`](../record/runs.json). All seven run again every Monday.
+Each of the seven exhibits is a test in a public repository, at a fixed commit. GitHub runs it as written, breaks one line, and runs it again. The numbers on the site and on the proof pages come from the last run that did both, in [`record/runs.json`](../record/runs.json). Once this is on the main branch, all seven run again every Monday.
 
 What runs in a page is a second look at the same code. It never replaces the recorded result.
 

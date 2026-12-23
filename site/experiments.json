@@ -17,7 +17,7 @@
   "recorded":"The unchanged file runs. An altered one is refused."},
  {"id":"release","exhibit":5,"area":"move","kind":"original","short":"Corrupt a file on its way","title":"Be the network in between.",
   "lead":"A signed release can come from any registry, because it names its file by hash. Here you are what lies between the registry and the application. Alter what arrives.",
-  "start":"The original download code of <code>distribution-protocol</code>, its original cache, and a short text as the released file.",
+  "start":"The original download code of <code>distribution-protocol</code>, its original cache, and a short text as the released file. The hash function and the disk below them are small stand-ins written for this page.",
   "change":"What was released, what arrives, whether the connection holds, and the condition that refuses a file.",
   "expect":"Wrong bytes are refused, not handed over and not kept. A broken connection is reported as something else: try again.",
   "behind":"One test delivers corrupted bytes and checks that nothing is returned or cached. With the comparison removed, {{failed}} of the {{tests}} tests fail on GitHub.",
@@ -51,7 +51,7 @@
   "lead":"An application asks for a name instead of a product. This one asks <code>resolver</code> for its AI model a little more than once a second, and uses what comes back. Point the name at something else.",
   "start":"The original client of <code>resolver</code>. The server behind it is a stand-in in this page. The providers, models and keys are made up, and nothing calls an AI model.",
   "change":"What the name points to. Whether the client hears about changes. Whether the resolver answers at all.",
-  "expect":"The client switches within a moment, without a restart. If notices are held back, it switches when its answer expires, here after 8 seconds. If the resolver stops, it goes on with the last answer for 6 more seconds and then has none. It never keeps a key, so that is gone at once.",
+  "expect":"The client switches within a moment, without a restart. If notices are held back, it switches when its answer expires, here after 8 seconds. If the resolver stops, it goes on with the last answer until that is 14 seconds old, and then has none. It keeps the key in memory only, and drops it when the connection to the resolver ends.",
   "behind":"One test changes provider, model and key under a running client and waits for the new ones. When the client keeps its first answer, {{failed}} of the {{tests}} tests fail on GitHub.",
   "not":"That two providers answer alike. The name can be switched without a restart. Whether the new model does the job is a separate question.",
   "recorded":"The running client gets the new provider, model and key."},
@@ -60,7 +60,7 @@
   "start":"A page that asks for six ordinary things, and a list with the three that come to mind first. Your browser enforces the list.",
   "change":"The list. Or do without a list and stop everything that was not allowed.",
   "expect":"What is not on the list gets out. The page and the results are real. Nothing here knows the answer in advance.",
-  "behind":"This repeats the shape of a test in <code>agent-search</code> that decided which browser engine it uses. There, one engine let three kinds of request past the control.",
+  "behind":"Written for this site. The test in <code>agent-search</code> is stricter. It keeps no list and tries to stop everything, and one engine still did not hand over three kinds of request.",
   "not":"Anything about that engine. It is not running here. Your own browser and its content policy are.",
   "recorded":"With images, scripts and data requests on the list, three other requests got out in our test browser."}
 ]

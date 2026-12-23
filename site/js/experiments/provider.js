@@ -12,7 +12,7 @@ export default async function ({ stage, happened, lines }) {
     if (busy) return; busy = true;
     try {
       const r = await w.call('ask'), is = r.provider === 'provider-one' ? 'one' : 'two', behind = is !== target; mark(behind ? `${is} old` : is, r.provider);
-      now.replaceChildren(el('b', { textContent: r.provider }), el('span', { textContent: ` ${r.model}, ${r.key ? `key ${r.key}` : 'no key: it is never kept, and the resolver does not answer'}` }));
+      now.replaceChildren(el('b', { textContent: r.provider }), el('span', { textContent: ` ${r.model}, ${r.key ? `key ${r.key}` : 'no key: it was dropped when the connection ended'}` }));
       const from = r.requests ? 'It asked the resolver.' : 'It used what it already had.';
       happened(behind ? `The client still uses ${r.provider}. The name points to ${WAYS[target].provider}. ${from}` : moved && performance.now() - moved < 4000 && is === target && first !== is ? `Switched to ${r.provider}, with its own key, while running. Nothing was restarted.` : `The client uses ${r.provider}. ${from}`, behind ? 'no' : ''); if (!moved) first = is;
     } catch (e) { mark('none', 'no answer'); now.textContent = 'No provider'; happened('The resolver has been silent for longer than the last answer may be used, so the client has nothing to work with.', 'no'); }

@@ -20,8 +20,8 @@ I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build syst
 This page is only the door. Behind it, you can change a line of real code and see what notices, take an application apart while it runs, and argue with an engineering decision. All of it happens in your browser. Most of the work is in private repositories, so the site also says what you can check for yourself and what you can't.
 
 ### ${ctx.site ? `[Come in and break something](${ctx.site})` : 'The site is not published yet'}
-${ctx.site ? '' : '\nTo open it from a copy of this repository, with Node 22 or later: `npm ci && npm run dev`\n'}
-Or start with a question:
+${ctx.site ? '' : '\nTo open it from a copy of this repository, with Node 22 or later: `npm ci --ignore-scripts && npm run dev`\n'}
+${ctx.site ? 'Or start with a question:' : 'It starts from four questions:'}
 
 ${QUESTIONS.map(([p, q]) => `- ${to(`${p}/`, q)}`).join('\n')}
 

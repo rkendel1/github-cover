@@ -15,7 +15,7 @@ export const KINDS = {
   public: ['Public implementation', 'The source, the tests and the runs are public. You can check all of it.'],
   reproduction: ['Public reproduction', 'A smaller copy of one property, written for this site. It says nothing certain about the original.'],
   redacted: ['Redacted evidence', 'Published results or documents about work whose source is private. You can read them. You cannot re-run them.'],
-  private: ['Private implementation', 'You can read what it is for. You cannot inspect it, and nothing here asks you to believe more than that.'],
+  private: ['Private implementation', 'The source, its history and its tests are private. Where a package is published, you can read and run what was built. Nothing here asks you to believe more than that.'],
 };
 export const kind = (k, up = '../') => `<a class="kind ${k}" href="${up}evidence/#${k}">${KINDS[k][0]}</a>`;
 const MADE = { original: ['public', 'Original code, running in this page.'], mixed: ['public', 'Original identity code. The host is a reproduction.'], reproduction: ['reproduction', 'Written for this site.'] };

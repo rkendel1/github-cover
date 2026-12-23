@@ -52,8 +52,14 @@ test('architecture: an invoice is approved, paid into silence, found out about, 
 test('architecture: one changed letter, and it does not start', async () => {
   const { page, context } = await open('architecture/#execution'); await page.waitForFunction(() => /^Running/.test(document.querySelector('.machine .what').textContent)); await page.getByLabel(/Change one letter/).check(); await page.waitForFunction(() => /^Refused before it started/.test(document.querySelector('.machine .what').textContent)); assert.match(await page.innerText('#invoices'), /Nothing is running/); await context.close();
 });
+test('architecture: the same store comes back with its records, and another store starts empty', async () => {
+  const { page, context } = await open('architecture/#data'); const said = (re) => page.waitForFunction((re) => new RegExp(re).test(document.querySelector('.machine .what').textContent), re), store = (name) => page.locator('.panel[data-part=data]').getByLabel(name, { exact: true }).check();
+  await said('^Running'); await page.getByRole('button', { name: 'Nadia submits an invoice' }).click(); await said('waiting');
+  await store('None'); await said('The store is gone'); await store('FeltDB'); await said('^The same store is back, with its records'); assert.match(await page.innerText('#invoices'), /1042/);
+  await store('A JavaScript Map'); await said('The new store is empty'); assert.doesNotMatch(await page.innerText('#invoices'), /1042/); await context.close();
+});
 test('decision: disputing a statement changes what follows, and an objection stays in this browser', async () => {
-  const { page, context, outside, axe: check } = await open('decision/'); const verdict = () => page.innerText('#verdict'); assert.match(await verdict(), /^The decision stands/);
+  const { page, context, outside, axe: check } = await open('decision/'); const verdict = () => page.innerText('#verdict'); assert.match(await verdict(), /^The decision stands/); assert.match(await page.innerText('p:has(> #objections)'), /^You dispute nothing yet\. Your objections stay in this browser\.\s*$/);
   await page.locator('[data-id=control] button').click(); assert.match(await verdict(), /back in the race/); await page.locator('[data-id=control] textarea').fill('<b>Nobody</b> asked for it'); await page.reload(); assert.match(await verdict(), /back in the race/); assert.equal(await page.locator('[data-id=control] textarea').inputValue(), '<b>Nobody</b> asked for it');
   assert.match(decodeURIComponent(await page.locator('#send').getAttribute('href')), /asked for it/); assert.deepEqual(await check(), []); await page.locator('[data-id=control] button').click(); assert.match(await verdict(), /^The decision stands/); assert.deepEqual(outside, []); await context.close();
 });

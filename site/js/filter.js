@@ -29,5 +29,5 @@ export function filter(text) {
 export const examples = {
   'A support agent that does everything': 'An autonomous AI agent that handles everything in customer support. It decides when to refund, automatically issues the payment, and syncs the result between our CRM and billing. It runs on Kubernetes with Kafka, Redis and a vector database, and will scale to millions of users.',
   'A receipt reader': 'People photograph messy receipts. A language model extracts the merchant and the amounts, and a person confirms them. Code calculates the total and stores it in Postgres, which is the source of truth. We tested the idea with 12 people who do this by hand every week.',
-  'This profile': 'A GitHub profile where visitors re-run code from other repositories. A workflow downloads the code, breaks one line, and runs it again. The weekly result is written to one file, which is the source of truth. A small language model can write an answer from the sources, and nothing checks whether it is true.',
+  'This site': 'A website where visitors change one line of original code and run its tests again in their own browser. GitHub runs the same tests every week and writes the results to one file, which is the source of truth. A small language model can write an answer from the sources, and nothing checks whether it is true.',
 };
