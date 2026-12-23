@@ -16,13 +16,13 @@ Before you read it:
 >
 > <sub>env</sub>
 
-- [**feltdb_intent**](https://github.com/rkendel1/feltdb_intent) An engine that keeps what was asked for, and finds the gaps in it. <sub>12 Aug · 4 commits</sub>
-- [**template-saas**](https://github.com/rkendel1/template-saas) A starter for a customer portal that keeps its state in FeltDB. <sub>21 Aug · 11 commits</sub>
+- [**feltdb_intent**](https://github.com/rkendel1/feltdb_intent) A first scaffold of an engine that keeps what was asked for and finds the gaps in it. <sub>12 Aug · 4 commits</sub>
+- [**template-saas**](https://github.com/rkendel1/template-saas) A starter for a customer portal: people, organizations, projects and an audit trail. <sub>21 Aug · 11 commits</sub>
 - [**fleltdb-loop**](https://github.com/rkendel1/fleltdb-loop) Plan, execute, evaluate, repeat, with every round stored. <sub>23 Aug · 16 commits</sub>
 - [**env**](https://github.com/rkendel1/env) Configuration that has a type, a history and one place to live. <sub>4 Sep · 9 commits</sub>
-- [**appport-services**](https://github.com/rkendel1/appport-services) Keys, jobs, schedules, secrets, webhooks, files and notifications that outlast a restart. <sub>10 Sep · 258 commits</sub>
+- [**appport-services**](https://github.com/rkendel1/appport-services) API keys, jobs, schedules, webhooks, files and notifications that outlast a restart. <sub>10 Sep · 258 commits</sub>
 - [**nextjs-full-stack-template**](https://github.com/rkendel1/nextjs-full-stack-template) A small starter about one thing: orders that are not lost. <sub>23 Sep · 4 commits</sub>
-- [**reality-runtime**](https://github.com/rkendel1/reality-runtime) A small runtime in which the stored state is the authority. <sub>27 Sep · 20 commits</sub>
+- [**reality-runtime**](https://github.com/rkendel1/reality-runtime) What a person sees is rebuilt from the stored facts each time. A small runtime with demos. <sub>27 Sep · 20 commits</sub>
 
 A part of this is tested here: [What still works when you take something away?](parts.md)
 
@@ -33,10 +33,10 @@ A part of this is tested here: [What still works when you take something away?](
 > <sub>secret-agent</sub>
 
 - [**easy_llm_code**](https://github.com/rkendel1/easy_llm_code) A coding agent that looks at the project before it starts. <sub>13 Aug · 29 commits</sub>
-- [**rust-ml-runtime**](https://github.com/rkendel1/rust-ml-runtime) Runs models on your own machine and returns typed decisions, without Python. <sub>20 Sep · 139 commits</sub>
+- [**rust-ml-runtime**](https://github.com/rkendel1/rust-ml-runtime) Runs AI models on your own machine and returns a decision with its probability. No Python. <sub>20 Sep · 139 commits</sub>
 - [**chip-rs**](https://github.com/rkendel1/chip-rs) An agent that checks every request before it is carried out. <sub>6 Oct · 165 commits</sub>
-- [**secret-agent**](https://github.com/rkendel1/secret-agent) A coding agent whose model can be swapped. Knowledge and authority stay outside of it. <sub>15 Oct · 29 commits</sub>
-- [**stack-agent**](https://github.com/rkendel1/stack-agent) The agent loop and the model connection, in one program. <sub>17 Oct · 320 commits</sub>
+- [**secret-agent**](https://github.com/rkendel1/secret-agent) A coding agent with a swappable model. What it knows and may do is not left to the model. <sub>15 Oct · 29 commits</sub>
+- [**stack-agent**](https://github.com/rkendel1/stack-agent) A coding agent in one program. Only passing tests count as done, not the model's word. <sub>17 Oct · 320 commits</sub>
 - [**feltkit-write**](https://github.com/rkendel1/feltkit-write) A writing assistant that checks with rules and a dictionary. A model only for tone, and only if you turn it on. <sub>9 Dec · 19 commits</sub>
 
 A part of this is tested here: [51% of what?](unsure.md)
@@ -49,7 +49,7 @@ A part of this is tested here: [51% of what?](unsure.md)
 
 - [**portability**](https://github.com/rkendel1/portability) Packs an application as WebAssembly and runs it without a container. <sub>5 Sep · 46 commits</sub>
 - [**appwer**](https://github.com/rkendel1/appwer) A task board, built to be packed, certified and moved. <sub>8 Sep · 6 commits</sub>
-- [**compute**](https://github.com/rkendel1/compute) One way to run work, on WebAssembly or on ordinary processes. <sub>24 Sep · 408 commits</sub>
+- [**compute**](https://github.com/rkendel1/compute) Runs a program the same way here or on another machine, and gives a receipt for each run. <sub>24 Sep · 408 commits</sub>
 - [**homebrew-compute**](https://github.com/rkendel1/homebrew-compute) Installs Compute, and verifies what it installs. <sub>29 Sep · 33 commits</sub>
 - [**distribution-protocol**](https://github.com/rkendel1/distribution-protocol) Sign a release once, and let anyone prove that they have exactly those bytes. <sub>4 Oct · 21 commits</sub>
 - [**feltkit-eve**](https://github.com/rkendel1/feltkit-eve) An engineering agent whose work runs as a portable WebAssembly file. Built on Vercel's Eve. <sub>25 Nov · 24 commits</sub>
@@ -65,8 +65,8 @@ A part of this is tested here: [Can software move without losing its identity?](
 - [**mailport**](https://github.com/rkendel1/mailport) One way to send email. Who delivers it is a setting. <sub>10 Sep · 42 commits</sub>
 - [**github-integration**](https://github.com/rkendel1/github-integration) What GitHub can do for an application, declared in one place. <sub>19 Sep · 23 commits</sub>
 - [**resolver**](https://github.com/rkendel1/resolver) An application asks for a name. What the name points to can change while it runs. <sub>29 Oct · 69 commits</sub>
-- [**resolver-control**](https://github.com/rkendel1/resolver-control) Who may change what a name points to, and what would break. <sub>11 Nov · 27 commits</sub>
-- [**managed-integrations**](https://github.com/rkendel1/managed-integrations) Keeps connections between other people's systems correct when either side changes. <sub>23 Nov · 85 commits</sub>
+- [**resolver-control**](https://github.com/rkendel1/resolver-control) Who may change what a name points to, who approves it, and who would be affected. <sub>11 Nov · 27 commits</sub>
+- [**managed-integrations**](https://github.com/rkendel1/managed-integrations) Keeps two business systems in step when either one changes. Tested only with simulated ones. <sub>23 Nov · 85 commits</sub>
 
 A part of this is tested here: [Can an application change its AI provider without restarting?](provider.md)
 
@@ -76,8 +76,8 @@ A part of this is tested here: [Can an application change its AI provider withou
 >
 > <sub>vc</sub>
 
-- [**cold**](https://github.com/rkendel1/cold) Five facts in, one email out. Not released. <sub>6 Oct · 75 commits</sub>
-- [**vc**](https://github.com/rkendel1/vc) Founders find investors, and every match says why. <sub>10 Oct · 19 commits</sub>
+- [**cold**](https://github.com/rkendel1/cold) Five facts in, one email draft out. You send it yourself. Not released. <sub>6 Oct · 75 commits</sub>
+- [**vc**](https://github.com/rkendel1/vc) Matches founders with investors and says why. Not yet tested with a live investor source. <sub>10 Oct · 19 commits</sub>
 - [**relationship-agent**](https://github.com/rkendel1/relationship-agent) Introduces two people only after both have agreed. <sub>9 Nov · 6 commits</sub>
 - [**linkedout**](https://github.com/rkendel1/linkedout) Answers questions about your network from your own records. <sub>19 Nov · 11 commits</sub>
 
@@ -105,7 +105,7 @@ Nothing about this question is tested on these pages.
 - [**stack-ui**](https://github.com/rkendel1/stack-ui) How everything from Boundry looks. <sub>12 Oct · 100 commits</sub>
 - [**boundry**](https://github.com/rkendel1/boundry) The company's website. <sub>1 Nov · 28 commits</sub>
 - [**boundry-maint**](https://github.com/rkendel1/boundry-maint) Every package, who uses it, and which version. <sub>4 Nov · 46 commits</sub>
-- [**boundry-intel**](https://github.com/rkendel1/boundry-intel) Every product and repository, and who says so. <sub>9 Nov · 21 commits</sub>
+- [**boundry-intel**](https://github.com/rkendel1/boundry-intel) A registry for products and repositories in which every entry says who stated it. <sub>9 Nov · 21 commits</sub>
 
 Nothing about this question is tested on these pages.
 
@@ -121,8 +121,8 @@ Nothing about this question is tested on these pages.
 - [**voice-agent**](https://github.com/rkendel1/voice-agent) Answers a business's calls and texts, and books real free slots. <sub>5 Nov · 17 commits</sub>
 - [**tableOS**](https://github.com/rkendel1/tableOS) Tables, reservations, menus and guests of a restaurant. <sub>11 Nov · 7 commits</sub>
 - [**ledger**](https://github.com/rkendel1/ledger) Double-entry books. A mistake is reversed, never edited. <sub>11 Nov · 16 commits</sub>
-- [**get-it**](https://github.com/rkendel1/get-it) Buy the finished result, with evidence that the work was done. <sub>12 Nov · 7 commits</sub>
-- [**saaskit**](https://github.com/rkendel1/saaskit) Plans, prices, usage and payments for software that is sold by subscription. <sub>16 Nov · 19 commits</sub>
+- [**get-it**](https://github.com/rkendel1/get-it) Buy a finished result, with evidence. One service so far: checking a company's supplier bills. <sub>12 Nov · 7 commits</sub>
+- [**saaskit**](https://github.com/rkendel1/saaskit) Plans, prices, usage and payments for subscription software. Payments only simulated so far. <sub>16 Nov · 19 commits</sub>
 
 Nothing about this question is tested on these pages.
 
@@ -136,8 +136,8 @@ Nothing about this question is tested on these pages.
 - [**multiplayer**](https://github.com/rkendel1/multiplayer) Talk becomes tasks, agents take some of them, and the work leaves evidence. <sub>5 Nov · 53 commits</sub>
 - [**frame**](https://github.com/rkendel1/frame) A social network in which some of the accounts are agents. <sub>14 Nov · 21 commits</sub>
 - [**TaskFlow**](https://github.com/rkendel1/TaskFlow) Issue tracking. Agents use the same functions and permissions as people. <sub>14 Nov · 18 commits</sub>
-- [**meetings**](https://github.com/rkendel1/meetings) Video calls that agents can be admitted to. A starter. <sub>18 Nov · 60 commits</sub>
-- [**eve-builder**](https://github.com/rkendel1/eve-builder) The shared workspace again, with one agent in the room. <sub>30 Nov · 24 commits</sub>
+- [**meetings**](https://github.com/rkendel1/meetings) Video calls that agents can join. A starter, modelled on saranatour1's convex-meetings. <sub>18 Nov · 60 commits</sub>
+- [**eve-builder**](https://github.com/rkendel1/eve-builder) The shared workspace again. Its agent is derived from Vercel's Eve. <sub>30 Nov · 24 commits</sub>
 - [**collab-space**](https://github.com/rkendel1/collab-space) A canvas with its own address, for people and for agents. <sub>9 Dec · 67 commits</sub>
 - [**hub**](https://github.com/rkendel1/hub) Your day, the team, meetings and canvases behind one sign-in. <sub>14 Dec · 44 commits</sub>
 
@@ -154,9 +154,9 @@ Nothing about this question is tested on these pages.
 - [**factory**](https://github.com/rkendel1/factory) Runs a task once, within limits, and stores the evidence. <sub>19 Sep · 125 commits</sub>
 - [**da-prompt**](https://github.com/rkendel1/da-prompt) From an idea to a running application. Each step is verified by running code. <sub>12 Oct · 60 commits</sub>
 - [**agent-obstacle**](https://github.com/rkendel1/agent-obstacle) Real tasks for agents, and a judge that does not ask the agent. <sub>28 Oct · 51 commits</sub>
-- [**boundry-ci**](https://github.com/rkendel1/boundry-ci) Builds, installs, checks, and takes it back if it fails. <sub>16 Nov · 35 commits</sub>
+- [**boundry-ci**](https://github.com/rkendel1/boundry-ci) Runs build and test jobs. Installs its own updates, and undoes one that fails. Local so far. <sub>16 Nov · 35 commits</sub>
 - [**handoff**](https://github.com/rkendel1/handoff) What the agent reported and what GitHub shows are two separate records. <sub>23 Nov · 13 commits</sub>
-- [**boundry-review**](https://github.com/rkendel1/boundry-review) Reviews software by fixed standards, and looks up what it quotes. <sub>11 Dec · 15 commits</sub>
+- [**boundry-review**](https://github.com/rkendel1/boundry-review) Reviews software against written standards, still in draft, and checks every quotation. <sub>11 Dec · 15 commits</sub>
 
 A part of this is tested here: [Can a made-up quotation pass as evidence?](quotation.md) · [It said “saved”. Was it?](done.md)
 
@@ -166,12 +166,12 @@ A part of this is tested here: [Can a made-up quotation pass as evidence?](quota
 >
 > <sub>signal</sub>
 
-- [**algo**](https://github.com/rkendel1/algo) Five steps in a fixed order. The first is to question the requirement. <sub>21 Aug · 9 commits</sub>
-- [**pna**](https://github.com/rkendel1/pna) Turns what happened into decisions that are ready to be made. <sub>17 Sep · 14 commits</sub>
-- [**web-monitor**](https://github.com/rkendel1/web-monitor) Watches a page, and tells you when it changes. <sub>22 Sep · 47 commits</sub>
+- [**algo**](https://github.com/rkendel1/algo) Elon Musk's five steps, in a fixed order. The first is to question the requirement. <sub>21 Aug · 9 commits</sub>
+- [**pna**](https://github.com/rkendel1/pna) Proof of concept: shows only the decisions that have enough evidence to be made. <sub>17 Sep · 14 commits</sub>
+- [**web-monitor**](https://github.com/rkendel1/web-monitor) Watches a page, and tells you when your condition is met, such as a lower price. <sub>22 Sep · 47 commits</sub>
 - [**stream**](https://github.com/rkendel1/stream) Give it an address. It works out what changed, and why that matters to you. <sub>27 Sep · 15 commits</sub>
-- [**signal**](https://github.com/rkendel1/signal) Asks exactly this question, all the time, about everything you connected. <sub>17 Nov · 25 commits</sub>
-- [**competition**](https://github.com/rkendel1/competition) Reads what a competitor plans from its sitemap. <sub>17 Nov · 6 commits</sub>
+- [**signal**](https://github.com/rkendel1/signal) Asks exactly this question whenever the sources you connected bring something new. <sub>17 Nov · 25 commits</sub>
+- [**competition**](https://github.com/rkendel1/competition) Reads a competitor's sitemap: which pages are new, which markets, and whom they compare with. <sub>17 Nov · 6 commits</sub>
 - [**watcher**](https://github.com/rkendel1/watcher) Helps to decide what to watch tonight. <sub>12 Dec · 10 commits</sub>
 - [**web-signal**](https://github.com/rkendel1/web-signal) Reddit and YouTube without the bait and the repeats. <sub>16 Dec · 10 commits</sub>
 
@@ -183,9 +183,9 @@ Nothing about this question is tested on these pages.
 >
 > <sub>bx</sub>
 
-- [**pax**](https://github.com/rkendel1/pax) Looks at a project and says what is in it, whatever it is written in. <sub>18 Sep · 61 commits</sub>
-- [**appworks**](https://github.com/rkendel1/appworks) Finds what an existing application can do, and replaces it piece by piece. <sub>19 Oct · 126 commits</sub>
-- [**lomi**](https://github.com/rkendel1/lomi) Reads documents, and checks every value against the passage it came from. <sub>26 Nov · 69 commits</sub>
+- [**pax**](https://github.com/rkendel1/pax) Looks at a JavaScript, Python, Rust or Docker project and says what is in it. <sub>18 Sep · 61 commits</sub>
+- [**appworks**](https://github.com/rkendel1/appworks) Finds what an existing application can do. Replacing it piece by piece is planned, not built. <sub>19 Oct · 126 commits</sub>
+- [**lomi**](https://github.com/rkendel1/lomi) Reads documents with proof for each value. A new version reopens only what changed. <sub>26 Nov · 69 commits</sub>
 - [**agent-search**](https://github.com/rkendel1/agent-search) Finds services that already exist, and shows the evidence for each. <sub>9 Dec · 41 commits</sub>
 - [**xls-intel**](https://github.com/rkendel1/xls-intel) Works out the process in a spreadsheet, and proposes an application for it. <sub>21 Dec · 52 commits</sub>
 - [**bx**](https://github.com/rkendel1/bx) Learns what a web application does while you use it. <sub>23 Dec · 5 commits</sub>
