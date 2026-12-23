@@ -21,10 +21,10 @@ const PAGES = ['README.md', ...readdirSync(new URL('questions/', root)).map((f) 
 /** A result in which everything does what the page says. */
 const good = (slug) => ({ experiment: X[slug].id, commit: X[slug].commit, lines: X[slug].wrong.map((w) => w.line), at: '2026-12-21T05:00Z', written: { result: 'past', passed: 9, failed: 0, seconds: 1 }, wrong: X[slug].wrong.map((w) => ({ result: w.expect, passed: 8, failed: w.expect === 'past' ? 0 : 1, seconds: 1, ...(w.expect === 'past' ? {} : { by: ['a test'] }) })) });
 
-test('only an exact issue title starts a run, and only its digit survives', () => {
+test('only an exact issue title starts a run, and only its number survives', () => {
   const h = (t) => hear(t, experiments).ask;
-  assert.equal(h('Run experiment 3'), 'run'); assert.equal(h('  run experiment 3 '), 'run'); assert.equal(h('Run experiment 9'), 'unknown');
-  for (const t of ['Run experiment 3; rm -rf /', 'Run experiment $(id)', 'Run experiment ${{ secrets.X }}', 'Run experiment 3 https://github.com/evil/x', 'Please run experiment 3', 'Run experiment 33', '', 'Run experiment 3\nask=run', 'Run experiment 3\nlist=[1,2,3]', 'This is wrong']) assert.equal(h(t), 'none', t);
+  assert.equal(h('Run experiment 3'), 'run'); assert.equal(h('  run experiment 3 '), 'run'); assert.equal(h('Run experiment 10'), 'run'); assert.equal(h('Run experiment 99'), 'none'); assert.equal(hear('Run experiment 9', experiments.slice(0, 8)).ask, 'unknown');
+  for (const t of ['Run experiment 3; rm -rf /', 'Run experiment $(id)', 'Run experiment ${{ secrets.X }}', 'Run experiment 3 https://github.com/evil/x', 'Please run experiment 3', 'Run experiment 33', 'Run experiment 100', 'Run experiment 1 0', 'Run experiment 0', '', 'Run experiment 3\nask=run', 'Run experiment 3\nlist=[1,2,3]', 'This is wrong']) assert.equal(h(t), 'none', t);
   assert.deepEqual(Object.keys(hear('Run experiment 3', experiments)), ['ask', 'experiment']);
 });
 test('the limits hold, cannot be dodged by renaming an issue, and fail closed', () => {
@@ -84,7 +84,7 @@ test('a page is drawn only from a run that did what the page says, with these li
 });
 test('every experiment on the page was run on GitHub, and every test that caught a line has a link', () => {
   const record = json('record/runs.json'), all = WRITTEN.map(text).join('\n');
-  for (const x of experiments) { const r = resultOf(x, record); assert.ok(r, x.slug); assert.match(r.url, /^https:\/\/github\.com\/rkendel1\/github-cover\/actions\/runs\/\d+$/); assert.ok(all.includes(r.url), `${x.slug}: the page links to its run`); for (const w of r.wrong) for (const n of w.by ?? []) assert.ok(x.tests[n], `${x.slug}: ${n}`); }
+  for (const x of experiments) { const r = resultOf(x, record); if (!r && !all.includes(`| ${x.id} | ${x.question} |`)) continue; assert.ok(r, x.slug); assert.match(r.url, /^https:\/\/github\.com\/rkendel1\/github-cover\/actions\/runs\/\d+$/); assert.ok(all.includes(r.url), `${x.slug}: the page links to its run`); for (const w of r.wrong) for (const n of w.by ?? []) assert.ok(x.tests[n], `${x.slug}: ${n}`); }
 });
 test('the cent: 375.73 is right, 375.75 is the broken result, and both are in the table', () => {
   const rows = text('record/cells.csv').trim().split('\n').slice(1), k2 = rows.find((r) => r.startsWith('Orders,K2,')), r = resultOf(X.cent, json('record/runs.json')); assert.equal(k2, 'Orders,K2,changed,375.73,375.75,375,H2+I2+J2');

@@ -1,10 +1,10 @@
 // Decides what a visitor's issue is asking for, and whether it may run now. Prints lines for $GITHUB_OUTPUT.
-// Only the title is read, and only one exact form counts. All that survives of it is a digit from 1 to 9.
+// Only the title is read, and only one exact form counts. All that survives of it is a number from 1 to 10.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 export const LIMITS = { minutesBetweenRunsOfOne: 60, perPersonPerDay: 3, everyonePerDay: 30 };
 export function hear(title, experiments) {
-  const m = /^\s*run experiment ([1-9])\s*$/i.exec(title);
+  const m = /^\s*run experiment ([1-9]|10)\s*$/i.exec(title);
   if (!m) return { ask: 'none', experiment: '' };
   return { ask: experiments.some((e) => String(e.id) === m[1]) ? 'run' : 'unknown', experiment: m[1] };
 }

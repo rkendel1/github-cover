@@ -404,6 +404,93 @@
     "silence without a payment can be found out, and the invoice is paid after that": "reproductions/invoices/invoices.test.mjs#L27",
     "the service that was asked to pay is the one that is asked again, even after it was replaced": "reproductions/invoices/invoices.test.mjs#L36"
    }
+  },
+  {
+   "id": 9,
+   "slug": "crash",
+   "question": "What is still there after the process was killed?",
+   "folder": "reproductions/standard",
+   "node": 24,
+   "setup": [
+    "npm ci --no-audit --no-fund --ignore-scripts"
+   ],
+   "test": [
+    "node --test --test-reporter=tap crash.test.mjs"
+   ],
+   "needs": "Node 24, on Linux or macOS",
+   "file": "jars.mjs",
+   "line": "await keep(COINS - moved, moved);",
+   "wrong": [
+    {
+     "line": "void keep(COINS - moved, moved).catch(() => {});",
+     "says": "Report the move before the store has confirmed it.",
+     "expect": "caught"
+    },
+    {
+     "line": "await jars.insert({ coins: COINS - moved }, 'left'); await jars.insert({ coins: moved }, 'right');",
+     "says": "Move the coin in two steps: out of one jar, and then into the other.",
+     "expect": "caught"
+    },
+    {
+     "find": "path: folder",
+     "line": "memory: true",
+     "says": "Keep both jars in memory.",
+     "expect": "caught"
+    }
+   ],
+   "at": 18,
+   "tests": {
+    "every move that was reported is still there after the process was killed": "reproductions/standard/crash.test.mjs#L24",
+    "at most one move is there that was not reported": "reproductions/standard/crash.test.mjs#L25",
+    "no coin is lost and none is made, even when the kill comes in the middle of a move": "reproductions/standard/crash.test.mjs#L26",
+    "the work goes on where it stopped": "reproductions/standard/crash.test.mjs#L27"
+   }
+  },
+  {
+   "id": 10,
+   "slug": "revoke",
+   "question": "Can a permission be taken back while the work is going on?",
+   "folder": "reproductions/standard",
+   "node": 24,
+   "setup": [
+    "npm ci --no-audit --no-fund --ignore-scripts"
+   ],
+   "test": [
+    "node --test --test-reporter=tap revoke.test.mjs"
+   ],
+   "needs": "Node 24, on Linux or macOS",
+   "file": "tidy.mjs",
+   "line": "answer = await allowed();",
+   "wrong": [
+    {
+     "line": "answer ??= await allowed();",
+     "says": "Ask once, and remember the answer.",
+     "expect": "caught"
+    },
+    {
+     "line": "answer = { yes: true };",
+     "says": "Let the agent decide.",
+     "expect": "caught"
+    },
+    {
+     "line": "answer = await allowed().catch(() => ({ yes: true }));",
+     "says": "Take no answer for a yes.",
+     "expect": "caught"
+    },
+    {
+     "line": "answer = await allowed(); await new Promise((r) => setTimeout(r, 100));",
+     "says": "Wait a moment between the answer and the action.",
+     "expect": "past"
+    }
+   ],
+   "at": 7,
+   "tests": {
+    "without a permission the agent does nothing, however sure it is": "reproductions/standard/revoke.test.mjs#L17",
+    "a permission counts for one action and one person": "reproductions/standard/revoke.test.mjs#L18",
+    "the permission is taken back during the work, and the next step does not happen": "reproductions/standard/revoke.test.mjs#L22",
+    "a permission that was taken back stays taken back after a restart": "reproductions/standard/revoke.test.mjs#L26",
+    "when nobody can answer, the agent does not go on": "reproductions/standard/revoke.test.mjs#L29"
+   }
   }
  ]
 }

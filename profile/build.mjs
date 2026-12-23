@@ -7,9 +7,8 @@ import { pages } from './pages.mjs';
 import { resultOf } from './state.mjs';
 const root = new URL('../', import.meta.url), text = (p) => readFileSync(new URL(p, root), 'utf8'), json = (p) => JSON.parse(text(p));
 const parse = (csv) => { const [head, ...rows] = csv.trim().split('\n').map((l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'))); return rows.map((r) => Object.fromEntries(head.filter(Boolean).map((h, i) => [h, r[i]]))); };
-const { experiments } = json('experiments/experiments.json'), runs = json('record/runs.json');
+const runs = json('record/runs.json'), experiments = json('experiments/experiments.json').experiments.filter((x) => resultOf(x, runs)); // One that has not run on GitHub yet has nothing to say.
 const data = { experiments, results: Object.fromEntries(experiments.map((x) => [x.slug, resultOf(x, runs)])), work: json('profile/work.json'), made: json('record/work.json'), cells: parse(text('record/cells.csv')), quotations: json('record/quotations.json').quotations, payment: json('record/payment.json'), without: json('record/without.json'), breaks: json('record/breaks.json'), app: text('reproductions/invoices/invoices.mjs').split('\n') };
-const missing = experiments.filter((x) => !data.results[x.slug]).map((x) => x.slug); if (missing.length) throw new Error(`no result as expected for: ${missing.join(', ')}`);
 // How many of the repositories declare a package of each product. The packages are published, and their source is private.
 const PACKAGES = { FeltDB: /^@feltdb\/(?!feltkit$)/, FeltKit: /^@feltdb\/feltkit$/, AppPort: /^@appport\/(?!appboundry$)|^appport$/, AuthBoundry: /^@authboundry\//, AppBoundry: /^@appport\/appboundry$/ };
 const under = [...Object.entries(PACKAGES).map(([name, re]) => ({ name, count: Object.values(data.made.repositories).filter((v) => v.uses.some((u) => re.test(u))).length })), { name: 'Org EVE' }, { name: 'Intent' }];

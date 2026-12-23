@@ -21,7 +21,7 @@ export function answer({ ask, experiment, earlier, result, results, experiments 
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { ASK, EXPERIMENT, EARLIER, RESULT, ISSUE, GH_TOKEN, GITHUB_REPOSITORY, GITHUB_API_URL } = process.env;
-  if (!/^[1-9]\d*$/.test(ISSUE ?? '') || !/^[1-9]$/.test(EXPERIMENT ?? '')) throw new Error('not an issue or not an experiment');
+  if (!/^[1-9]\d*$/.test(ISSUE ?? '') || !/^(?:[1-9]|10)$/.test(EXPERIMENT ?? '')) throw new Error('not an issue or not an experiment');
   const { experiments } = JSON.parse(readFileSync(new URL('./experiments.json', import.meta.url), 'utf8'));
   const a = answer({ ask: ASK, experiment: EXPERIMENT, earlier: EARLIER, result: RESULT, results: readResults(process.argv[2], experiments, { url: runUrl() }), experiments });
   const send = async (method, path, body) => {
