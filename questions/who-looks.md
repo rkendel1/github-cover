@@ -15,9 +15,11 @@ A program asks for something and hears “done”. If that is wrong and nobody l
 
 ## What failed, or changed the answer
 
-**“The record says otherwise” used to count as done.** A tool that works inside other people’s web applications read each record again after a change. When the record disagreed, it kept the word “succeeded” and put a note beside it.
+**“Done” used to win against the record.** A tool that works inside other people’s web applications read each record again after a change. When the record disagreed, it kept the word “succeeded” and put a note beside it.
 
-Then it was pointed at two products that it had not been built for. One of them, Directus, [answers yes](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/e2e/directus.test.mjs#L38-L42) when it is asked to change a record that does not exist. In [the same commit](https://github.com/rkendel1/bx/commit/571a89af0cd668832b74a83e341f949bf3cf8390), the outcome itself became `unknown`. <sub>This was a correction while it was being built, on the same day, and not a lesson from years of use.</sub>
+Then it was pointed at two products that it had not been built for. One of them, Directus, [answers yes](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/e2e/directus.test.mjs#L38-L42) when it is asked to change a record that does not exist. In [the same commit](https://github.com/rkendel1/bx/commit/571a89af0cd668832b74a83e341f949bf3cf8390), the outcome itself became `unknown`.
+
+<sub>This was a correction while it was being built, on the same day, and not a lesson from years of use.</sub>
 
 **And a test could not hear.** The program that plants the forty faults waited for a certain form of answer. A newer version of Node wrote another one, [so no failure was ever detected](https://github.com/rkendel1/clearline/blob/f8f685ab0319a128b8aef1a68d0f99cc59ee861f/docs/test-results.md#L82). It had been asking a question and not understanding the reply.
 

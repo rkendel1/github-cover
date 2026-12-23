@@ -44,9 +44,11 @@ Then both models ran again. Every accepted sentence about the decisions that nee
       '**Look before trying again.** The next worker first searches for what the last one may have left behind. ([handoff](handoff:tests/recovery.test.ts#29-63))',
       '**Test the test.** Plant forty faults, and count how many the tests notice. ([clearline](clearline:docs/test-results.md#82-82))',
     ],
-    changed: `**“The record says otherwise” used to count as done.** A tool that works inside other people’s web applications read each record again after a change. When the record disagreed, it kept the word “succeeded” and put a note beside it.
+    changed: `**“Done” used to win against the record.** A tool that works inside other people’s web applications read each record again after a change. When the record disagreed, it kept the word “succeeded” and put a note beside it.
 
-Then it was pointed at two products that it had not been built for. One of them, Directus, [answers yes](bx:tests/e2e/directus.test.mjs#38-42) when it is asked to change a record that does not exist. In [the same commit](https://github.com/rkendel1/bx/commit/571a89af0cd668832b74a83e341f949bf3cf8390), the outcome itself became \`unknown\`. <sub>This was a correction while it was being built, on the same day, and not a lesson from years of use.</sub>
+Then it was pointed at two products that it had not been built for. One of them, Directus, [answers yes](bx:tests/e2e/directus.test.mjs#38-42) when it is asked to change a record that does not exist. In [the same commit](https://github.com/rkendel1/bx/commit/571a89af0cd668832b74a83e341f949bf3cf8390), the outcome itself became \`unknown\`.
+
+<sub>This was a correction while it was being built, on the same day, and not a lesson from years of use.</sub>
 
 **And a test could not hear.** The program that plants the forty faults waited for a certain form of answer. A newer version of Node wrote another one, [so no failure was ever detected](clearline:docs/test-results.md#82-82). It had been asking a question and not understanding the reply.`,
     exists: { code: [
