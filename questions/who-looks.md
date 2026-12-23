@@ -52,6 +52,12 @@ Then it was pointed at two products that it had not been built for. One of them,
 - Who checks the check? One of those above could not hear.
 - **Aspiration.** One rule for all of this in every product. Today, each project has its own words for it. Several are built on FeltKit, so their `unknown` is one idea used more than once, and not several discoveries.
 
+## Where it meets the others
+
+🟠 **Reality before representation.** An answer is not a change.<br>→ [A fingerprint is not the product.](still-the-same.md)
+
+🟣 **Unknown is an answer.** A lost reply is written down as “unknown”.<br>→ [Not having heard the news has a time limit.](still-say-no.md)
+
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=When%20software%20says%20%E2%80%9Cdone%E2%80%9D%2C%20who%20goes%20back%20and%20looks%3F)** · Next: [If every part has been replaced, is it still the same software?](still-the-same.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=When%20software%20says%20%E2%80%9Cdone%E2%80%9D%2C%20who%20goes%20back%20and%20looks%3F)** · [All five lines](../README.md#where-the-questions-meet)

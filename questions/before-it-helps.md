@@ -35,16 +35,20 @@ It is the same number as in the beginning, and not the same thing. Those 25 it w
 
 ## What stays private
 
-**Private implementation.** A private desktop product was audited screen by screen for words only its builders would understand. Internal terms gave way to plain ones, and technical detail moved a step back.
-
-<sub>This is a description, and not evidence. You cannot check it here. [Why, and what is public about it](../evidence/private.md)</sub>
+Nothing private is needed for this answer. All of it is linked above.
 
 ## Still open
 
 - [No owner has been asked yet.](https://github.com/rkendel1/xls-intel/blob/caf82003154f7440d1b309be9747ac960f175348/docs/OWNER-INTERVIEW.md#L47-L50) Everything above was judged by its makers.
 - A careful person would ask 43 questions about the test workbooks. [The tool raises about five of them.](https://github.com/rkendel1/xls-intel/blob/caf82003154f7440d1b309be9747ac960f175348/docs/OWNER-INTERVIEW.md#L62-L66)
-- How many times may a tool say no before somebody gives up on it? That was not measured.
+- How many times may a tool say no before somebody gives up on it? That was not measured. [A plain rule](../questions/what-stays-fixed.md) at least made it ask less often.
+
+## Where it meets the others
+
+🟣 **Unknown is an answer.** A calculation that cannot be carried over becomes a question.<br>→ [Half a coastline is reported, and not completed.](beyond-the-screen.md)
+
+🟡 **Less to understand.** An owner is asked one thing at a time, with no formula in it.<br>→ [A model needed 61 questions for a spreadsheet, and a rule 35.](what-stays-fixed.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=How%20much%20must%20a%20person%20understand%20before%20it%20helps%20them%3F)** · Next: [When you leave with your work, which copy is the real one?](which-copy.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=How%20much%20must%20a%20person%20understand%20before%20it%20helps%20them%3F)** · [All five lines](../README.md#where-the-questions-meet)

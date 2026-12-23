@@ -43,8 +43,14 @@ What lets a workspace go from one installation to another is an earlier decision
 - Which copy decides after a move, and who says so? [The project names this as open.](https://github.com/rkendel1/collab-space/blob/81ce34cd8b52483ce5a3b989a1932e26850341a7/docs/adr/001-identity-independent-of-hosting.md#L25-L26)
 - Nothing shows that a customer has ever left with their data.
 - The workspace runs without Boundry’s services. It still needs Boundry’s packages.
-- **Aspiration.** To leave with everything, including the permission to act.
+- **Aspiration.** To leave with everything, including the permission to act. A copied permission would only be [an old yes](../questions/still-say-no.md).
+
+## Where it meets the others
+
+🟢 **Capability over coupling.** The work can be taken along. Who had access to it stays behind.<br>→ [A running program follows a name to its next model.](without-the-model.md)
+
+🟠 **Reality before representation.** The same name is not the same copy.<br>→ [The manual is not the world.](beyond-the-screen.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=When%20you%20leave%20with%20your%20work%2C%20which%20copy%20is%20the%20real%20one%3F)** · Next: [What counts as done when it is a parcel, or a phone call?](beyond-the-screen.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=When%20you%20leave%20with%20your%20work%2C%20which%20copy%20is%20the%20real%20one%3F)** · [All five lines](../README.md#where-the-questions-meet)

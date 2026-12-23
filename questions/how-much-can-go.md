@@ -42,8 +42,14 @@ Leaving them out was not wrong. The first decision had even named the moment whe
 ## Still open
 
 - Whether less code makes the next change cheaper. Nothing public here shows it.
-- When a program gets smaller, who has to understand the part that left?
+- When a program gets smaller, who has to understand the part that left? [The next question](../questions/before-it-helps.md) is about that person.
+
+## Where it meets the others
+
+🟢 **Capability over coupling.** The same orders went through on two foundations.<br>→ [The work can be taken along. Who had access to it stays behind.](which-copy.md)
+
+🟡 **Less to understand.** Icons were left out, until a folded menu had no room for words.<br>→ [An owner is asked one thing at a time, with no formula in it.](before-it-helps.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=How%20much%20complexity%20can%20go%20before%20capability%20goes%20with%20it%3F)** · Next: [How much must a person understand before it helps them?](before-it-helps.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=How%20much%20complexity%20can%20go%20before%20capability%20goes%20with%20it%3F)** · [All five lines](../README.md#where-the-questions-meet)

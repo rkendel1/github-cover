@@ -49,9 +49,17 @@ The check on the model’s wording had two surprises as well. It threw out “No
 ## Still open
 
 - A sentence can change its meaning without a new number, name or promise. Every check described here can let it through.
-- Which work needs a rule, and which needs a model? Each of them lost once.
+- Which work needs a rule, and which needs a model? Each of them lost once. The third possibility is [to have no model at all](../questions/without-the-model.md).
 - The tests that decide what “finished” means come from the same project as the work.
+
+## Where it meets the others
+
+🔵 **Products outlive models.** A plain rule beat a model at its own job. In another trial, the rules lost.<br>→ [With the model switched off, the task for tomorrow is still made.](without-the-model.md)
+
+🟣 **Unknown is an answer.** A supplier that is not in the document leaves the field empty.<br>→ [Four of eleven crashes end as “uncertain”.](dies-halfway.md)
+
+🟡 **Less to understand.** A model needed 61 questions for a spreadsheet, and a rule 35.<br>→ [Icons were left out, until a folded menu had no room for words.](how-much-can-go.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20should%20stay%20deterministic%20when%20intelligence%20is%20probabilistic%3F)** · Next: [If it dies halfway, what may the next one assume?](dies-halfway.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20should%20stay%20deterministic%20when%20intelligence%20is%20probabilistic%3F)** · [All five lines](../README.md#where-the-questions-meet)

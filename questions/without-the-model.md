@@ -42,9 +42,15 @@ Then both models ran again. Every accepted sentence about the decisions that nee
 ## Still open
 
 - What the version without a model is worth to somebody. It was tested for being right. Nobody measured whether people would go on using it.
-- Whether the meaning survives a change of model. A check that only looks at words cannot say so.
+- Whether the meaning survives a change of model. A check that only looks at words cannot say so. [Every check on a model’s wording](../questions/what-stays-fixed.md) ends at this point.
 - **Aspiration.** One product that has lived through several generations of models, with its history intact.
+
+## Where it meets the others
+
+🟢 **Capability over coupling.** A running program follows a name to its next model.<br>→ [Shared work gets a new address and keeps its name.](still-the-same.md)
+
+🔵 **Products outlive models.** With the model switched off, the task for tomorrow is still made.<br>→ [In about 260 runs, nothing built around a weak model was shown to make it finish more.](a-better-runtime.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20is%20left%20when%20you%20take%20the%20model%20away%3F)** · Next: [When software says “done”, who goes back and looks?](who-looks.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20is%20left%20when%20you%20take%20the%20model%20away%3F)** · [All five lines](../README.md#where-the-questions-meet)

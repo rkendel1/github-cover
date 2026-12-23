@@ -44,10 +44,16 @@ It also meant that every restart of the controller took the applications down fo
 
 ## Still open
 
-- What should a person do with an honest “uncertain”?
+- What should a person do with an honest “uncertain”? [Somebody has to go and look](../questions/who-looks.md), and that person can be wrong, too.
 - Losing the power, or the whole machine, in the middle of a write.
 - **Aspiration.** Software that does not have to keep running: started when somebody needs it, and gone afterwards.
 
+## Where it meets the others
+
+🟠 **Reality before representation.** A note is not the deed.<br>→ [The same name is not the same copy.](which-copy.md)
+
+🟣 **Unknown is an answer.** Four of eleven crashes end as “uncertain”.<br>→ [A calculation that cannot be carried over becomes a question.](before-it-helps.md)
+
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=If%20it%20dies%20halfway%2C%20what%20may%20the%20next%20one%20assume%3F)** · Next: [How much complexity can go before capability goes with it?](how-much-can-go.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=If%20it%20dies%20halfway%2C%20what%20may%20the%20next%20one%20assume%3F)** · [All five lines](../README.md#where-the-questions-meet)

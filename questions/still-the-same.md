@@ -48,8 +48,15 @@ Neither project says that the one led to the other. Side by side, they show what
 
 - Should a replacement repeat the mistakes of the original?
 - What happens when the data itself has to change its shape.
+- If two copies have the same name, which one is meant? [That became a question of its own.](../questions/which-copy.md)
 - **Aspiration.** Replacing a whole framework under a product while people use it. Nothing public here shows that.
+
+## Where it meets the others
+
+🟢 **Capability over coupling.** Shared work gets a new address and keeps its name.<br>→ [The same orders went through on two foundations.](how-much-can-go.md)
+
+🟠 **Reality before representation.** A fingerprint is not the product.<br>→ [An old yes is not a permission.](still-say-no.md)
 
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=If%20every%20part%20has%20been%20replaced%2C%20is%20it%20still%20the%20same%20software%3F)** · Next: [What is the last moment you can still say no?](still-say-no.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=If%20every%20part%20has%20been%20replaced%2C%20is%20it%20still%20the%20same%20software%3F)** · [All five lines](../README.md#where-the-questions-meet)

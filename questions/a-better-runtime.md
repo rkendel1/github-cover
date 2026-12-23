@@ -43,6 +43,12 @@ Nothing private is needed for this answer. All of it is linked above.
 - Whether the result holds with more trials. The report itself asks for them.
 - **Aspiration.** A runtime that makes a small model good enough for hard work. So far, it makes a small model honest.
 
+## Where it meets the others
+
+🔵 **Products outlive models.** In about 260 runs, nothing built around a weak model was shown to make it finish more.<br>→ [A plain rule beat a model at its own job. In another trial, the rules lost.](what-stays-fixed.md)
+
+🟠 **Reality before representation.** A passed test is not a finished job.<br>→ [A note is not the deed.](dies-halfway.md)
+
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=Can%20a%20better%20runtime%20make%20the%20model%20matter%20less%3F)** · Next: [What should stay deterministic when intelligence is probabilistic?](what-stays-fixed.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=Can%20a%20better%20runtime%20make%20the%20model%20matter%20less%3F)** · [All five lines](../README.md#where-the-questions-meet)

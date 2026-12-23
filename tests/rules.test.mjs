@@ -14,6 +14,7 @@ import { hear, limit, LIMITS } from '../experiments/hear.mjs';
 import { counts, failing } from '../experiments/parse.mjs';
 import { clean, say } from '../experiments/record.mjs';
 import { MACHINERY, plan, stretch } from '../profile/fall.mjs';
+import { LINES, bare } from '../profile/lines.mjs';
 import { links } from '../profile/pages.mjs';
 import { COMMITS, NINE, QUESTIONS } from '../profile/questions.mjs';
 import { expected, resultOf } from '../profile/state.mjs';
@@ -95,12 +96,27 @@ test('the cent: 375.73 is right, 375.75 is the broken result, and both are in th
 test('the profile asks before it names: no repository, and no count of commits, comes before or among the questions', () => {
   const work = json('profile/work.json'), names = [...Object.keys(work.repositories), ...Object.keys(work.also), ...Object.keys(COMMITS)], readme = text('README.md'), shown = readme.replace(/\]\([^)]*\)|(?:href|src|srcset)="[^"]*"/g, '');
   for (const n of names.filter((v) => v !== 'boundry')) assert.doesNotMatch(shown, new RegExp(`(?<![\\w-])${n}(?![\\w-])`), n);
-  assert.doesNotMatch(readme, /github\.com\/rkendel1\/(?!github-cover)/); let at = -1; for (const q of QUESTIONS) { const i = readme.indexOf(`<a href="questions/${q.id}.md">`); assert.ok(i > at, q.id); at = i; assert.ok(readme.includes(`alt="${q.question} ${q.finding}"`), q.id); }
+  assert.doesNotMatch(readme, /github\.com\/rkendel1\/(?!github-cover)/); let at = -1; for (const q of QUESTIONS) { const i = readme.indexOf(`<a href="questions/${q.id}.md">`); assert.ok(i > at, q.id); at = i; assert.ok(readme.includes(`alt="${q.question} ${q.finding} ${LINES.filter((l) => q.id in l.stops).map((l) => l.name).join('. ')}."`), q.id); }
   for (const f of [...WRITTEN, 'record/uses.json', 'profile/work.json']) assert.doesNotMatch(text(f), /\d[\d,.]* (?:commits?\b|of [\d,.]+ commits)|2[,.]?424|3[,.]?992/i, f);
+});
+test('the questions are connected: each lies on two lines or more, and every stop is written down, drawn, and leads to another question', () => {
+  const ids = QUESTIONS.map((q) => q.id), readme = text('README.md');
+  for (const id of ids) assert.ok(LINES.filter((l) => id in l.stops).length >= 2, `${id} stands alone`);
+  for (const l of LINES) {
+    const stops = Object.entries(l.stops), order = stops.map(([id]) => ids.indexOf(id)); assert.ok(stops.length >= 3, l.name); assert.ok(!order.includes(-1), l.name); assert.deepEqual(order, [...order].sort((a, b) => a - b), `${l.name}: the drawing and the text go in the same direction`);
+    stops.forEach(([id, says], i) => {
+      const [next, there] = stops[(i + 1) % stops.length]; assert.match(says, /\[[^[\]]+\]/, 'one link'); assert.ok(readme.includes(says.replace(']', `](questions/${id}.md)`)), says); assert.ok(text(`questions/${id}.md`).includes(`${l.mark} **${l.name}.** ${bare(says)}<br>→ [${bare(there)}](${next}.md)`), `${id}: ${l.name}`);
+      for (const theme of ['light', 'dark']) for (const size of ['wide', 'narrow']) { const svg = text(`assets/${id}-${theme}-${size}.svg`); assert.equal([...svg.matchAll(/<circle class="n"[^>]*fill="(#\w+)"/g)].filter((m) => m[1] === l[theme]).length, 1, `${id}: one stop of ${l.name}`); assert.ok(svg.includes(`>${l.name}</text>`), id); }
+    });
+  }
+});
+test('the manifesto is named, and nothing leads to a copy of it', () => {
+  assert.match(text('README.md'), /The Durable Representation Manifesto has a test for each of them/);
+  for (const f of WRITTEN) assert.doesNotMatch(text(f), /\.pdf\b|r2\.dev/i, f);
 });
 test('every question has its whole investigation, and every statement in it says what it is and what it does not show', () => {
   for (const q of QUESTIONS) {
-    const page = text(`questions/${q.id}.md`); let at = 0; for (const h of ['<h1>', '> **The principle.**', '## What was tried', '## What failed, or changed the answer', '## What exists today', '## What stays private', '## Still open']) { const i = page.indexOf(h); assert.ok(i > at, `${q.id}: ${h}`); at = i; }
+    const page = text(`questions/${q.id}.md`); let at = 0; for (const h of ['<h1>', '> **The principle.**', '## What was tried', '## What failed, or changed the answer', '## What exists today', '## What stays private', '## Still open', '## Where it meets the others']) { const i = page.indexOf(h); assert.ok(i > at, `${q.id}: ${h}`); at = i; }
     const items = [...(q.exists.code ?? []), ...(q.exists.copy ?? [])]; assert.ok(items.length >= 3 && q.tried.length >= 3 && q.open.length >= 2, q.id); assert.ok(new Set(JSON.stringify(q).match(/(?<=\]\()[\w-]+(?=:)/g)).size >= 2, `${q.id}: more than one project stands behind it`);
     for (const [state, says, not] of items) { assert.match(state, /^(Implemented|Tested|Observed)$/); assert.match(says, /\]\(/, says); assert.ok(not && !/\.$/.test(not), says); assert.ok(page.includes(links(`- **${state}.** ${says}<br><sub>Does not show: ${not}.</sub>`, '../')), says); }
     assert.ok(page.includes(q.private ? '**Private implementation.**' : 'Nothing private is needed'), q.id);

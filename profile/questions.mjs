@@ -31,7 +31,7 @@ Then both models ran again. Every accepted sentence about the decisions that nee
       ['Implemented', 'Tasks and memories are meant to be there after two changes of model. A script asks for exactly that. [personalOS](personalOS:e2e/model.mjs#80-91)', 'a recorded run. None was found. And both models in the script are stand-ins'],
     ] },
     private: 'FeltKit lets a running application move to another model without a restart, and every decision keeps a record of which model made it. In Org EVE, the rules about who may do what are ordinary code, so changing the model changes no permission.',
-    open: ['What the version without a model is worth to somebody. It was tested for being right. Nobody measured whether people would go on using it.', 'Whether the meaning survives a change of model. A check that only looks at words cannot say so.', '**Aspiration.** One product that has lived through several generations of models, with its history intact.'],
+    open: ['What the version without a model is worth to somebody. It was tested for being right. Nobody measured whether people would go on using it.', 'Whether the meaning survives a change of model. A check that only looks at words cannot say so. [Every check on a model’s wording](?what-stays-fixed) ends at this point.', '**Aspiration.** One product that has lived through several generations of models, with its history intact.'],
   },
   {
     id: 'who-looks', question: 'When software says “done”, who goes back and looks?', acts: { how: 'claim', on: [3] },
@@ -86,7 +86,7 @@ Neither project says that the one led to the other. Side by side, they show what
       ['Implemented', 'The same source files are built for two hosts. [collab-space](collab-space:scripts/build-artifact.mjs#29-47)', 'the same product on both. [Presence, files, mentions, calls, integrations and AI](collab-space:scripts/build-artifact.mjs#31-32) are left out of the second, and [so is sign-up](collab-space:docs/adr/019-one-product-two-hosts.md#90-97)'],
     ], copy: [['Tested', 'Another store, another payment service: the application does not know their names, and goes on. [The experiment](=parts)', 'that old records move along. They stay in the old store']] },
     private: 'In AppBoundry, applications built by four independent toolchains run through one contract, so the runtime does not need to know what made them. In AppPort experiments, single operations inside two public COBOL sample programs were replaced by new services in other languages, and the programs that called them were not changed. To be accepted, a replacement had to behave like the original, including its oddities. One of the originals stores a balance below zero as a positive number. The new one had to do that too.',
-    open: ['Should a replacement repeat the mistakes of the original?', 'What happens when the data itself has to change its shape.', '**Aspiration.** Replacing a whole framework under a product while people use it. Nothing public here shows that.'],
+    open: ['Should a replacement repeat the mistakes of the original?', 'What happens when the data itself has to change its shape.', 'If two copies have the same name, which one is meant? [That became a question of its own.](?which-copy)', '**Aspiration.** Replacing a whole framework under a product while people use it. Nothing public here shows that.'],
   },
   {
     id: 'still-say-no', question: 'What is the last moment you can still say no?', acts: { how: 'until', on: [9] },
@@ -167,7 +167,7 @@ The check on the model’s wording had two surprises as well. It threw out “No
       ['Tested', '“Yes, 51%” can hide that 82% went to neither yes nor no. The program puts a flag on it. [The experiment](=unsure)', 'that such a warning goes along with wrong answers. The numbers were chosen for the test'],
     ], copy: [['Tested', 'A model may leave a note on an invoice, and may not approve it, whatever the note says. [The application](=parts)', 'a real model']] },
     private: 'In Org EVE the model can propose a call into an application, but ordinary code decides whether it is allowed, and restricted information is withheld at its source. Its evaluator is tested by planting failures, including a reply that claims an action that never happened.',
-    open: ['A sentence can change its meaning without a new number, name or promise. Every check described here can let it through.', 'Which work needs a rule, and which needs a model? Each of them lost once.', 'The tests that decide what “finished” means come from the same project as the work.'],
+    open: ['A sentence can change its meaning without a new number, name or promise. Every check described here can let it through.', 'Which work needs a rule, and which needs a model? Each of them lost once. The third possibility is [to have no model at all](?without-the-model).', 'The tests that decide what “finished” means come from the same project as the work.'],
   },
   {
     id: 'dies-halfway', question: 'If it dies halfway, what may the next one assume?', acts: { how: 'crack', on: [4] },
@@ -192,7 +192,7 @@ It also meant that every restart of the controller took the applications down fo
       ['Tested', 'The database of a phone app is stopped at each step while it tidies its file. It loses nothing that was confirmed. [become](become:tests/phone-feltdb.test.ts#134-154)', 'a phone. The test runs on a computer, with a stand-in for the phone’s files. [Nothing has run on a real iPhone yet](become:docs/backlog.md#638-638)'],
     ], copy: [['Tested', 'A program moves coins and is killed twenty times. Every move that it reported is there, and no coin is lost. [The experiment](=crash)', 'a power cut']] },
     private: 'An AppBoundry experiment started an application only when a request arrived and kept nothing running in between. No action was repeated, but it is an experiment, not a supported mode. FeltDB cuts its own log at every possible byte to check what a crash can leave behind, and does not claim to survive a power cut.',
-    open: ['What should a person do with an honest “uncertain”?', 'Losing the power, or the whole machine, in the middle of a write.', '**Aspiration.** Software that does not have to keep running: started when somebody needs it, and gone afterwards.'],
+    open: ['What should a person do with an honest “uncertain”? [Somebody has to go and look](?who-looks), and that person can be wrong, too.', 'Losing the power, or the whole machine, in the middle of a write.', '**Aspiration.** Software that does not have to keep running: started when somebody needs it, and gone afterwards.'],
   },
   {
     id: 'how-much-can-go', question: 'How much complexity can go before capability goes with it?', acts: { how: 'thin', on: [], all: true },
@@ -218,7 +218,7 @@ Leaving them out was not wrong. The first decision had even named the moment whe
       ['Implemented', 'An integration gave up its own database, its own permissions and its own keys. [github-integration](github-integration:MIGRATION.md#1-17)', 'that anybody moved to it. Nothing of the old programming interface was kept, and access without an account was lost'],
     ] },
     private: 'Moving a private product off a separate database server removed most of its storage dependencies and a server to run. The first replacement was no shorter than the code it replaced.',
-    open: ['Whether less code makes the next change cheaper. Nothing public here shows it.', 'When a program gets smaller, who has to understand the part that left?'],
+    open: ['Whether less code makes the next change cheaper. Nothing public here shows it.', 'When a program gets smaller, who has to understand the part that left? [The next question](?before-it-helps) is about that person.'],
   },
   {
     id: 'before-it-helps', question: 'How much must a person understand before it helps them?', acts: { how: 'shrink', on: [5] },
@@ -243,8 +243,8 @@ It is the same number as in the beginning, and not the same thing. Those 25 it w
       ['Tested', 'An action that was only seen cannot be used. It has to be checked, and then released. [bx](bx:tests/unit/authority.test.ts#36-47)', 'use by anybody outside the project'],
       ['Tested', 'Every formula of a sample workbook that can be checked is worked out again and compared, to the cent. [The experiment](=cent)', 'other workbooks'],
     ] },
-    private: 'A private desktop product was audited screen by screen for words only its builders would understand. Internal terms gave way to plain ones, and technical detail moved a step back.',
-    open: ['[No owner has been asked yet.](xls-intel:docs/OWNER-INTERVIEW.md#47-50) Everything above was judged by its makers.', 'A careful person would ask 43 questions about the test workbooks. [The tool raises about five of them.](xls-intel:docs/OWNER-INTERVIEW.md#62-66)', 'How many times may a tool say no before somebody gives up on it? That was not measured.'],
+    private: null,
+    open: ['[No owner has been asked yet.](xls-intel:docs/OWNER-INTERVIEW.md#47-50) Everything above was judged by its makers.', 'A careful person would ask 43 questions about the test workbooks. [The tool raises about five of them.](xls-intel:docs/OWNER-INTERVIEW.md#62-66)', 'How many times may a tool say no before somebody gives up on it? That was not measured. [A plain rule](?what-stays-fixed) at least made it ask less often.'],
   },
   {
     id: 'which-copy', question: 'When you leave with your work, which copy is the real one?', acts: { how: 'copy', on: [] },
@@ -269,12 +269,12 @@ What lets a workspace go from one installation to another is an earlier decision
       ['Tested', 'After “erase”, the deleted words are no longer in the files on the disk. [cold](cold:test/data-portability.test.js#195-223)', '[browsers, older copies and backups](cold:docs/data-portability.md#79-88)'],
     ] },
     private: 'A FeltKit backup holds one application’s records, history and unfinished work as readable lines with a checksum. Restoring refuses to overwrite anything, and sign-in sessions are left out on purpose.',
-    open: ['Which copy decides after a move, and who says so? [The project names this as open.](collab-space:docs/adr/001-identity-independent-of-hosting.md#25-26)', 'Nothing shows that a customer has ever left with their data.', 'The workspace runs without Boundry’s services. It still needs Boundry’s packages.', '**Aspiration.** To leave with everything, including the permission to act.'],
+    open: ['Which copy decides after a move, and who says so? [The project names this as open.](collab-space:docs/adr/001-identity-independent-of-hosting.md#25-26)', 'Nothing shows that a customer has ever left with their data.', 'The workspace runs without Boundry’s services. It still needs Boundry’s packages.', '**Aspiration.** To leave with everything, including the permission to act. A copied permission would only be [an old yes](?still-say-no).'],
   },
   {
     id: 'beyond-the-screen', question: 'What counts as done when it is a parcel, or a phone call?', acts: { how: 'out', on: [7, 8, 9, 10, 11, 12] },
     finding: 'The cheaper parcel was the one that would have crossed the ocean.',
-    why: 'A wrong number on a screen can be corrected. A wrong poster has been printed, paid for and posted. A wrong phone call has been heard. Software that leaves the screen cannot take things back, so it has to know much better what it does not know.',
+    why: 'A wrong number on a screen can be corrected. A wrong poster has been printed, paid for and posted. A wrong phone call has been heard. Software that leaves the screen cannot take things back. So [the last moment to say no](?still-say-no) is before it acts, and it has to know much better what it does not know.',
     principle: 'The result is what arrives, and not what the system believes.',
     tried: [
       '**Ask the printer, and not the manual.** Orders were placed with a print company’s real test service, and then cancelled. ([color-by-number](color-by-number:docs/print-fulfillment/api-test-log.md#49-76))',

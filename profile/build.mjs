@@ -11,9 +11,9 @@ const parse = (csv) => { const [head, ...rows] = csv.trim().split('\n').map((l) 
 const runs = json('record/runs.json'), experiments = json('experiments/experiments.json').experiments.filter((x) => resultOf(x, runs)); // One that has not run on GitHub yet has nothing to say.
 const data = { experiments, results: Object.fromEntries(experiments.map((x) => [x.slug, resultOf(x, runs)])), work: json('profile/work.json'), uses: json('record/uses.json'), cells: parse(text('record/cells.csv')), quotations: json('record/quotations.json').quotations, payment: json('record/payment.json'), without: json('record/without.json'), breaks: json('record/breaks.json'), app: text('reproductions/invoices/invoices.mjs').split('\n') };
 const files = {}; for (const theme of ['light', 'dark']) for (const size of ['wide', 'narrow']) {
-  const n = size === 'narrow', put = (name, svg) => { files[`assets/${name}-${theme}-${size}.svg`] = svg; }, plan = fall.plan(QUESTIONS, n);
+  const n = size === 'narrow', put = (name, svg) => { files[`assets/${name}-${theme}-${size}.svg`] = svg; }, plan = fall.plan(QUESTIONS, n, true), own = fall.plan(QUESTIONS, n);
   put('wall', fall.opening(plan, theme)); put('invite', fall.invitation(plan, theme)); put('heap', fall.heap(plan, theme));
-  QUESTIONS.forEach((q, i) => { put(q.id, fall.question(plan, i, theme)); put(`page-${q.id}`, fall.question(plan, i, theme, true)); });
+  QUESTIONS.forEach((q, i) => { put(q.id, fall.question(plan, i, theme)); put(`page-${q.id}`, fall.question(own, i, theme, true)); });
   put('cent', draw.wall(data.cells, theme, n)); put('unsure', draw.mass(theme, n));
 }
 Object.assign(files, pages(data));

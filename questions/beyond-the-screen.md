@@ -2,7 +2,7 @@
 
 <h1><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/page-beyond-the-screen-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/page-beyond-the-screen-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/page-beyond-the-screen-dark-wide.svg"><img src="../assets/page-beyond-the-screen-light-wide.svg" width="100%" align="top" alt="What counts as done when it is a parcel, or a phone call? The cheaper parcel was the one that would have crossed the ocean."></picture></h1>
 
-A wrong number on a screen can be corrected. A wrong poster has been printed, paid for and posted. A wrong phone call has been heard. Software that leaves the screen cannot take things back, so it has to know much better what it does not know.
+A wrong number on a screen can be corrected. A wrong poster has been printed, paid for and posted. A wrong phone call has been heard. Software that leaves the screen cannot take things back. So [the last moment to say no](../questions/still-say-no.md) is before it acts, and it has to know much better what it does not know.
 
 > **The principle.** The result is what arrives, and not what the system believes.
 
@@ -46,6 +46,12 @@ The best one is about parcels. For a print to the United States, “Standard” 
 - An order has to go on after the customer has closed the application. [One project names this as its first obstacle.](https://github.com/rkendel1/color-by-number/blob/7603ae1a9585c512a14c161c6ce4362348866e9c/docs/print-fulfillment/readiness.md#L34-L40)
 - **Aspiration.** “Physically verified”, for anything at all.
 
+## Where it meets the others
+
+🟠 **Reality before representation.** The manual is not the world.<br>→ [An answer is not a change.](who-looks.md)
+
+🟣 **Unknown is an answer.** Half a coastline is reported, and not completed.<br>→ [A lost reply is written down as “unknown”.](who-looks.md)
+
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20counts%20as%20done%20when%20it%20is%20a%20parcel%2C%20or%20a%20phone%20call%3F)** · Next: [What is left when you take the model away?](without-the-model.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20counts%20as%20done%20when%20it%20is%20a%20parcel%2C%20or%20a%20phone%20call%3F)** · [All five lines](../README.md#where-the-questions-meet)

@@ -48,6 +48,12 @@ Then [a review](https://github.com/rkendel1/resolver/blob/775d44cd186d048348262b
 - What to do with work that is on its way. One project refuses to deliver it, one lets nobody withdraw it any more, one stops at the next step. Nobody has shown which is right.
 - Thirty seconds, and five minutes, were chosen. Nothing here says that they are the right numbers.
 
+## Where it meets the others
+
+🟠 **Reality before representation.** An old yes is not a permission.<br>→ [A passed test is not a finished job.](a-better-runtime.md)
+
+🟣 **Unknown is an answer.** Not having heard the news has a time limit.<br>→ [A supplier that is not in the document leaves the field empty.](what-stays-fixed.md)
+
 ---
 
-**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20is%20the%20last%20moment%20you%20can%20still%20say%20no%3F)** · Next: [Can a better runtime make the model matter less?](a-better-runtime.md)
+**[Say where this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20is%20the%20last%20moment%20you%20can%20still%20say%20no%3F)** · [All five lines](../README.md#where-the-questions-meet)
