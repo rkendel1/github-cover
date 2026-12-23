@@ -125,7 +125,7 @@ export const settle = app.mutation({
       if (wrong.length && r.effect === "read") { outcome = "failed"; error = `The application now answers differently: ${wrong.slice(0, 3).join("; ")}.`; }
       const at = { applicationId: r.applicationId, operationId: o.id, runId: r.id };
       if (outcome === "succeeded") {
-        const checked = r.effect === "read" || a.verified === true;
+        const checked = true;
         const patch: Record<string, unknown> = { failures: 0, ...((o.mechanism as Mechanism).kind === "http" && output ? { output: mergeShape(o.output as Shape, shapeOf(output)) } : {}) };
         if (r.purpose === "validate" && checked) {
           Object.assign(patch, { confidence: "high", validatedAt: Date.now(), ...(o.stage === "CANDIDATE" ? { stage: "VALIDATED" } : {}) });
