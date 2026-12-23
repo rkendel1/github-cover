@@ -6,7 +6,7 @@ A model is asked for yes or no. The program reports: yes, 51%. That sounds like 
 
 The numbers are an example from a test, and were chosen for it.
 
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/unsure-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/unsure-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/unsure-dark-wide.svg"><img src="../assets/unsure-light-wide.svg" width="100%" alt="The program reports yes 51% and no 49%. As shares of everything the model could have said next, yes got 9%, no got 9%, and 82% went to neither of them."></picture>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/unsure-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/unsure-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/unsure-dark-wide.svg"><img src="../assets/unsure-light-wide.svg" width="100%" align="top" alt="The program reports yes 51% and no 49%. As shares of everything the model could have said next, yes got 9%, no got 9%, and 82% went to neither of them."></picture>
 
 Yes and no shared 18% between them. The other 82% went to `The`: the model was about to start a sentence. Divide 9 by 18, and it looks like an opinion.
 

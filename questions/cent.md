@@ -4,7 +4,7 @@
 
 A workbook runs part of a business. When software replaces it, every number has to survive. One line of the new engine handles every plus sign in a formula.
 
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/cent-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/cent-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/cent-dark-wide.svg"><img src="../assets/cent-light-wide.svg" width="100%" alt="106 squares, one for each formula that can be checked. 13 in column K of the sheet Orders changed when a cent was added to every plus."></picture>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/cent-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/cent-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/cent-dark-wide.svg"><img src="../assets/cent-light-wide.svg" width="100%" align="top" alt="106 squares, one for each formula that can be checked. 13 in column K of the sheet Orders changed when a cent was added to every plus."></picture>
 
 That is what happens with `+ 0.01` in that line. 13 of 106 formulas come out wrong, and 4 of the 19 tests fail.
 

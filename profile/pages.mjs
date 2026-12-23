@@ -11,7 +11,7 @@ export const QUESTIONS = [
   { slug: 'parts', question: 'What still works when you take something away?', from: ['parts'] },
   { slug: 'decision', question: 'Which reason could be wrong without changing the decision?', from: [], note: 'An argument, not a test' },
 ];
-const picture = (name, alt, up = '') => `<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-narrow.svg"><source media="(max-width: 640px)" srcset="${up}assets/${name}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-wide.svg"><img src="${up}assets/${name}-light-wide.svg" width="100%" alt="${alt.replace(/"/g, '&quot;')}"></picture>`;
+const picture = (name, alt, up = '') => `<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-narrow.svg"><source media="(max-width: 640px)" srcset="${up}assets/${name}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-wide.svg"><img src="${up}assets/${name}-light-wide.svg" width="100%" align="top" alt="${alt.replace(/"/g, '&quot;')}"></picture>`;
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`), n = (v) => v.toLocaleString('en-US');
 
 export function pages({ experiments, results, work, made, cells, quotations, payment, without, breaks, app }) {

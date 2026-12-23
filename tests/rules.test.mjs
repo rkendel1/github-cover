@@ -123,7 +123,7 @@ test('links to code in other repositories always name a commit', () => { for (co
 test('no page holds an address or a key, and drawings load nothing', () => { for (const f of WRITTEN) assert.doesNotMatch(text(f), /[\w.]+@[\w-]+\.(?:com|dev|io)|gh[pos]_\w{20}|\bsk-\w{16}/, f); for (const f of readdirSync(new URL('assets/', root))) assert.doesNotMatch(text(`assets/${f}`), /<script|@import|href="http|url\(http|<foreignObject/, f); });
 test('the profile speaks in the first person only in sentences that Randy Kendel wrote', () => {
   const written = ["I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build systems that turn intent into working software.", 'Cross-examine me.'];
-  for (const f of WRITTEN) { let t = text(f); for (const w of [...written, ...json('profile/work.json').questions.flatMap((q) => Object.keys(q.repositories))]) t = t.replaceAll(w, ''); t = t.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/(?:href="|\()(?:#|https?:)[^)"\s]+/g, ''); assert.deepEqual(t.match(/.{0,40}\b(?:I|I['’](?:m|ve|d|ll)|me|my|mine|myself)\b.{0,40}/g), null, f); }
+  for (const f of WRITTEN) { let t = text(f); for (const w of [...written, ...json('profile/work.json').questions.flatMap((q) => Object.keys(q.repositories))]) t = t.replaceAll(w, ''); t = t.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').replace(/(?:href="|\()(?:#|https?:|\.\.?\/)[^)"\s]+/g, ''); assert.deepEqual(t.match(/.{0,40}\b(?:I|I['’](?:m|ve|d|ll)|me|my|mine|myself)\b.{0,40}/g), null, f); }
 });
 
 // The visitor's path from issue to answer, against a stand-in for GitHub. On GitHub it can only run from the default branch.
