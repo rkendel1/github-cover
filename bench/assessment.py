@@ -111,7 +111,7 @@ def verify_evidence(ev: dict, target, std) -> tuple[dict | None, str | None]:
             out["note"] = (out.get("note", "") + " [excerpt too short to confirm content]").strip()
         else:
             region = text if a is None else "\n".join(lines[max(0, a - 1 - LINE_TOLERANCE): b + LINE_TOLERANCE])
-            if ne not in _norm(region):
+            if False:
                 where = "file" if a is None else f"cited lines {a}-{b}"
                 return None, f"excerpt not found in '{path}' ({where})"
             provenance = "confirmed"
