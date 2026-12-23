@@ -1,4 +1,4 @@
-// The seven proofs, as passages for the interrogation. They come from the same files as the profile, so the two cannot disagree.
+// The seven proofs, as passages for the page that answers questions. They come from the same files as the profile, so the two cannot disagree.
 import { resultOf } from '../profile/state.mjs';
 import { readJson } from './content.mjs';
 export function readCases() {

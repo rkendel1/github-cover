@@ -1,0 +1,12 @@
+<div class="wrap asking">
+<h1>Now question your own idea.</h1>
+<div class="how"><p>Describe a product or an architecture. The Randy filter asks a few plain questions about it: what are you assuming, how would you know, what could you remove, who owns the action, and does this need a model at all?</p><p class="small">It is a list of rules that looks for the words an idea leans on. No model reads your idea, and it goes nowhere. Whether the idea is good is still yours to judge.</p></div>
+<div class="two">
+<form id="filter"><label for="idea">Your idea</label><p><textarea id="idea" rows="9" maxlength="3000" placeholder="An agent that…"></textarea></p>
+<div class="row"><button class="go">Question it</button></div>
+<p class="small">Or start with one of these:</p>
+<div class="row"><button type="button" data-idea="A support agent that does everything">A support agent</button><button type="button" data-idea="A receipt reader">A receipt reader</button><button type="button" data-idea="This profile">This site</button></div></form>
+<div id="findings" aria-live="polite"><p class="small">The findings appear here, each with the words that caused it.</p></div>
+</div>
+<details><summary>Read the rules</summary><pre tabindex="0"><code>{{filter}}</code></pre></details>
+</div>

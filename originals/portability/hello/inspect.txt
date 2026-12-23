@@ -1,0 +1,25 @@
+Application: hello
+Version:     0.1.0
+Runtime:     wasm
+Application ID:
+  sha256:0e817864c01244c63576442269dc594e729e284616ddb36fef5f2223a057f975
+Artifact:
+  File:      app.wasm
+  SHA256:    51aad05de57c0a9bfc0c0da51d8cb2c0329b1b2c5ee8799e328ae5c55a2fd1ee
+  Size:      508
+  Integrity: verified
+Capabilities:
+  http:      listen :8080
+  network:   denied
+  filesystem: true
+Config:
+  allowed:   none
+Network:
+  outbound:  runtime policy
+Resources:
+  memory_mb: unlimited
+  timeout_ms: unlimited
+  concurrency: 1
+Storage:
+  mount:     /data
+  path:      .app/data

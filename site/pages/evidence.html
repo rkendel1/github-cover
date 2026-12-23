@@ -1,0 +1,31 @@
+<header class="wrap ask-head low"><h1>What you can check, and what you can’t.</h1></header>
+<div class="wrap essay"><p>Every claim on this site belongs to one of four classes. They are not grades. They say how far you can get without taking anybody’s word for it.</p></div>
+
+<section class="wrap class" id="public" aria-labelledby="public-t"><header><h2 id="public-t">Public implementation</h2><p>{{public}} Each row is one property of one repository. GitHub ran its tests as they are, then broke one line on purpose and ran them again.</p></header>
+<table class="ledger"><caption class="vh">Seven exhibits with their test results</caption><thead><tr><th scope="col">What was tested</th><th scope="col">Tests that pass</th><th scope="col">Fail with one line broken</th></tr></thead><tbody>
+{{rows}}
+</tbody></table>
+<p class="small">All seven results come from <a href="{{run}}">one run on GitHub</a>, {{when}}. A test that passes shows the property above it, under its own conditions. It is not proof of an architecture, and it is not proof of a philosophy.</p>
+<p>The <a href="../decision/">decision about a browser</a> also rests on a public repository, its record and its test.</p></section>
+
+<section class="wrap class" id="reproduction" aria-labelledby="reproduction-t"><header><h2 id="reproduction-t">Public reproduction</h2><p>{{reproduction}} If a reproduction and the original disagree, the original counts.</p></header>
+<dl class="list">
+<div><dt><a href="../break/#citation">The search for a quotation</a></dt><dd>Rewritten from Python. A test compares it with the original, answer by answer.</dd></div>
+<div><dt><a href="../break/#byte">The host for the 508 bytes</a></dt><dd>It checks the same hash as the original host, and does far less.</dd></div>
+<div><dt><a href="../break/#doors">The list with something missing</a></dt><dd>Repeats the shape of a test. The engine from that test is not in it.</dd></div>
+<div><dt>Four stand-ins</dt><dd>For the platform under bx, the server behind the resolver, the authority of the invoice application and the world outside it. Each is named where it is used.</dd></div>
+</dl></section>
+
+<section class="wrap class" id="redacted" aria-labelledby="redacted-t"><header><h2 id="redacted-t">Redacted evidence</h2><p>{{redacted}}</p></header>
+<dl class="list">
+<div><dt><a href="https://boundry.company/stack/evidence/">Boundry’s own evidence map</a></dt><dd>The known position of each part, in words. It says itself that no capability on it should be read as operationally verified.</dd></div>
+<div><dt><a href="https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md">Runs of bx on two real applications</a></dt><dd>Directus 12.8.0 and the admin of Django 6.1.4, with the checks that were made, and one generated application that was deployed. The runs were not repeated for this site.</dd></div>
+<div><dt><a href="https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/ORG-EVE.md">bx working with Org EVE</a></dt><dd>A public description of how an application uses a part whose source is private.</dd></div>
+</dl></section>
+
+<section class="ivory band" id="private" aria-labelledby="private-t"><div class="wrap class"><header><h2 id="private-t">Private implementation</h2><p>{{private}} This is where most of the work is.</p></header>
+<table class="ledger gaps"><caption class="vh">Private parts, what is visible of them, and what is missing</caption><thead><tr><th scope="col">Part</th><th scope="col">What you can see</th><th scope="col">The gap</th></tr></thead><tbody>
+{{parts}}
+</tbody></table>
+<p>Six of the seven have a published package. That puts them in between: you can download what was built, read it and run it, as this site does with two of them. Their sources, their history and their own tests stay out of reach.</p></div></section>
+<p class="wrap next"><span>Don’t take the table’s word for it</span><a href="../break/">Break something</a></p>

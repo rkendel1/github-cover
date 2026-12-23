@@ -1,5 +1,5 @@
 <!-- Written by profile/build.mjs. Edit proofs/proofs.json instead. -->
-[← All seven](../README.md)
+[← Randy Kendel](../README.md)
 
 > [!NOTE]
 > **Draft for review.** Not approved and not published.

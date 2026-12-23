@@ -4,7 +4,9 @@
 //   node build/check.mjs --live       also that the published site answers at the address we chose, and nowhere else
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { ROOT, readJson, readKnowledge } from './content.mjs';
+import { checkCopies, checkOutside } from './originals.mjs';
 const problems = [], bad = (m) => problems.push(m), external = new Set(), config = readJson('profile/config.json'), repo = process.env.GITHUB_REPOSITORY || config.repo;
 const text = (f) => readFileSync(f, 'utf8');
 const exists = (p) => existsSync(p) && (statSync(p).isDirectory() ? existsSync(join(p, 'index.html')) || !p.includes('/dist') : true);
@@ -39,13 +41,13 @@ else {
     if (name !== '404.html') for (const re of [/<title>[^<]+/, /name="description" content="[^"]+/, ...(config.site ? [/property="og:image"/, /rel="canonical"/] : [/name="robots" content="noindex"/]), /Content-Security-Policy/, /<html lang="en">/]) if (!re.test(t)) bad(`${name}: ${re} is missing`);
     for (const m of t.matchAll(/"url":\s?"(https:[^"]+)"/g)) outside(m[1]);
   }
-  const first = ['index.html', 'style.css', 'js/interrogate.js', 'js/retrieval.js', 'js/grounding.js', 'js/model.js', 'fonts/archivo.woff2', 'fonts/serif.woff2', 'fonts/serif-italic.woff2'].reduce((n, f) => n + statSync(join(dist, f)).size, 0);
-  console.log(`first visit: ${(first / 1000).toFixed(0)} KB before compression, without the model`); if (first > 400_000) bad(`the first visit weighs ${first} bytes`);
+  const need = [['the front page', ['index.html', 'style.css', 'js/main.js', 'js/kit.js', 'js/experiments/cent.js', 'run/cent.js', 'run/probe.js', 'run/order-tracker.xlsx', 'fonts/archivo.woff2', 'fonts/serif.woff2', 'fonts/mono.woff2']], ['the running application', ['architecture/index.html', 'style.css', 'js/architecture.js', 'js/kit.js', 'run/app.js', 'fonts/archivo.woff2', 'fonts/serif.woff2', 'fonts/mono.woff2']]];
+  for (const [what, list] of need) { const n = list.reduce((sum, f) => sum + statSync(join(dist, f)).size, 0), z = list.reduce((sum, f) => { const b = readFileSync(join(dist, f)); return sum + (/woff2|xlsx/.test(f) ? b.length : gzipSync(b).length); }, 0); console.log(`${what}: ${(n / 1000).toFixed(0)} KB, ${(z / 1000).toFixed(0)} KB compressed`); if (z > 400_000) bad(`${what} weighs ${z} bytes`); }
 }
 // Nothing private, and no trackers.
 const files = [...md.map((f) => join(ROOT, f)), ...walk(join(ROOT, 'site')), ...walk(join(ROOT, 'knowledge')), ...walk(join(ROOT, 'proofs')), ...walk(join(ROOT, 'record'))].filter((f) => /\.(md|json|js|html|css|mjs)$/.test(f));
 for (const f of files) { const t = text(f); if (/[\w.+-]+@(?!users\.noreply)[\w-]+\.(?:com|net|org|io)\b/.test(t.replace(/@(?:feltdb|appport|authboundry|distribution-protocol)\//g, ''))) bad(`${relative(ROOT, f)}: looks like an email address`); if (/gh[ps]_\w{20}|sk-[\w-]{20}|AKIA\w{16}|google-analytics|googletagmanager|segment\.io/.test(t)) bad(`${relative(ROOT, f)}: a secret or a tracker`); }
-readKnowledge();
+readKnowledge(); problems.push(...checkCopies());
 
 if (process.argv.includes('--external')) {
   const get = async (u, how = {}) => { for (let i = 0; i < 3; i++) { try { const r = await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'Mozilla/5.0 (link check)' }, ...how }); if (r.status < 500 && r.status !== 429) return r; } catch { /* try again */ } await new Promise((r) => setTimeout(r, 1500 * (i + 1))); } return { status: 0, ok: false, text: async () => '' }; };
@@ -57,10 +59,11 @@ if (process.argv.includes('--external')) {
     const e = exhibits.find((y) => String(y.id) === id), lines = (await (await get(`https://raw.githubusercontent.com/${e.repo}/${e.commit}/${x.path}`)).text()).split('\n').slice(x.from - 1, x.to); n++;
     if (lines.map((l) => l.trim()).join('\n') !== x.code.split('\n').map((l) => l.trim()).join('\n')) bad(`proof ${id}: the excerpt of ${x.path} differs from GitHub`);
   })));
-  console.log(`${urls.length - blocked} outside links work or were checked, ${blocked} refused the check, ${n} excerpts compared with GitHub`);
+  const copies = await checkOutside(); problems.push(...copies.problems);
+  console.log(`${urls.length - blocked} outside links work or were checked, ${blocked} refused the check, ${n} excerpts and ${copies.files} copied files compared with GitHub`);
 }
 if (process.argv.includes('--live')) {
   if (!config.site) bad('no address has been chosen: set "site" in profile/config.json');
-  else for (const p of ['', 'lab/', 'journey/']) { const u = config.site + p, r = await fetch(u, { signal: AbortSignal.timeout(20_000) }).catch((e) => ({ url: e.message })), t = r.ok ? await r.text() : ''; if (r.url !== u) bad(`${u} ended at ${r.url}`); else if (!t.includes(`rel="canonical" href="${u}"`)) bad(`${u} is not this site`); }
+  else for (const p of ['', 'break/', 'architecture/', 'decision/', 'evidence/', 'ask/']) { const u = config.site + p, r = await fetch(u, { signal: AbortSignal.timeout(20_000) }).catch((e) => ({ url: e.message })), t = r.ok ? await r.text() : ''; if (r.url !== u) bad(`${u} ended at ${r.url}`); else if (!t.includes(`rel="canonical" href="${u}"`)) bad(`${u} is not this site`); }
 }
 console.log(problems.length ? problems.join('\n') : 'no problems found'); process.exit(problems.length ? 1 : 0);

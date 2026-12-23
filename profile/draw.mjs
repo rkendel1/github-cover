@@ -1,6 +1,6 @@
 // The plates. Each shows what one repository proves, the test that shows it, and what happens when one line of it is broken.
 import { good } from './state.mjs';
-import { begin, defs, face, fit, measure, outline, plain, said, saidItalic, wide } from './type.mjs';
+import { begin, defs, face, fit, measure, outline, plain, said, wide } from './type.mjs';
 const C = { ground: '#0f1f1a', line: '#3a544b', text: '#eceee4', quiet: '#a3b5ac', thread: '#f4a759' };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const path = (d, fill, more = '') => `<g fill="${fill}"${more}>${d}</g>`;
@@ -11,34 +11,19 @@ const wrap = (font, s, size, width) => {
 };
 const svg = (w, h, title, body, style = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title>${style ? `<style>${style}</style>` : ''}${defs()}<rect width="${w}" height="${h}" fill="${C.ground}"/>${body}</svg>\n`;
-// The thread is drawn once. If a viewer asks for less motion, or CSS does not run, it is simply there.
-const draws = `.t{stroke-dasharray:1;stroke-dashoffset:0;animation:t 1.8s cubic-bezier(.3,0,.2,1) .3s backwards}@keyframes t{from{stroke-dashoffset:1}}@media(prefers-reduced-motion:reduce){.t{animation:none}}`;
 
-export const TAG = 'Seven demonstrations. Run each test, then watch it fail on purpose.';
+/** The opening plate, in the look of the site: two statements, and a gap in a line where a visitor's own words go. */
 export function header(narrow) {
   begin();
-  const W = narrow ? 640 : 1200, M = narrow ? 32 : 48, inner = W - 2 * M;
-  const title = 'Software was never the destination. Making capability accessible is. Cross-examine me.';
-  let b = '', y;
-  if (narrow) {
-    y = 76; for (const l of ['Software was never', 'the destination.']) { b += text(said(46), l, 46, M, y, C.text); y += 54; }
-    y += 6; for (const l of ['Making capability', 'accessible is.']) { b += text(saidItalic(46), l, 46, M, y, C.text); y += 54; }
-  } else {
-    b += text(said(50), 'Software was never the destination.', 50, M, 92, C.text);
-    b += text(saidItalic(50), 'Making capability accessible is.', 50, M, 156, C.text);
-    y = 170;
-  }
-  const f = wide(820), lines = narrow ? ['Cross-', 'examine', 'me'] : ['Cross-examine', 'me'];
-  const size = fit(f, narrow ? 'examine' : 'Cross-examine', inner + (narrow ? 6 : 8)), step = size * 0.94;
-  y += size * (narrow ? 0.86 : 1.02); let last;
-  for (const l of lines) { last = outline(f, l, size, M - size * 0.05, y); b += path(last.d, C.text); y += step; }
-  y -= step;
-  const r = size * 0.095, cx = M - size * 0.05 + last.width + r * 1.75, cy = y - r, end = W - M;
-  b += `<path class="t" pathLength="1" d="M${cx} ${cy}H${end}" stroke="${C.thread}" stroke-width="${narrow ? 5 : 6}" fill="none"/>`;
-  b += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.thread}"/>`;
-  const small = narrow ? 27 : 30; y += narrow ? 72 : 82;
-  for (const l of narrow ? ['Seven demonstrations. Run each test,', 'then watch it fail on purpose.'] : [TAG]) { b += text(plain(560), l, small, M, y, C.text); y += 42; }
-  return svg(W, Math.round(y - 42 + (narrow ? 44 : 50)), `${title} ${TAG}`, b, draws);
+  const W = narrow ? 640 : 1200, M = narrow ? 32 : 48, tight = face('sans', { wdth: 62, wght: 640 }), broad = face('sans', { wdth: 118, wght: 440 });
+  const title = 'Software was never the destination. Making capability accessible is. Cross-examine me.', big = fit(tight, 'Software was never', W - 2 * M - (narrow ? 0 : 190)), second = narrow ? 40 : 50, ask = narrow ? 58 : 76;
+  let b = '', y = M + big * 0.78;
+  for (const l of ['Software was never', 'the destination.']) { b += text(tight, l, big, M - big * 0.02, y, C.text, { tracking: -big * 0.012 }); y += big * 0.88; }
+  y += second * (narrow ? 0.15 : 0.02); for (const l of narrow ? ['Making capability', 'accessible is.'] : ['Making capability accessible is.']) { b += text(broad, l, second, M, y, C.thread); y += second * 1.12; }
+  y += narrow ? 72 : 78; const x = M + 24, width = measure(tight, 'Cross-examine me.', ask), top = y - ask * 0.92, end = y + ask * 0.3, right = x + width + 40, hook = 16;
+  b += text(tight, 'Cross-examine me.', ask, x, y, C.text);
+  b += `<path d="M${M + hook} ${top}H${M + 2}V${end}h${hook - 2}M${right - hook} ${top}h${hook}V${end}h-${hook}" stroke="${C.thread}" stroke-width="4" fill="none"/><path class="c" d="M${x + width + 12} ${top + 14}V${end - 14}" stroke="${C.thread}" stroke-width="4"/>`;
+  return svg(W, Math.round(end + M), title, b, '.c{animation:c 1.2s steps(1) 4}@keyframes c{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.c{animation:none}}');
 }
 
 const tick = (x, y, r) => `<path d="M${x - r} ${y}l${r * 0.75} ${r * 0.8}l${r * 1.3} ${-r * 1.6}" stroke="${C.thread}" stroke-width="4" fill="none"/>`;
@@ -63,16 +48,4 @@ export function proofPlate(proof, result, narrow) {
   }
   const alt = `${proof.name}: ${proof.proves} ${rows.map(([, h, l]) => `${h}: ${l}`).join(' ')}`;
   return { svg: svg(W, Math.round(y + 8), alt, b), alt };
-}
-
-export function door(word, line, narrow) {
-  begin();
-  const W = narrow ? 640 : 1200, M = narrow ? 32 : 48, H = narrow ? 168 : 132;
-  const size = narrow ? 50 : 54;
-  let b = text(wide(780), word, size, M, narrow ? 76 : 84, C.text);
-  if (narrow) b += text(said(27), line, 27, M, 122, C.quiet); else b += text(said(28), line, 28, 470, 82, C.quiet);
-  const ax = W - M - 34, ay = narrow ? 58 : 66;
-  b += `<path d="M${ax} ${ay}h32m-13 -13l13 13l-13 13" stroke="${C.thread}" stroke-width="4" fill="none"/>`;
-  b += `<path d="M${M} ${H - 1}H${W - M}" stroke="${C.line}" stroke-width="2"/>`;
-  return svg(W, H, `${word}. ${line}`, b);
 }

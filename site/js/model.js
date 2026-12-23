@@ -1,4 +1,4 @@
-// Chooses how the model can run on this device, and talks to the worker. Shared by the interrogation and the lab.
+// Chooses how the model can run on this device, and talks to the worker. Used by the page that answers questions.
 export const MODEL = { id: 'HuggingFaceTB/SmolLM2-360M-Instruct', name: 'SmolLM2 360M', revision: 'a10cc1512eabd3dde888204e902eca88bddb4951' };
 const base = new URL('../', import.meta.url).href;
 const MB = { q4f16: 273, q4: 388 };

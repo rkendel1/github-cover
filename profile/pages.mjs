@@ -9,21 +9,23 @@ const run = (c, ctx) => issue(ctx.repo, 'rerun', `Re-run exhibit ${c.proof.id}`)
 /** Shown until the words have been approved. */
 export const draftNote = '> [!NOTE]\n> **Draft for review.** Not approved and not published.\n';
 
-export function readme(cases, ctx) {
-  const door = ([n, ...words]) => { const p = picture(n, words.join('. '), ''); return ctx.site ? `<a href="${ctx.site}${n === 'interrogate' ? '' : `${n}/`}">${p}</a>` : p; };
-  return `<!-- Written by profile/build.mjs from proofs/, exhibits/ and record/. Edit those, not this file. -->
-${ctx.draft ? `${draftNote}\n` : ''}${picture('open', ctx.open, '')}
+const QUESTIONS = [['move', 'Is it still the same software when it moves?'], ['know', 'It said it was done. Was it?'], ['doubt', 'How sure is 51%?'], ['compose', 'What still works when you take something away?']];
+export function readme(ctx) {
+  const plate = picture('open', ctx.open ?? '', ''), to = (p, t) => (ctx.site ? `[${t}](${ctx.site}${p})` : t);
+  return `<!-- Written by profile/build.mjs. Edit profile/pages.mjs, not this file. -->
+${ctx.draft ? `${draftNote}\n` : ''}${ctx.site ? `<a href="${ctx.site}">${plate}</a>` : plate}
 
 I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build systems that turn intent into working software.
 
-Below are seven demonstrations, one for each repository. **Each one says what its test shows, and you can run that test from this page.** GitHub runs it, breaks one line of the code on purpose, and runs it again, so you can see whether the test notices.
+This page is only the door. Behind it, you can change a line of real code and see what notices, take an application apart while it runs, and argue with an engineering decision. All of it happens in your browser. Most of the work is in private repositories, so the site also says what you can check for yourself and what you can't.
 
-${cases.map((c) => `<a href="proofs/${c.file}">${picture(`proof-${c.proof.id}`, c.alt, '')}</a>\n\n**[See how it works](proofs/${c.file})** · [Run it yourself](${run(c, ctx)}) · [Repository](https://github.com/${c.exhibit.repo})\n`).join('\n<br>\n\n')}
-<br>
+### ${ctx.site ? `[Come in and break something](${ctx.site})` : 'The site is not published yet'}
+${ctx.site ? '' : '\nTo open it from a copy of this repository, with Node 22 or later: `npm ci && npm run dev`\n'}
+Or start with a question:
 
-${ctx.doors.map(door).join('\n\n')}
+${QUESTIONS.map(([p, q]) => `- ${to(`${p}/`, q)}`).join('\n')}
 
-[More work](docs/work.md) · [Boundry](https://boundry.company) · [Career](https://www.randykendel.com) · [How this page works](docs/how-it-works.md)
+<sub>Staying on GitHub? Each of these seven repositories has a test that you can run from here, and then watch fail on purpose: ${ctx.exhibits ?? ''}. · [How this is made](docs/how-it-works.md) · [Career](https://www.randykendel.com)</sub>
 `;
 }
 
@@ -32,7 +34,7 @@ export function proofPage(c, cases, ctx) {
   const code = (k) => `${proof[k].says}\n\n\`\`\`${lang(e[k].path)}\n${e[k].code}\n\`\`\`\n\n[${e[k].path}, lines ${e[k].from}–${e[k].to}](${blob(x, e[k].path, e[k].from, e[k].to)})`;
   const fold = (title, body) => `<details>\n<summary><b>${title}</b></summary>\n\n<br>\n\n${body}\n\n</details>\n`;
   return `<!-- Written by profile/build.mjs. Edit proofs/proofs.json instead. -->
-[← All seven](../README.md)
+[← Randy Kendel](../README.md)
 
 ${ctx.draft ? `${draftNote}\n` : ''}${picture(`proof-${proof.id}`, c.alt, '../')}
 

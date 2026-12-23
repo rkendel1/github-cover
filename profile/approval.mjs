@@ -5,7 +5,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { TAG } from './draw.mjs';
 import { readme } from './pages.mjs';
 const at = (p) => new URL(`../${p}`, import.meta.url), text = (p) => readFileSync(at(p), 'utf8'), json = (p) => JSON.parse(text(p));
 const COPY = 'review/first-person-copy.md', APPROVAL = 'profile/approval.json';
@@ -18,37 +17,33 @@ export const mine = (s) => [...new Set(s.split(/\n\s*\n|\n(?=[-|#>])/).flatMap((
 const prose = (md) => [...new Set(md.replace(/```[\s\S]*?```/g, '').split('\n').map((l) => plain(l).replace(/^[\s>#-]+|[*`]/g, '').replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim()).filter((l) => /[a-z]{2}/i.test(l) && !/^←|\bx\/x\b|^x, lines|^Status$|What it means$|^When Where|^Claim Verdict|^… \(claim 0|^The (claim|property) …/.test(l)).map((l) => l.replace(/\b(claim|exhibit) 0\b/g, '$1 …')))];
 const strings = (code) => mine([...code.replace(/^\s*\/\/.*$/gm, '').matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)].map((m) => (m[1] ?? m[2] ?? m[3]).replace(/\$\{[^}]*\}/g, '…')).filter((s) => / /.test(s)).join('\n\n'));
 const list = (a) => (a.length ? a.map((s) => `- ${s}`).join('\n') : 'None.');
+const words = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(words) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => (/^(id|kind|area|exhibit|url|href|package|type|rules|costs|on|slug|sources|when)$/.test(k) ? [] : words(x))) : []).map(plain).map((t) => t.replace(/\s+/g, ' ').trim()).filter((t) => /[a-z]{2} /i.test(t));
 export function copy() {
-  const { proofs } = json('proofs/proofs.json'), stops = json('site/journey/stops.json'), doors = json('profile/doors.json');
-  const front = readme([], { repo: 'x/x', site: 'x/', draft: false, doors, open: '' }), knowledge = readdirSync(at('knowledge')).filter((f) => f.endsWith('.md')).sort();
-  const site = (n, js) => list([...mine(text(`site/${n}.html`)), ...js.flatMap((f) => strings(text(f)))]);
+  const { proofs } = json('proofs/proofs.json'), knowledge = readdirSync(at('knowledge')).filter((f) => f.endsWith('.md')).sort(), pages = readdirSync(at('site/pages')).filter((f) => f.endsWith('.html')).sort(), code = [...readdirSync(at('site/js')).filter((f) => f.endsWith('.js')).map((f) => `site/js/${f}`), ...readdirSync(at('site/js/experiments')).map((f) => `site/js/experiments/${f}`), 'build/build.mjs', 'build/pages.mjs'].sort();
+  const sets = ['experiments', 'parts', 'decision', 'private'].filter((n) => existsSync(at(`site/${n}.json`))), front = [null, 'x/'].map((site) => readme({ repo: 'x/x', site, draft: false })).join('\n');
   return `# The words that need your approval
 
 Written by profile/approval.mjs from the files that hold them. Edit those, not this one.
 
-## The front page
+## Where the site speaks as you
 
-${list(['Software was never the destination. Making capability accessible is.', 'Cross-examine me.', TAG, ...prose(front)])}
+${list([...new Set([...pages.flatMap((f) => mine(text(`site/pages/${f}`))), ...sets.flatMap((n) => words(json(`site/${n}.json`)).flatMap(mine)), ...code.flatMap((f) => strings(text(f)))])])}
 
-## The seven proofs
+## The front page on GitHub
+
+${list(prose(front))}
+
+## The pages
+
+${pages.map((f) => `**${f}**\n\n${list(prose(text(`site/pages/${f}`)))}`).join('\n\n')}
+
+${sets.map((n) => `## ${{ experiments: 'The experiments', parts: 'The parts of the running application', decision: 'The decision', private: 'What is private' }[n]}\n\n${list(words(json(`site/${n}.json`)))}`).join('\n\n')}
+
+## The seven exhibits
 
 ${proofs.map((p) => `### ${p.name}\n\n**${p.proves}**\n\n*${p.idea}*\n\n${p.how}\n\n- As written: ${p.holds}\n- With the line broken: ${p.broken}\n- Shown with: ${p.shown}${p.note ? `\n- How to read it: ${p.note}` : ''}${p.more ? `\n- ${p.more.says}` : ''}\n- Above the code: ${p.implementation.says}\n- Above the test: ${p.test.says}`).join('\n\n')}
 
-## The linked pages, where they say I, me or my
-
-**Interrogate**
-
-${site('interrogate', ['site/js/interrogate.js', 'build/build.mjs'])}
-
-**Lab**
-
-${site('lab', ['site/js/lab.js', 'site/lab/filter.js'])}
-
-**Journey**
-
-${list([...mine(text('site/journey.html')), ...stops.flatMap((s) => mine([s.text, s.owns, s.not, s.broken?.text ?? ''].join('\n\n')))])}
-
-## What the interrogation says about you
+## What the site answers about you
 
 ${knowledge.map((f) => { const t = text(`knowledge/${f}`), title = /^title: (.*)$/m.exec(t)[1]; return `**${title}.** ${t.split(/\n---\n/)[1].trim()}`; }).join('\n\n')}
 `;

@@ -16,9 +16,8 @@ import { readJson } from '../../build/content.mjs';
 import { compareSentence } from '../../site/js/grounding.js';
 import { approved, copy, fingerprint } from '../../profile/approval.mjs';
 import { evaluate } from '../eval/retrieval.mjs';
-import { runCoupled, runDeclared } from '../../site/lab/apps.js';
-import { due, tally } from '../../site/lab/due.js';
-import { examples, filter } from '../../site/lab/filter.js';
+import { due, tally } from '../../site/js/invoice-date.js';
+import { examples, filter } from '../../site/js/filter.js';
 const { exhibits } = readJson('exhibits/exhibits.json'), { proofs } = readJson('proofs/proofs.json'), excerpts = readJson('proofs/excerpts.json');
 const page = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8');
 const at = (iso, exhibit = 3) => ({ runs: [{ exhibit, where: 'github', at: iso, commit: exhibits.find((e) => e.id === exhibit).commit, intact: { ok: true, passed: 5, failed: 0 }, sabotaged: { noticed: true, failed: 3 } }] });
@@ -95,7 +94,7 @@ test('every number on the profile is in the record', () => {
   assert.equal(proofs.length, exhibits.length);
   for (const p of proofs) {
     const r = resultOf(exhibits.find((e) => e.id === p.id), record), own = page(`proofs/${p.slug}.md`);
-    assert.ok(good(r), p.name); assert.ok(front.includes(`${p.proves} As written: ${p.holds}. ${r.intact.passed} tests pass. One line broken: ${p.broken} ${r.sabotaged.failed} test`), p.name); assert.ok(front.includes(`caught it. Shown with: ${p.shown}.`), `${p.name}: the front page says how far the test reaches`);
+    assert.ok(good(r), p.name); assert.ok(front.includes(`[${p.name}](proofs/${p.slug}.md)`), `${p.name}: the front page still leads to it`); assert.ok(own.includes(`${p.proves} As written: ${p.holds}. ${r.intact.passed} tests pass. One line broken: ${p.broken} ${r.sabotaged.failed} test`), p.name); assert.ok(own.includes(`caught it. Shown with: ${p.shown}.`), `${p.name}: the page says how far the test reaches`);
     if (r.intact.measured) { const [m, of] = r.intact.measured, b = r.sabotaged.measured; assert.ok(m === of && p.proves.startsWith(`All ${m} `) && p.holds.startsWith(`${m} of ${of} `) && p.broken.includes(`${of - b[0]} of the ${of} `), `${p.name}: what it measured`); }
     assert.ok(own.includes(`${r.intact.passed} pass`) && own.includes(`${r.sabotaged.failed} fail`), p.name); assert.ok(p.shown, `${p.name}: says what it was shown with`);
   }
@@ -114,7 +113,7 @@ test('the wording comparison notices new words and turned-around sentences', () 
   for (const s of ['Yes, it was tested on real hardware.', 'Physical hardware has been tested.', 'It was tested with a real MQTT broker by Siemens.', 'It was tested with 40 simulated devices.', 'Yes.']) assert.ok(!ok(s), s);
 });
 test('a model answer is never presented as checked', () => {
-  const shown = ['site/js/interrogate.js', 'site/interrogate.html', 'build/build.mjs', 'knowledge/this-assistant.md'].map(page).join('\n').toLowerCase();
+  const shown = ['site/js/interrogate.js', 'site/pages/ask.html', 'build/build.mjs', 'knowledge/this-assistant.md'].map(page).join('\n').toLowerCase();
   for (const w of ['fact-check', 'fact check', 'verified by', 'struck out', 'supported by the record', 'matches the record']) assert.ok(!shown.includes(w), w);
   assert.match(shown, /nothing here can tell you whether these sentences are true/); assert.match(shown, /unverified/);
 });
@@ -125,12 +124,6 @@ test('nothing is published until the exact words are approved', () => {
   for (const p of proofs) for (const k of ['proves', 'idea', 'how', 'broken', 'holds', 'shown']) assert.ok(words.includes(p[k]), `${p.name}: ${k}`);
   const flat = (t) => t.toLowerCase().replace(/<[^>]+>|\]\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), whole = flat(words);
   for (const l of page('README.md').split('\n').filter((x) => /^[A-Z]/.test(x))) assert.ok(whole.includes(flat(l)), l);
-});
-test('coupling: the declared version loses only what depends on the missing part', () => {
-  const n = (rows) => rows.filter((r) => r.ok).length, base = { storage: 'table', identity: true, currency: true, notify: true };
-  assert.deepEqual([n(runCoupled(base)), n(runDeclared(base))], [4, 4]);
-  assert.deepEqual([n(runCoupled({ ...base, currency: false })), n(runDeclared({ ...base, currency: false }))], [0, 3]);
-  assert.deepEqual([n(runCoupled({ ...base, storage: 'document' })), n(runDeclared({ ...base, storage: 'document' }))], [2, 4]);
 });
 test('due dates: the code answers or refuses, and never guesses', () => {
   assert.equal(due('Invoice dated 14 March 2026, net 30.').date, '2026-04-13'); assert.equal(due('2024-02-28 net 1').date, '2024-02-29');

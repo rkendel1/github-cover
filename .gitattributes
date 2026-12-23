@@ -1,0 +1,4 @@
+originals/** linguist-vendored
+*.wasm binary
+*.xlsx binary
+originals/** -text

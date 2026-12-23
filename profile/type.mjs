@@ -8,7 +8,6 @@ const open = async (p) => fontkit.create(Buffer.from(await wawoff.decompress(rea
 const sources = {
   sans: await open('archivo/files/archivo-latin-wdth-normal.woff2'),
   serif: await open('source-serif-4/files/source-serif-4-latin-opsz-normal.woff2'),
-  italic: await open('source-serif-4/files/source-serif-4-latin-opsz-italic.woff2'),
 };
 const cache = new Map();
 export function face(name, axes) {
@@ -19,7 +18,6 @@ export function face(name, axes) {
 export const wide = (w = 800) => face('sans', { wdth: 125, wght: w });
 export const plain = (w = 500) => face('sans', { wdth: 100, wght: w });
 export const said = (size) => face('serif', { opsz: Math.min(60, Math.max(8, size)), wght: 400 });
-export const saidItalic = (size) => face('italic', { opsz: Math.min(60, Math.max(8, size)), wght: 400 });
 
 // Each letter is stored once per plate and reused, which makes the files about a fifth of the size.
 let glyphs = new Map();

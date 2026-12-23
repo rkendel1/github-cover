@@ -1,0 +1,14 @@
+<article>
+<header class="wrap ask-head"><p class="topic">AI that knows its limits</p><h1>How sure is 51%?</h1></header>
+<div class="wrap essay right"><p>A model always answers. It produces a next word whether or not the question made sense, and the number that comes with the answer looks the same in both cases. So the useful question is what surrounds the model: what its numbers leave out, what its statements rest on, and which work should never have reached it.</p></div>
+<div class="wrap">{{experiment:mass}}</div>
+<section class="ivory band"><div class="wrap">{{experiment:citation}}</div></section>
+<section class="wrap due" aria-labelledby="due-t"><div><h2 id="due-t">Some questions don’t need a model at all.</h2>
+<p>When is this invoice due? On the right is a few lines of ordinary code. Under it is what a very small model said when it was asked the same thing eight times, with its randomness turned up. That was recorded {{when}}. Nothing here runs a model now.</p>
+<p><label for="due-text">The invoice says</label></p><p><input type="text" id="due-text" value="Invoice dated 14 March 2026, net 30." maxlength="160" autocomplete="off"></p>
+<div class="row" id="due-cases">{{cases}}</div></div>
+<div><p class="due-answer" id="due-answer" role="status">Due 13 April 2026.</p><p class="small" id="due-why"></p><div id="due-model">{{tally}}</div></div></section>
+<section class="wrap beyond"><h2>What none of this detects</h2><div><p>None of these three checks finds a wrong answer. The flag finds a question that the model mostly didn’t answer. The citation check finds words that are not there. The code finds a date that it can’t work out. A confident, properly cited, wrong answer passes all of them, and a person still has to read it.</p><p>{{kind:public}}<br>The decision code and the citation engine are public. No test here measures how often a model is right.</p></div></section>
+<p class="wrap next"><span>Next question</span><a href="../compose/">What still works when you take something away?</a></p>
+</article>
+{{data}}
