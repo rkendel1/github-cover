@@ -1,0 +1,126 @@
+{
+ "before": 12,
+ "steps": [
+  {
+   "from": "ada",
+   "to": "app",
+   "said": "pay 1042",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "authority",
+   "said": "may ada pay?",
+   "ok": true
+  },
+  {
+   "from": "authority",
+   "to": "app",
+   "said": "yes",
+   "ok": true
+  },
+  {
+   "from": "store",
+   "to": "app",
+   "said": "invoice 1042: approved, version 2",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "resolver",
+   "said": "ref://prod/payments/service",
+   "ok": true
+  },
+  {
+   "from": "resolver",
+   "to": "app",
+   "said": "Service One",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "store",
+   "said": "approved → paying, version 3",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "log",
+   "said": "about to pay",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "service",
+   "said": "pay 1200 for 1042",
+   "ok": true
+  },
+  {
+   "from": "service",
+   "to": "app",
+   "said": "no answer",
+   "ok": false
+  },
+  {
+   "from": "app",
+   "to": "log",
+   "said": "outcome: unknown",
+   "ok": false
+  },
+  {
+   "from": "app",
+   "to": "ada",
+   "said": "invoices.pay started and its outcome is unknown: Service One did not answer.",
+   "ok": false
+  },
+  {
+   "from": "ada",
+   "to": "app",
+   "said": "settle 1042",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "authority",
+   "said": "may ada settle?",
+   "ok": true
+  },
+  {
+   "from": "authority",
+   "to": "app",
+   "said": "yes",
+   "ok": true
+  },
+  {
+   "from": "store",
+   "to": "app",
+   "said": "invoice 1042: paying, version 3",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "service",
+   "said": "did you pay 1042?",
+   "ok": true
+  },
+  {
+   "from": "service",
+   "to": "app",
+   "said": "yes, it was paid",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "store",
+   "said": "paying → paid, version 4",
+   "ok": true
+  },
+  {
+   "from": "app",
+   "to": "ada",
+   "said": "paid",
+   "ok": true
+  }
+ ],
+ "payments": 1
+}

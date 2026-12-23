@@ -1,0 +1,64 @@
+name: Every experiment
+# The only workflow that can write to this repository. Visitors cannot start it: it runs on a schedule, or when
+# someone with write access starts it or changes the experiments on a branch.
+#   run:    runs all of them
+#   record: checks the numbers and redraws the profile. It never runs the code under test
+on:
+  schedule: [{ cron: '23 5 * * 1' }]
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ['experiments/experiments.json', 'experiments/run.mjs', 'experiments/parse.mjs', 'experiments/report.mjs', 'reproductions/**', '.github/workflows/experiment.yml', '.github/workflows/record.yml']
+permissions: {}
+jobs:
+  list:
+    name: List them
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    outputs: { all: '${{ steps.l.outputs.all }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: l
+        run: echo "all=$(jq -c '[.experiments[] | { id, question }]' experiments/experiments.json)" >> "$GITHUB_OUTPUT"
+  run:
+    name: Try to get a wrong line past
+    needs: list
+    permissions: { contents: read }
+    uses: ./.github/workflows/experiment.yml
+    with: { list: '${{ needs.list.outputs.all }}' }
+  record:
+    name: Write it down
+    needs: run
+    if: always() && github.ref == 'refs/heads/main' && needs.run.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: { group: record, cancel-in-progress: false }
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: 22, package-manager-cache: false }
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        continue-on-error: true
+        with: { path: '${{ runner.temp }}/results' }
+      - name: Redraw the profile from the record
+        run: |
+          node experiments/record.mjs "$RUNNER_TEMP/results"
+          npm ci --prefix profile --no-audit --no-fund --ignore-scripts
+          node profile/build.mjs
+      - name: Commit the record and the drawings, and nothing else
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md questions evidence assets record
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m 'Record: this week’s run of every experiment'
+          git pull --rebase --autostash --quiet origin main
+          git push --quiet "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
+      # The profile keeps the last good result, with its date. A failure here is how the owner hears about it.
+      - name: Every experiment ran, and every wrong line did what the page says
+        run: node experiments/record.mjs --as-expected "$RUNNER_TEMP/results"

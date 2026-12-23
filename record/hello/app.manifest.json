@@ -1,0 +1,21 @@
+{
+  "name": "hello",
+  "version": "0.1.0",
+  "runtime": "wasm",
+  "artifact": {
+    "file": "app.wasm",
+    "sha256": "51aad05de57c0a9bfc0c0da51d8cb2c0329b1b2c5ee8799e328ae5c55a2fd1ee",
+    "size": 508
+  },
+  "http": {
+    "listen": 8080
+  },
+  "capabilities": {
+    "network": false,
+    "filesystem": true
+  },
+  "storage": {
+    "mount": "/data",
+    "path": ".app/data"
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "Nothing": {
+  "submit": "submitted",
+  "approve": "approved",
+  "pay": "paid"
+ },
+ "Another store in its place": {
+  "submit": "submitted",
+  "approve": "There is no invoice 1042.",
+  "pay": "There is no invoice 1042."
+ },
+ "Another payment service in its place": {
+  "submit": "submitted",
+  "approve": "approved",
+  "pay": "paid"
+ },
+ "The store": {
+  "submit": "The store does not answer.",
+  "approve": "The store does not answer.",
+  "pay": "The store does not answer."
+ },
+ "Whoever says who may do what": {
+  "submit": "Nobody can say who may do this.",
+  "approve": "Nobody can say who may do this.",
+  "pay": "Nobody can say who may do this."
+ },
+ "The answer to “which payment service?”": {
+  "submit": "submitted",
+  "approve": "approved",
+  "pay": "Nobody can say which payment service to use."
+ },
+ "The payment service": {
+  "submit": "submitted",
+  "approve": "approved",
+  "pay": "invoices.pay started and its outcome is unknown: Service One did not answer."
+ }
+}

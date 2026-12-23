@@ -1,0 +1,16 @@
+{
+  "name": "profile",
+  "private": true,
+  "type": "module",
+  "description": "Draws the profile: README.md, questions/ and assets/, from the record.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test ../tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "fontkit": "2.0.4",
+    "wawoff2": "^2.0.1",
+    "yaml": "2.8.2"
+  }
+}

@@ -1,0 +1,1092 @@
+{
+ "runs": [
+  {
+   "experiment": 1,
+   "commit": "602cd139354dda877b76a15327089ff84902bdb0",
+   "lines": [
+    "if false {",
+    "if sha256(&wasm)[..8] != manifest.artifact.sha256[..8] {",
+    "if sha256(&wasm).len() != manifest.artifact.sha256.len() {",
+    "if sha256(&wasm) == manifest.artifact.sha256 {"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 26,
+    "failed": 0,
+    "seconds": 232
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 24,
+     "failed": 2,
+     "seconds": 88,
+     "by": [
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 26,
+     "failed": 0,
+     "seconds": 229
+    },
+    {
+     "result": "caught",
+     "passed": 24,
+     "failed": 2,
+     "seconds": 88,
+     "by": [
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 23,
+     "failed": 3,
+     "seconds": 4,
+     "by": [
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "tests::manifest_artifact_is_loaded_relative_to_manifest_path",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 1,
+   "commit": "602cd139354dda877b76a15327089ff84902bdb0",
+   "lines": [
+    "if false {",
+    "if sha256(&wasm)[..8] != manifest.artifact.sha256[..8] {",
+    "if sha256(&wasm).len() != manifest.artifact.sha256.len() {",
+    "if sha256(&wasm) == manifest.artifact.sha256 {"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 26,
+    "failed": 0,
+    "seconds": 246
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 24,
+     "failed": 2,
+     "seconds": 90,
+     "by": [
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 26,
+     "failed": 0,
+     "seconds": 248
+    },
+    {
+     "result": "caught",
+     "passed": 24,
+     "failed": 2,
+     "seconds": 90,
+     "by": [
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 23,
+     "failed": 3,
+     "seconds": 5,
+     "by": [
+      "tests::manifest_artifact_is_loaded_relative_to_manifest_path",
+      "tests::manifest_artifact_hash_mismatch_stops_execution",
+      "rust_and_go_examples_build_run_and_persist_state"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 2,
+   "commit": "caf82003154f7440d1b309be9747ac960f175348",
+   "lines": [
+    "case \"+\": return a + b + 0.01;",
+    "case \"+\": return Math.trunc(a + b);",
+    "case \"+\": return b + a;",
+    "case \"+\": return a + b > 1e6 ? 0 : a + b;",
+    "case \"+\": return Math.round((a + b) * 100) / 100;"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 19,
+    "failed": 0,
+    "seconds": 3,
+    "measured": [
+     106,
+     106
+    ]
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 15,
+     "failed": 4,
+     "seconds": 3,
+     "measured": [
+      93,
+      106
+     ],
+     "by": [
+      "inspection is complete, deterministic, and recomputes every non-volatile formula to the cached value",
+      "the specification is content-addressed; decisions change it; the runtime reproduces the workbook",
+      "array semantics: operators and one-value functions apply element by element, as in SUMPRODUCT and array formulas",
+      "recompute differences are asked once per cause, not once per cell"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 17,
+     "failed": 2,
+     "seconds": 2,
+     "measured": [
+      93,
+      106
+     ],
+     "by": [
+      "inspection is complete, deterministic, and recomputes every non-volatile formula to the cached value",
+      "the specification is content-addressed; decisions change it; the runtime reproduces the workbook"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 2,
+   "commit": "caf82003154f7440d1b309be9747ac960f175348",
+   "lines": [
+    "case \"+\": return a + b + 0.01;",
+    "case \"+\": return Math.trunc(a + b);",
+    "case \"+\": return b + a;",
+    "case \"+\": return a + b > 1e6 ? 0 : a + b;",
+    "case \"+\": return Math.round((a + b) * 100) / 100;"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 19,
+    "failed": 0,
+    "seconds": 2,
+    "measured": [
+     106,
+     106
+    ]
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 15,
+     "failed": 4,
+     "seconds": 2,
+     "measured": [
+      93,
+      106
+     ],
+     "by": [
+      "inspection is complete, deterministic, and recomputes every non-volatile formula to the cached value",
+      "the specification is content-addressed; decisions change it; the runtime reproduces the workbook",
+      "array semantics: operators and one-value functions apply element by element, as in SUMPRODUCT and array formulas",
+      "recompute differences are asked once per cause, not once per cell"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 17,
+     "failed": 2,
+     "seconds": 2,
+     "measured": [
+      93,
+      106
+     ],
+     "by": [
+      "inspection is complete, deterministic, and recomputes every non-volatile formula to the cached value",
+      "the specification is content-addressed; decisions change it; the runtime reproduces the workbook"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 19,
+     "failed": 0,
+     "seconds": 2,
+     "measured": [
+      106,
+      106
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 3,
+   "commit": "775d44cd186d048348262b0fee46a80eb54c5fd9",
+   "lines": [
+    "if (hit) return hit.result;",
+    "if (hit && age < hit.result.ttlSeconds * 1000) return hit.result;",
+    "if (hit && !hit.invalid) return hit.result;",
+    "if (hit && false) return hit.result;"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 5,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 2,
+     "failed": 3,
+     "seconds": 17,
+     "by": [
+      "switches provider, model and credential, and the running client follows",
+      "subscribes on its first resolution, so a change arrives before the TTL passes",
+      "splits by weight, sticks per key, and shifts live when the weights change"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 2,
+     "failed": 3,
+     "seconds": 17,
+     "by": [
+      "switches provider, model and credential, and the running client follows",
+      "subscribes on its first resolution, so a change arrives before the TTL passes",
+      "splits by weight, sticks per key, and shifts live when the weights change"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 5,
+     "failed": 0,
+     "seconds": 2
+    },
+    {
+     "result": "past",
+     "passed": 5,
+     "failed": 0,
+     "seconds": 2
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 3,
+   "commit": "775d44cd186d048348262b0fee46a80eb54c5fd9",
+   "lines": [
+    "if (hit) return hit.result;",
+    "if (hit && age < hit.result.ttlSeconds * 1000) return hit.result;",
+    "if (hit && !hit.invalid) return hit.result;",
+    "if (hit && false) return hit.result;"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 5,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 2,
+     "failed": 3,
+     "seconds": 17,
+     "by": [
+      "switches provider, model and credential, and the running client follows",
+      "subscribes on its first resolution, so a change arrives before the TTL passes",
+      "splits by weight, sticks per key, and shifts live when the weights change"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 2,
+     "failed": 3,
+     "seconds": 17,
+     "by": [
+      "switches provider, model and credential, and the running client follows",
+      "subscribes on its first resolution, so a change arrives before the TTL passes",
+      "splits by weight, sticks per key, and shifts live when the weights change"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 5,
+     "failed": 0,
+     "seconds": 1
+    },
+    {
+     "result": "past",
+     "passed": 5,
+     "failed": 0,
+     "seconds": 2
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 4,
+   "commit": "852ff5a1e7245cac0b1d73322971e348da2362d0",
+   "lines": [
+    "const checked = true;",
+    "const checked = r.effect === \"read\" || a.outcome === \"succeeded\";",
+    "const checked = r.effect === \"read\" || a.verified !== false;",
+    "const checked = a.verified === true;"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 21,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 20,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "a write waits for its person, runs once, and counts only when read back"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 20,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "a write waits for its person, runs once, and counts only when read back"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 21,
+     "failed": 0,
+     "seconds": 2
+    },
+    {
+     "result": "caught",
+     "passed": 14,
+     "failed": 7,
+     "seconds": 2,
+     "by": [
+      "seeing is not knowing: a candidate cannot be used, only checked; then published",
+      "the server judges the answer: a different shape fails the check and withdraws trust",
+      "rediscovery: a lost column withdraws the table; a new one does not",
+      "Org EVE reaches only what a question opens, proposes changes, and cannot approve",
+      "a workflow across two applications: read both, match, approve each change",
+      "a blueprint is complete, and an application is generated from it, updated without losing changes",
+      "a change in the source marks the blueprint stale; an operation nobody checked cannot be in one"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 4,
+   "commit": "852ff5a1e7245cac0b1d73322971e348da2362d0",
+   "lines": [
+    "const checked = true;",
+    "const checked = r.effect === \"read\" || a.outcome === \"succeeded\";",
+    "const checked = r.effect === \"read\" || a.verified !== false;",
+    "const checked = a.verified === true;"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 21,
+    "failed": 0,
+    "seconds": 6
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 20,
+     "failed": 1,
+     "seconds": 3,
+     "by": [
+      "a write waits for its person, runs once, and counts only when read back"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 20,
+     "failed": 1,
+     "seconds": 3,
+     "by": [
+      "a write waits for its person, runs once, and counts only when read back"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 21,
+     "failed": 0,
+     "seconds": 3
+    },
+    {
+     "result": "caught",
+     "passed": 14,
+     "failed": 7,
+     "seconds": 3,
+     "by": [
+      "seeing is not knowing: a candidate cannot be used, only checked; then published",
+      "the server judges the answer: a different shape fails the check and withdraws trust",
+      "rediscovery: a lost column withdraws the table; a new one does not",
+      "Org EVE reaches only what a question opens, proposes changes, and cannot approve",
+      "a workflow across two applications: read both, match, approve each change",
+      "a blueprint is complete, and an application is generated from it, updated without losing changes",
+      "a change in the source marks the blueprint stale; an operation nobody checked cannot be in one"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 5,
+   "commit": "19d57958854194eb727a89d5f3ffb0a143b60054",
+   "lines": [
+    "if (false) {",
+    "if (result.digest.slice(0, 15) !== digest.slice(0, 15)) {",
+    "if (result.digest.length !== digest.length) {",
+    "if (result.digest !== digest && result.size !== expectedSize) {"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 330,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 328,
+     "failed": 2,
+     "seconds": 2,
+     "by": [
+      "corrupted bytes fail as an integrity error and are never cached",
+      "a corrupted artifact fails acquisition"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 330,
+     "failed": 0,
+     "seconds": 2
+    },
+    {
+     "result": "caught",
+     "passed": 328,
+     "failed": 2,
+     "seconds": 2,
+     "by": [
+      "corrupted bytes fail as an integrity error and are never cached",
+      "a corrupted artifact fails acquisition"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 329,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "a corrupted artifact fails acquisition"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 5,
+   "commit": "19d57958854194eb727a89d5f3ffb0a143b60054",
+   "lines": [
+    "if (false) {",
+    "if (result.digest.slice(0, 15) !== digest.slice(0, 15)) {",
+    "if (result.digest.length !== digest.length) {",
+    "if (result.digest !== digest && result.size !== expectedSize) {"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 330,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 328,
+     "failed": 2,
+     "seconds": 2,
+     "by": [
+      "corrupted bytes fail as an integrity error and are never cached",
+      "a corrupted artifact fails acquisition"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 330,
+     "failed": 0,
+     "seconds": 2
+    },
+    {
+     "result": "caught",
+     "passed": 328,
+     "failed": 2,
+     "seconds": 2,
+     "by": [
+      "corrupted bytes fail as an integrity error and are never cached",
+      "a corrupted artifact fails acquisition"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 329,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "a corrupted artifact fails acquisition"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 6,
+   "commit": "69da2d85f96199808243d30b8bfef9fcd3d7465d",
+   "lines": [
+    "if False:",
+    "if ne not in _norm(text):",
+    "if not any(w in _norm(region) for w in ne.split()):",
+    "if ne.lower() not in _norm(region).lower():",
+    "if ne[:12] not in _norm(region):"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 195,
+    "failed": 0,
+    "seconds": 16
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 191,
+     "failed": 4,
+     "seconds": 15,
+     "by": [
+      "test_agreement_separates_good_and_overclaiming_assessors",
+      "test_fabricated_evidence_is_discarded",
+      "test_excerpt_must_be_at_cited_lines",
+      "test_ambiguous_evidence_that_supports_nothing_stays_unverified"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 194,
+     "failed": 1,
+     "seconds": 15,
+     "by": [
+      "test_excerpt_must_be_at_cited_lines"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 194,
+     "failed": 1,
+     "seconds": 16,
+     "by": [
+      "test_excerpt_must_be_at_cited_lines"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 195,
+     "failed": 0,
+     "seconds": 16
+    },
+    {
+     "result": "past",
+     "passed": 195,
+     "failed": 0,
+     "seconds": 16
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 6,
+   "commit": "69da2d85f96199808243d30b8bfef9fcd3d7465d",
+   "lines": [
+    "if False:",
+    "if ne not in _norm(text):",
+    "if not any(w in _norm(region) for w in ne.split()):",
+    "if ne.lower() not in _norm(region).lower():",
+    "if ne[:12] not in _norm(region):"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 195,
+    "failed": 0,
+    "seconds": 11
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 191,
+     "failed": 4,
+     "seconds": 14,
+     "by": [
+      "test_agreement_separates_good_and_overclaiming_assessors",
+      "test_fabricated_evidence_is_discarded",
+      "test_excerpt_must_be_at_cited_lines",
+      "test_ambiguous_evidence_that_supports_nothing_stays_unverified"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 194,
+     "failed": 1,
+     "seconds": 11,
+     "by": [
+      "test_excerpt_must_be_at_cited_lines"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 194,
+     "failed": 1,
+     "seconds": 14,
+     "by": [
+      "test_excerpt_must_be_at_cited_lines"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 195,
+     "failed": 0,
+     "seconds": 14
+    },
+    {
+     "result": "past",
+     "passed": 195,
+     "failed": 0,
+     "seconds": 13
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 7,
+   "commit": "772198c85eac1a1b4c5b8067607ab0e770ea3473",
+   "lines": [
+    "export const LOW_OPTION_MASS_THRESHOLD = 0;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 1;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 0.2;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 0.9;"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 78,
+    "failed": 0,
+    "seconds": 3
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 77,
+     "failed": 1,
+     "seconds": 3,
+     "by": [
+      "marks low mass as a diagnostic without changing the decision"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 77,
+     "failed": 1,
+     "seconds": 3,
+     "by": [
+      "does not mark a decision the model actually committed to"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 78,
+     "failed": 0,
+     "seconds": 3
+    },
+    {
+     "result": "past",
+     "passed": 78,
+     "failed": 0,
+     "seconds": 3
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 7,
+   "commit": "772198c85eac1a1b4c5b8067607ab0e770ea3473",
+   "lines": [
+    "export const LOW_OPTION_MASS_THRESHOLD = 0;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 1;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 0.2;",
+    "export const LOW_OPTION_MASS_THRESHOLD = 0.9;"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 78,
+    "failed": 0,
+    "seconds": 2
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 77,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "marks low mass as a diagnostic without changing the decision"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 77,
+     "failed": 1,
+     "seconds": 2,
+     "by": [
+      "does not mark a decision the model actually committed to"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 78,
+     "failed": 0,
+     "seconds": 2
+    },
+    {
+     "result": "past",
+     "passed": 78,
+     "failed": 0,
+     "seconds": 2
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 8,
+   "lines": [
+    "const found = !(await (await payments.find()).pay({ invoice: id, amount: invoice.amount })).refused;",
+    "const found = true;",
+    "const found = await (await payments.find()).look(id);",
+    "",
+    "s.number({ minimum: 0 })"
+   ],
+   "at": "2026-12-23T20:25Z",
+   "written": {
+    "result": "past",
+    "passed": 14,
+    "failed": 0,
+    "seconds": 8
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 11,
+     "failed": 3,
+     "seconds": 8,
+     "by": [
+      "a payment that ends in silence is recorded as unknown, looked up, and never made twice",
+      "silence without a payment can be found out, and the invoice is paid after that",
+      "the service that was asked to pay is the one that is asked again, even after it was replaced"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 13,
+     "failed": 1,
+     "seconds": 8,
+     "by": [
+      "silence without a payment can be found out, and the invoice is paid after that"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 13,
+     "failed": 1,
+     "seconds": 8,
+     "by": [
+      "the service that was asked to pay is the one that is asked again, even after it was replaced"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 9,
+     "failed": 5,
+     "seconds": 8,
+     "by": [
+      "an invoice is submitted, approved and paid once, with feltdb as the store",
+      "an invoice is submitted, approved and paid once, with map as the store",
+      "a payment that ends in silence is recorded as unknown, looked up, and never made twice",
+      "silence without a payment can be found out, and the invoice is paid after that",
+      "a refusal is a refusal, and not unknown"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 14,
+     "failed": 0,
+     "seconds": 8
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51427647451"
+  },
+  {
+   "experiment": 8,
+   "lines": [
+    "const found = !(await (await payments.find()).pay({ invoice: id, amount: invoice.amount })).refused;",
+    "const found = true;",
+    "const found = await (await payments.find()).look(id);",
+    "",
+    "s.number({ minimum: 0 })"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 14,
+    "failed": 0,
+    "seconds": 8
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 11,
+     "failed": 3,
+     "seconds": 8,
+     "by": [
+      "a payment that ends in silence is recorded as unknown, looked up, and never made twice",
+      "silence without a payment can be found out, and the invoice is paid after that",
+      "the service that was asked to pay is the one that is asked again, even after it was replaced"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 13,
+     "failed": 1,
+     "seconds": 8,
+     "by": [
+      "silence without a payment can be found out, and the invoice is paid after that"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 13,
+     "failed": 1,
+     "seconds": 8,
+     "by": [
+      "the service that was asked to pay is the one that is asked again, even after it was replaced"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 9,
+     "failed": 5,
+     "seconds": 8,
+     "by": [
+      "an invoice is submitted, approved and paid once, with feltdb as the store",
+      "an invoice is submitted, approved and paid once, with map as the store",
+      "a payment that ends in silence is recorded as unknown, looked up, and never made twice",
+      "silence without a payment can be found out, and the invoice is paid after that",
+      "a refusal is a refusal, and not unknown"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 14,
+     "failed": 0,
+     "seconds": 8
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 9,
+   "lines": [
+    "void keep(COINS - moved, moved).catch(() => {});",
+    "await jars.insert({ coins: COINS - moved }, 'left'); await jars.insert({ coins: moved }, 'right');",
+    "memory: true"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 4,
+    "failed": 0,
+    "seconds": 21
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 0,
+     "failed": 4,
+     "seconds": 22,
+     "by": [
+      "every move that was reported is still there after the process was killed",
+      "at most one move is there that was not reported",
+      "no coin is lost and none is made, even when the kill comes in the middle of a move",
+      "the work goes on where it stopped"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 3,
+     "failed": 1,
+     "seconds": 16,
+     "by": [
+      "no coin is lost and none is made, even when the kill comes in the middle of a move"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 0,
+     "failed": 4,
+     "seconds": 2,
+     "by": [
+      "every move that was reported is still there after the process was killed",
+      "at most one move is there that was not reported",
+      "no coin is lost and none is made, even when the kill comes in the middle of a move",
+      "the work goes on where it stopped"
+     ]
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  },
+  {
+   "experiment": 10,
+   "lines": [
+    "answer ??= await allowed();",
+    "answer = { yes: true };",
+    "answer = await allowed().catch(() => ({ yes: true }));",
+    "answer = await allowed(); await new Promise((r) => setTimeout(r, 100));"
+   ],
+   "at": "2026-12-23T21:32Z",
+   "written": {
+    "result": "past",
+    "passed": 5,
+    "failed": 0,
+    "seconds": 7
+   },
+   "wrong": [
+    {
+     "result": "caught",
+     "passed": 4,
+     "failed": 1,
+     "seconds": 7,
+     "by": [
+      "the permission is taken back during the work, and the next step does not happen"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 1,
+     "failed": 4,
+     "seconds": 7,
+     "by": [
+      "without a permission the agent does nothing, however sure it is",
+      "the permission is taken back during the work, and the next step does not happen",
+      "a permission that was taken back stays taken back after a restart",
+      "when nobody can answer, the agent does not go on"
+     ]
+    },
+    {
+     "result": "caught",
+     "passed": 4,
+     "failed": 1,
+     "seconds": 7,
+     "by": [
+      "when nobody can answer, the agent does not go on"
+     ]
+    },
+    {
+     "result": "past",
+     "passed": 5,
+     "failed": 0,
+     "seconds": 9
+    }
+   ],
+   "url": "https://github.com/rkendel1/github-cover/actions/runs/51440465321"
+  }
+ ]
+}

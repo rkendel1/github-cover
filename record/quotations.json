@@ -1,0 +1,29 @@
+{
+ "subject": "https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts",
+ "quotations": [
+  {
+   "claim": "A change counts as checked only after it was read back.",
+   "at": "feltkit/runs.ts:128",
+   "quotation": "const checked = r.effect === \"read\" || a.verified === true;",
+   "result": "confirmed"
+  },
+  {
+   "claim": "A run counts as checked only after a person approved it.",
+   "at": "feltkit/runs.ts:128",
+   "quotation": "const checked = r.effect === \"read\" || a.approved === true;",
+   "result": "excerpt not found in 'feltkit/runs.ts' (cited lines 128-128)"
+  },
+  {
+   "claim": "Answers are compared on the server.",
+   "at": "feltkit/runs.ts:20",
+   "quotation": "The answer is compared here, not in the browser",
+   "result": "excerpt not found in 'feltkit/runs.ts' (cited lines 20-20)"
+  },
+  {
+   "claim": "Nothing in this system can ever fail.",
+   "at": "feltkit/runs.ts:127",
+   "quotation": "if (outcome === \"succeeded\") {",
+   "result": "confirmed"
+  }
+ ]
+}

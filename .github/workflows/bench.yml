@@ -1,0 +1,35 @@
+name: Bench
+# Someone changed a line in bench/. That file goes into the repository it came from, and the tests of that repository run.
+# Red means that the tests noticed. Green means that the change got past them.
+# It starts only when somebody pushes. Here, that takes write access. In a fork, it is the fork's own account that runs it.
+on: { push: { paths: ['bench/**'] } }
+permissions: {}
+jobs:
+  look:
+    name: Which line is different?
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    outputs: { list: '${{ steps.l.outputs.list }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: l
+        run: echo "list=$(node experiments/bench.mjs --list)" >> "$GITHUB_OUTPUT"
+  run:
+    name: ${{ matrix.experiment.question }}
+    needs: look
+    if: needs.look.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read }
+    strategy: { fail-fast: false, matrix: { experiment: '${{ fromJSON(needs.look.outputs.list) }}' } }
+    env: { EXPERIMENT: '${{ matrix.experiment.id }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: x
+        run: jq -r --argjson id "$EXPERIMENT" '.experiments[] | select(.id == $id) | "node=\(.node)"' experiments/experiments.json >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: '${{ steps.x.outputs.node }}', package-manager-cache: false }
+      - run: node experiments/bench.mjs "$EXPERIMENT"
