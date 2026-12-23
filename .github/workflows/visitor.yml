@@ -1,0 +1,49 @@
+name: Visitor re-run
+# Anyone with a GitHub account can start this by opening an issue. So nothing in it can change this repository:
+# no job here has write access to its contents.
+#   hear:   reads the title and applies the limits
+#   run:    runs our code, at a fixed commit, that the visitor chose by number
+#   answer: writes one comment on the visitor's own issue
+on:
+  issues: { types: [opened] }
+permissions: {}
+jobs:
+  hear:
+    if: startsWith(github.event.issue.title, 'Re-run exhibit ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, issues: read, actions: read }
+    outputs: { ask: '${{ steps.h.outputs.ask }}', exhibit: '${{ steps.h.outputs.exhibit }}', list: '${{ steps.h.outputs.list }}', earlier: '${{ steps.h.outputs.earlier }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: h
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: node exhibits/hear.mjs >> "$GITHUB_OUTPUT"
+  run:
+    needs: hear
+    if: needs.hear.outputs.ask == 'run'
+    permissions: { contents: read }
+    uses: ./.github/workflows/exhibit.yml
+    with: { list: '${{ needs.hear.outputs.list }}' }
+  answer:
+    needs: [hear, run]
+    if: always() && needs.hear.result == 'success' && needs.hear.outputs.ask != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read, issues: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ASK: ${{ needs.hear.outputs.ask }}
+      EXHIBIT: ${{ needs.hear.outputs.exhibit }}
+      EARLIER: ${{ needs.hear.outputs.earlier }}
+      RESULT: ${{ needs.run.result }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        if: env.ASK == 'run'
+        continue-on-error: true
+        with: { path: '${{ runner.temp }}/results' }
+      - run: node exhibits/answer.mjs "$RUNNER_TEMP/results"

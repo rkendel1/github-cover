@@ -1,0 +1,16 @@
+name: Re-run an exhibit
+description: GitHub runs a test, breaks one line, runs it again, and tells you what happened.
+title: "Re-run exhibit "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Press the green button and that's it.** The title says which exhibit to run (1 to 7). Nothing else on this form is read by the machine.
+
+        The answer comes back here as a comment, usually within ten minutes. It shows how many tests passed, and how many caught the broken line.
+  - type: dropdown
+    id: guess
+    attributes:
+      label: Before it runs, what do you expect?
+      options: ["It will pass, and notice when it is broken", "It will pass, but not notice", "It will fail", "No idea"]
+    validations: { required: false }

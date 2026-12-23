@@ -6,7 +6,8 @@ const STOP = new Set(`a an and are as at be been but by can could did do does do
 in into is it its just me my no not of on or our really she should so some such than that the their them then there these they this
 to too us very was we were what when where which who whom why will with would you your about tell explain describe give show say
 said s t re ve ll randy kendel randys kendels please actually think thinks thought mean means call called exactly any ever
-get got make makes made thing things something like want wants use uses used using work works working deal big try trying`.split(/\s+/));
+get got make makes made thing things something like want wants use uses used using work works working deal big try trying many much
+cant cannot dont doesnt didnt isnt arent wasnt havent hasnt wont couldnt shouldnt wouldnt anything everything nothing else`.split(/\s+/));
 
 const STEMS = [[/ies$/, 'y'], [/(ss|sh|ch|x)es$/, '$1'], [/([^s])s$/, '$1'], [/ations?$/, 'at'], [/ings?$/, ''], [/edly$|ed$/, ''], [/ment$/, ''], [/ly$/, ''], [/e$/, '']];
 

@@ -25,7 +25,7 @@ export function readKnowledge() {
     for (const k of ['title', 'asks', 'terms', 'sources']) if (!meta[k]) throw new Error(`knowledge/${f}: "${k}" is required`);
     const sources = meta.sources.split('||').map((s) => {
       const [label, url] = s.split(' | ').map((x) => x.trim());
-      if (!label || !/^(https:\/\/|site:)/.test(url || '')) throw new Error(`knowledge/${f}: bad source "${s.trim()}"`);
+      if (!label || !/^(https:\/\/|repo:)/.test(url || '')) throw new Error(`knowledge/${f}: bad source "${s.trim()}"`);
       return { label, url };
     });
     if (body.split(/\s+/).length > 120) throw new Error(`knowledge/${f}: keep the body under 120 words so a small model can read three at once`);

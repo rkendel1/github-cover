@@ -1,0 +1,20 @@
+<div class="wrap">
+<h1>Ask something difficult.</h1>
+<p class="said">You get what is on the public record, and where it comes from. Ordinary code finds it. If you like, a small model can then write an answer from the same sources, on your own device. <span class="quiet">Treat that answer as unverified. Nothing on this page can check whether it is true.</span></p>
+<form class="ask" id="ask"><div><label class="vh" for="q">Your question</label><input type="text" id="q" name="q" maxlength="300" autocomplete="off" placeholder="What does your code prove?"></div><button class="go">Ask</button></form>
+<ul class="hard" aria-label="Questions to start with">
+<li><button type="button">What does your code prove?</button></li>
+<li><button type="button">What have you actually shipped?</button></li>
+<li><button type="button">How does the Boundry stack fit together?</button></li>
+<li><button type="button">Where do you use AI, and where don't you?</button></li>
+<li><button type="button">Can an agent use an application I already have?</button></li>
+<li><button type="button">Why do you care about WebAssembly?</button></li>
+<li><button type="button">What are you exploring right now?</button></li>
+</ul>
+<p id="said" class="vh" role="status"></p>
+<div id="log"></div>
+<p><button type="button" id="clear" hidden>Clear everything</button></p>
+<noscript><p class="none">This page needs JavaScript.</p><p>Everything it knows is also plain text in <a href="{{profile}}/tree/HEAD/knowledge">this folder of the repository</a>.</p></noscript>
+<p class="quiet" style="margin-bottom:4rem">The answers come from the public record of Randy Kendel's work. Nobody is answering live. If something is missing, <a href="{{profile}}/issues/new?template=question.yml">ask on GitHub</a>.</p>
+</div>
+{{record}}

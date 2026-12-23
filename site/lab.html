@@ -1,0 +1,68 @@
+<div class="wrap">
+<h1>Four things that can fail.</h1>
+<p class="said">Each experiment runs here, in your browser, on real code. Break them. The interesting part is how each one fails.</p>
+<p><a href="#coupling">Coupling</a> · <a href="#permissions">Permissions</a> · <a href="#certainty">Certainty</a> · <a href="#filter-title">The Randy filter</a></p>
+</div>
+
+<section class="exp" aria-labelledby="coupling"><div class="wrap">
+<h2 id="coupling">Take something away. What still works?</h2>
+<p>This is one small invoice application, written twice. The first reaches for the products it uses. The second declares what it needs, and something else decides who supplies it. Remove a dependency, or swap the storage for a product that does the same job under different names.</p>
+<form id="world"><fieldset><legend>Storage</legend><div class="row" style="gap:.25rem 1.5rem">
+<label class="opt"><input type="radio" name="storage" value="table" checked>The original product</label>
+<label class="opt"><input type="radio" name="storage" value="document">A different product</label>
+<label class="opt"><input type="radio" name="storage" value="none">Gone</label></div></fieldset>
+<fieldset><legend>Also available</legend><div class="row" style="gap:.25rem 1.5rem">
+<label class="opt"><input type="checkbox" name="identity" checked>Identity</label>
+<label class="opt"><input type="checkbox" name="currency" checked>Currency rates</label>
+<label class="opt"><input type="checkbox" name="notify" checked>Notifications</label></div></fieldset></form>
+<div class="bench even" aria-live="polite">
+<div><h3>Coupled</h3><p class="verdict" id="coupled-n"></p><ul class="log" id="coupled"></ul></div>
+<div><h3>Declared</h3><p class="verdict" id="declared-n"></p><ul class="log" id="declared"></ul></div>
+</div>
+<p style="margin-top:1.5rem"><strong>The difference.</strong> The first version reaches for the products it uses. The second names what it needs, and a small <code>grant</code> function decides what it gets. You can read both below.</p>
+<details class="src"><summary>Read the code that just ran</summary><pre tabindex="0"><code>{{apps}}</code></pre></details>
+</div></section>
+
+<section class="exp" aria-labelledby="permissions"><div class="wrap">
+<h2 id="permissions">A program that wants too much</h2>
+<p>This is a real WebAssembly module of {{size}} bytes. It tells the time. The browser can also read its list of demands before running it: <strong id="asks">loading…</strong>. A clock does not need two of those. You are the host, so you decide.</p>
+<div class="bench">
+<form id="guest" data-sha256="{{sha256}}">
+<label for="note">Your private note</label><p style="margin:.35rem 0 1.25rem"><input type="text" id="note" name="note" value="The spare key is under the blue pot." maxlength="120" autocomplete="off"></p>
+<fieldset><legend>Read the clock</legend><div class="row" style="gap:0 1.25rem"><label class="opt"><input type="radio" name="clock.minutes" value="allow" checked>Allow</label><label class="opt"><input type="radio" name="clock.minutes" value="deny">Refuse</label><label class="opt"><input type="radio" name="clock.minutes" value="absent">Does not exist</label></div></fieldset>
+<fieldset><legend>Read your note</legend><div class="row" style="gap:0 1.25rem"><label class="opt"><input type="radio" name="notes.read" value="allow" checked>Allow</label><label class="opt"><input type="radio" name="notes.read" value="deny">Refuse</label><label class="opt"><input type="radio" name="notes.read" value="absent">Does not exist</label></div></fieldset>
+<fieldset><legend>Send data out</legend><div class="row" style="gap:0 1.25rem"><label class="opt"><input type="radio" name="network.send" value="allow">Allow</label><label class="opt"><input type="radio" name="network.send" value="deny" checked>Refuse</label><label class="opt"><input type="radio" name="network.send" value="absent">Does not exist</label></div></fieldset>
+<fieldset><legend>Tamper with it</legend><label class="opt"><input type="checkbox" name="tamper">Change one bit of the program</label><label class="opt"><input type="checkbox" name="careless">Skip the identity check</label></fieldset>
+</form>
+<div aria-live="polite"><p class="verdict" id="guest-verdict">Loading…</p><ul class="log" id="guest-log"></ul></div>
+</div>
+<p style="margin-top:1.5rem"><strong>Why it is refused.</strong> A WebAssembly module cannot reach anything by itself. “Refuse” gives it a function that says no when it is called. “Does not exist” gives it nothing, so the engine will not start it at all. Here, “sending” only hands the text to this page.</p>
+<details class="src"><summary>Read the program</summary><pre tabindex="0"><code>{{wat}}</code></pre></details>
+</div></section>
+
+<section class="exp" aria-labelledby="certainty"><div class="wrap">
+<h2 id="certainty">Ask twice. Do you get the same answer?</h2>
+<p>When is this invoice due? A few lines of ordinary code and a small language model get the same sentence. Edit it, or try one of these:</p>
+<div class="row"><button type="button" data-task="Invoice dated 14 March 2026, net 30.">A clear one</button><button type="button" data-task="Invoice dated 14 March 2026, payable two weeks after we ship.">An impossible one</button><button type="button" data-task="Invoice dated 03/04/2026, net 30.">An ambiguous one</button></div>
+<p style="margin-top:1.25rem;max-width:none"><label class="vh" for="task">The invoice</label><input type="text" id="task" value="Invoice dated 14 March 2026, net 30." maxlength="160" autocomplete="off"></p>
+<div class="bench even">
+<div aria-live="polite"><h3>Ordinary code</h3><p class="verdict" id="code-answer" style="margin-top:1rem"></p><p id="code-how"></p></div>
+<div><h3>A small model, with some randomness</h3><div id="model-out" aria-live="polite" style="margin:1rem 0"></div><div id="lab-model"></div><button type="button" class="go" id="sample" hidden>Ask it 8 times</button></div>
+</div>
+<p style="margin-top:1.5rem"><strong>What to notice.</strong> The code gives one answer, or says that it can't. The model gives a spread of answers. This model is very small and its randomness is turned up so that you can see it. A larger one spreads less.</p>
+</div></section>
+
+<section class="exp" aria-labelledby="filter-title"><div class="wrap">
+<h2 id="filter-title">The Randy filter</h2>
+<p>Describe a product or an architecture. The filter asks a few plain questions: what are you assuming, how would you know, what could you remove, who owns the action, and does this need a model at all? It is a list of rules. No model reads your idea, and it goes nowhere.</p>
+<div class="bench">
+<form id="filter"><label for="idea">Your idea</label><p style="margin:.35rem 0 1rem"><textarea id="idea" rows="9" maxlength="3000" placeholder="An agent that…"></textarea></p>
+<div class="row"><button class="go">Question it</button></div>
+<p class="quiet" style="margin:1.25rem 0 .5rem">Or start with one of these:</p>
+<div class="row"><button type="button" data-idea="A support agent that does everything">A support agent</button><button type="button" data-idea="A receipt reader">A receipt reader</button><button type="button" data-idea="This profile">This profile</button></div></form>
+<div id="findings" aria-live="polite"><p class="quiet">The findings appear here, each with the words that caused it.</p></div>
+</div>
+<p style="margin-top:1.5rem"><strong>How it works.</strong> It is ordinary code that looks for the words an idea leans on, and asks about them. Whether the idea is good is still yours to judge.</p>
+<details class="src"><summary>Read the rules</summary><pre tabindex="0"><code>{{filter}}</code></pre></details>
+</div></section>
+{{recorded}}

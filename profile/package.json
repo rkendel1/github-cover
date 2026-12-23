@@ -1,0 +1,16 @@
+{
+  "name": "profile-plates",
+  "private": true,
+  "type": "module",
+  "description": "Draws the README plates. Kept apart from the site so the workflow that rewrites the profile installs three packages, not a model runtime.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
+    "fontkit": "2.0.4",
+    "wawoff2": "^2.0.1"
+  }
+}

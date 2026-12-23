@@ -1,9 +1,10 @@
 // Retrieval accuracy on questions that are not in the knowledge base's own example lines.
 import { readKnowledge, readJson } from '../../build/content.mjs';
-import { createIndex, search } from '../../src/js/retrieval.js';
+import { derived, readCases } from '../../build/derived.mjs';
+import { createIndex, search } from '../../site/js/retrieval.js';
 
 export function evaluate(set = 'questions') {
-  const index = createIndex(readKnowledge());
+  const index = createIndex([...readKnowledge(), ...derived(readCases())]);
   const questions = readJson('tests/eval/questions.json')[set];
   const rows = questions.map(({ q, want }) => {
     const r = search(index, q);
@@ -15,7 +16,7 @@ export function evaluate(set = 'questions') {
   return { rows, inScope: inScope.length, top1: pct(inScope, 'top1'), top3: pct(inScope, 'top3'), outOfScope: out.length, declined: pct(out, 'top1') };
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
-  for (const set of ['questions', 'holdout']) {
+  for (const set of ['questions', 'holdout', 'interrogation']) {
     const r = evaluate(set);
     for (const row of r.rows.filter((x) => !x.top1)) console.log(`MISS  ${row.q}\n      want ${row.want.join('|') || '(decline)'}  got ${row.got.join(', ') || '(declined)'}  coverage ${row.coverage?.toFixed(2)}`);
     console.log(`${set}: first passage right ${r.top1}/${r.inScope}, in top three ${r.top3}/${r.inScope}; out of scope: declined ${r.declined}/${r.outOfScope}\n`);

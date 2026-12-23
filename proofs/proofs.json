@@ -1,0 +1,217 @@
+{
+ "proofs": [
+  {
+   "id": 1,
+   "slug": "portability",
+   "name": "portability",
+   "proves": "A compiled application runs from another folder with the same identity, and an altered copy is refused.",
+   "how": "`portability` compiles an application to one WebAssembly file, next to a manifest that holds the file's hash. The test copies only those two files to another folder, runs the application from there, and checks that its identity is the same.",
+   "broken": "The altered file was loaded instead of refused.",
+   "tests": [
+    "manifest_artifact_hash_mismatch_stops_execution",
+    "rust_and_go_examples_build_run_and_persist_state"
+   ],
+   "shown": "Two small examples, in Rust and Go, on one Linux machine. The original folder stayed on disk",
+   "implementation": {
+    "path": "crates/app-runtime/src/lib.rs",
+    "from": "fn load_manifest_artifact(",
+    "lines": 11,
+    "says": "Starting from `app.manifest.json` fails if the file does not match the hash in it."
+   },
+   "test": {
+    "path": "crates/app-cli/tests/cross_language.rs",
+    "from": "let artifact = temp_project(&format!(\"{example}-artifact\"));",
+    "lines": 14,
+    "says": "The test copies two files somewhere else and checks that the identity did not change. It then runs them from there."
+   },
+   "holds": "The copy runs, and an altered file is refused",
+   "idea": "Applications should be portable across execution environments.",
+   "ask": "Does an application keep its identity in another folder?",
+   "note": "The altered file in this test holds plain text, not a program. With the check removed it was loaded, but it could not run."
+  },
+  {
+   "id": 2,
+   "slug": "xls-intel",
+   "name": "xls-intel",
+   "proves": "All 106 formulas that can be checked in a sample workbook match its saved values.",
+   "how": "`xls-intel` reads a workbook and recalculates its formulas with its own engine. No model is involved. The sample is an order-tracking workbook whose saved values were calculated by LibreOffice. The engine reads it twice and must get the same result, and every formula it can check must match its saved value.",
+   "broken": "With a cent added to every +, 13 of the 106 no longer match.",
+   "tests": [
+    "inspection is complete, deterministic, and recomputes every non-volatile formula to the cached value",
+    "array semantics: operators and one-value functions apply element by element, as in SUMPRODUCT and array formulas",
+    "recompute differences are asked once per cause, not once per cell",
+    "the specification is content-addressed; decisions change it; the runtime reproduces the workbook"
+   ],
+   "shown": "One sample workbook with 120 formulas. 14 depend on today's date and are left out. Each formula starts from the saved values of the cells it reads",
+   "implementation": {
+    "path": "engine/calc.ts",
+    "from": "case \"+\": return a + b;",
+    "before": 3,
+    "lines": 9,
+    "says": "This is the code for +, −, ×, ÷ and powers."
+   },
+   "test": {
+    "path": "tests/engine.test.ts",
+    "from": "test(\"inspection is complete, deterministic, and recomputes every non-volatile formula",
+    "lines": 10,
+    "says": "The same file must give the same result twice, and every recalculated value must match the saved one."
+   },
+   "holds": "106 of 106 formulas match",
+   "idea": "AI should not replace deterministic execution.",
+   "note": "The agreement is shown by the run as written, not by the broken one. Take order K2: as written it comes to 375.73, which is the saved value. Its formula has two + signs, so with the extra cent it comes to 375.75 and the test fails. That only shows that the test notices a wrong result.",
+   "ask": "Does the spreadsheet engine get the same numbers as the workbook?"
+  },
+  {
+   "id": 3,
+   "slug": "resolver",
+   "name": "resolver",
+   "proves": "A running client gets another AI provider, model and key without a restart.",
+   "how": "With `resolver`, an application asks for a name, such as `ref://prod/chat/model`, and gets what that name points to now. The test points the name at another provider, model and key while a client keeps running, and waits for that client to return the new ones.",
+   "broken": "The client kept its first answer.",
+   "tests": [
+    "switches provider, model and credential, and the running client follows",
+    "splits by weight, sticks per key, and shifts live when the weights change",
+    "subscribes on its first resolution, so a change arrives before the TTL passes"
+   ],
+   "shown": "A resolver server and a client in one test process, with made-up keys. No AI provider is called",
+   "implementation": {
+    "path": "packages/client/src/client.ts",
+    "from": "const hit = this.#cache.get(key);",
+    "lines": 3,
+    "says": "The client reuses an answer until it expires, or until it is told that the answer changed. If the server cannot be reached, it can use an expired answer for a limited time."
+   },
+   "test": {
+    "path": "packages/server/test/live.test.ts",
+    "from": "// Operations retarget the alias. Nothing about the application changes.",
+    "lines": 12,
+    "says": "Provider, model and key all change underneath one running client."
+   },
+   "holds": "The running client gets the new provider, model and key",
+   "idea": "Software should evolve rather than be repeatedly rebuilt.",
+   "ask": "Can I change the AI model without a restart?"
+  },
+  {
+   "id": 4,
+   "slug": "bx",
+   "name": "bx",
+   "proves": "A change waits for approval and cannot start twice. Its operation counts as checked only after a reported read-back.",
+   "how": "`bx` is a browser side panel that turns what a web application can do into operations. In this test, an operation that changes a record waits until a person approves it, and a second start is refused. The operation then counts as checked only if the run reports that the change was read back. An answer of “saved” is not enough.",
+   "broken": "An operation counted as checked, although no read-back was reported.",
+   "tests": [
+    "a write waits for its person, runs once, and counts only when read back"
+   ],
+   "shown": "The approval rules on their own. The test supplies the application's answers and the read-back result",
+   "more": {
+    "says": "The repository also records browser runs against Directus 12.8.0 and the admin of Django 6.1.4, both unmodified, with all 3 checks passing on each. Those runs are not repeated here.",
+    "label": "See that record",
+    "url": "https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md"
+   },
+   "implementation": {
+    "path": "feltkit/runs.ts",
+    "from": "const checked = r.effect === \"read\" || a.verified === true;",
+    "before": 2,
+    "lines": 8,
+    "says": "An application saying “saved” is not confirmation."
+   },
+   "test": {
+    "path": "tests/unit/authority.test.ts",
+    "from": "test(\"a write waits for its person, runs once, and counts only when read back\"",
+    "lines": 18,
+    "says": "Without a reported read-back, the operation stays unchecked. A second run that reports one is accepted."
+   },
+   "holds": "“Saved” alone does not count as checked",
+   "idea": "A compiled application should not necessarily require its original source to be forked.",
+   "ask": "Can an agent change something without approval?"
+  },
+  {
+   "id": 5,
+   "slug": "distribution-protocol",
+   "name": "distribution-protocol",
+   "proves": "Two separate registries name the same file for a signed release, and corrupted bytes are refused.",
+   "how": "With `distribution-protocol`, a publisher signs a release and can publish it to more than one registry. One test publishes a release to two registries that share no data, and both name the same file by its hash. Another delivers bytes that do not match the hash, and they are refused and not cached.",
+   "broken": "Corrupted bytes were accepted.",
+   "tests": [
+    "corrupted bytes fail as an integrity error and are never cached",
+    "a corrupted artifact fails acquisition"
+   ],
+   "shown": "Two in-memory registries on one machine, reached over HTTP, each holding one release. The test supplies the corrupted bytes itself",
+   "implementation": {
+    "path": "packages/protocol/src/acquire.mjs",
+    "from": "if (result.digest !== digest) {",
+    "lines": 15,
+    "says": "The bytes are hashed and compared with the expected hash."
+   },
+   "test": {
+    "path": "packages/conformance/src/acquire-stream.test.mjs",
+    "from": "test('corrupted bytes fail as an integrity error and are never cached'",
+    "lines": 22,
+    "says": "The bytes do not match the expected hash. They must be refused, not returned and not cached."
+   },
+   "holds": "Corrupted bytes are refused, and not cached",
+   "idea": "Capability should be independent of coupling.",
+   "ask": "How do I know that a download is the right file?",
+   "more": {
+    "says": "The two registries are compared in a separate test, in the same run.",
+    "label": "Read that test",
+    "url": "https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/conformance/src/federation.test.mjs#L100-L123"
+   }
+  },
+  {
+   "id": 6,
+   "slug": "boundry-review",
+   "name": "boundry-review",
+   "proves": "A quotation that is not in the cited file is thrown out. With no other evidence, the judgment is marked unverified.",
+   "how": "`boundry-review` takes judgments about a codebase, each with the place in the code that supports it. When a judgment quotes code, the engine opens the file and looks for the quotation, near the cited lines if any are given. If it is not there, that evidence is thrown out. Quotations under 12 characters are not checked.",
+   "broken": "Invented or misplaced quotations were accepted as evidence.",
+   "tests": [
+    "test_fabricated_evidence_is_discarded",
+    "test_excerpt_must_be_at_cited_lines",
+    "test_ambiguous_evidence_that_supports_nothing_stays_unverified",
+    "test_agreement_separates_good_and_overclaiming_assessors"
+   ],
+   "shown": "Test judgments that cite missing text, a missing file, missing lines, or text that is elsewhere in the file",
+   "implementation": {
+    "path": "src/boundry_review/assessment.py",
+    "from": "region = text if a is None else",
+    "lines": 5,
+    "says": "A quotation has to be in the file it cites, near the lines it cites."
+   },
+   "test": {
+    "path": "tests/test_engine.py",
+    "from": "def test_fabricated_evidence_is_discarded(",
+    "lines": 15,
+    "says": "Three made-up citations are submitted. None may count."
+   },
+   "holds": "Invented or misplaced quotations are thrown out",
+   "idea": "Evidence matters more than architecture diagrams.",
+   "ask": "Can a reviewer or a model make up evidence?"
+  },
+  {
+   "id": 7,
+   "slug": "browser-agent-runtime",
+   "name": "browser-agent-runtime",
+   "proves": "A decision is flagged when its options got less than half of the model's next-token probability.",
+   "how": "`browser-agent-runtime` gives a model named options and reads the probability of each one. It also adds up how much probability the options got together. In the test, one option wins with 51%, but the options together got only 18%, so the result carries a flag. The decision itself is not changed.",
+   "broken": "With the threshold at zero, 18% no longer counts as low.",
+   "tests": [
+    "marks low mass as a diagnostic without changing the decision"
+   ],
+   "shown": "Two sets of fixed probabilities, with 18% and 98% on the options. No model is run",
+   "implementation": {
+    "path": "src/runtime/LocalLLMDecisionRuntime.ts",
+    "from": "optionMass: optionMassStatus",
+    "lines": 4,
+    "says": "The options' share is kept beside the decision, and compared with a threshold of one half."
+   },
+   "test": {
+    "path": "tests/optionMass.test.ts",
+    "from": "it(\"marks low mass as a diagnostic without changing the decision\"",
+    "lines": 27,
+    "says": "The options got only 18% here. The flag has to be on, and the decision has to stay the same."
+   },
+   "holds": "With 18% on the options, the flag is on",
+   "idea": "Small models can unlock entirely new product experiences.",
+   "ask": "How do you notice that a model is not answering the question?"
+  }
+ ]
+}
