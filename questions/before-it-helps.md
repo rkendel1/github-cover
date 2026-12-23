@@ -45,9 +45,9 @@ Nothing private is needed for this answer. All of it is linked above.
 
 ## Where it meets the others
 
-🟣 **Unknown is an answer.** A calculation that cannot be carried over becomes a question.<br>→ [Half a coastline is reported, and not completed.](beyond-the-screen.md)
+🟣 **Unknown is an answer.** A calculation that cannot be carried over becomes a question.<br>→ [What counts as done when it is a parcel, or a phone call?](beyond-the-screen.md) Half a coastline is reported, and not completed.
 
-🟡 **Less to understand.** An owner is asked one thing at a time, with no formula in it.<br>→ [A model needed 61 questions for a spreadsheet, and a rule 35.](what-stays-fixed.md)
+🟡 **Less to understand.** An owner is asked one thing at a time, with no formula in it.<br>→ [What should stay deterministic when intelligence is probabilistic?](what-stays-fixed.md) A model needed 61 questions for a spreadsheet, and a rule 35.
 
 ---
 

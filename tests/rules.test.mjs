@@ -105,7 +105,7 @@ test('the questions are connected: each lies on two lines or more, and every sto
   for (const l of LINES) {
     const stops = Object.entries(l.stops), order = stops.map(([id]) => ids.indexOf(id)); assert.ok(stops.length >= 3, l.name); assert.ok(!order.includes(-1), l.name); assert.deepEqual(order, [...order].sort((a, b) => a - b), `${l.name}: the drawing and the text go in the same direction`);
     stops.forEach(([id, says], i) => {
-      const [next, there] = stops[(i + 1) % stops.length]; assert.match(says, /\[[^[\]]+\]/, 'one link'); assert.ok(readme.includes(says.replace(']', `](questions/${id}.md)`)), says); assert.ok(text(`questions/${id}.md`).includes(`${l.mark} **${l.name}.** ${bare(says)}<br>→ [${bare(there)}](${next}.md)`), `${id}: ${l.name}`);
+      const [next, there] = stops[(i + 1) % stops.length]; assert.match(says, /\[[^[\]]+\]/, 'one link'); assert.ok(readme.includes(says.replace(']', `](questions/${id}.md)`)), says); assert.ok(text(`questions/${id}.md`).includes(`${l.mark} **${l.name}.** ${bare(says)}<br>→ [${QUESTIONS.find((q) => q.id === next).question}](${next}.md) ${bare(there)}`), `${id}: ${l.name}`);
       for (const theme of ['light', 'dark']) for (const size of ['wide', 'narrow']) { const svg = text(`assets/${id}-${theme}-${size}.svg`); assert.equal([...svg.matchAll(/<circle class="n"[^>]*fill="(#\w+)"/g)].filter((m) => m[1] === l[theme]).length, 1, `${id}: one stop of ${l.name}`); assert.ok(svg.includes(`>${l.name}</text>`), id); }
     });
   }

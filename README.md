@@ -20,9 +20,9 @@ Five things came up again and again, in different projects. Each link leads to w
 
 Nine things happen to software sooner or later. The Durable Representation Manifesto has a test for each of them, and this is how far the public evidence gets:
 
-● **Shown in public:** Process crash · Permission revocation<br>
-◐ **Shown in part:** AI unavailable · Model replacement · Runtime replacement · Application migration · AI hallucination · Customer departure<br>
-○ **Not shown:** Framework replacement
+**Shown in public:** Process crash · Permission revocation<br>
+**Shown in part:** AI unavailable · Model replacement · Runtime replacement · Application migration · AI hallucination · Customer departure<br>
+**Not shown:** Framework replacement
 
 [The nine tests, and what is still missing →](questions/nine-tests.md)
 

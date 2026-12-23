@@ -46,9 +46,9 @@ Leaving them out was not wrong. The first decision had even named the moment whe
 
 ## Where it meets the others
 
-🟢 **Capability over coupling.** The same orders went through on two foundations.<br>→ [The work can be taken along. Who had access to it stays behind.](which-copy.md)
+🟢 **Capability over coupling.** The same orders went through on two foundations.<br>→ [When you leave with your work, which copy is the real one?](which-copy.md) The work can be taken along. Who had access to it stays behind.
 
-🟡 **Less to understand.** Icons were left out, until a folded menu had no room for words.<br>→ [An owner is asked one thing at a time, with no formula in it.](before-it-helps.md)
+🟡 **Less to understand.** Icons were left out, until a folded menu had no room for words.<br>→ [How much must a person understand before it helps them?](before-it-helps.md) An owner is asked one thing at a time, with no formula in it.
 
 ---
 

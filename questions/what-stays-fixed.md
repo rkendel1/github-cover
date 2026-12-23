@@ -54,11 +54,11 @@ The check on the model’s wording had two surprises as well. It threw out “No
 
 ## Where it meets the others
 
-🔵 **Products outlive models.** A plain rule beat a model at its own job. In another trial, the rules lost.<br>→ [With the model switched off, the task for tomorrow is still made.](without-the-model.md)
+🔵 **Products outlive models.** A plain rule beat a model at its own job. In another trial, the rules lost.<br>→ [What is left when you take the model away?](without-the-model.md) With the model switched off, the task for tomorrow is still made.
 
-🟣 **Unknown is an answer.** A supplier that is not in the document leaves the field empty.<br>→ [Four of eleven crashes end as “uncertain”.](dies-halfway.md)
+🟣 **Unknown is an answer.** A supplier that is not in the document leaves the field empty.<br>→ [If it dies halfway, what may the next one assume?](dies-halfway.md) Four of eleven crashes end as “uncertain”.
 
-🟡 **Less to understand.** A model needed 61 questions for a spreadsheet, and a rule 35.<br>→ [Icons were left out, until a folded menu had no room for words.](how-much-can-go.md)
+🟡 **Less to understand.** A model needed 61 questions for a spreadsheet, and a rule 35.<br>→ [How much complexity can go before capability goes with it?](how-much-can-go.md) Icons were left out, until a folded menu had no room for words.
 
 ---
 

@@ -50,9 +50,9 @@ Then [a review](https://github.com/rkendel1/resolver/blob/775d44cd186d048348262b
 
 ## Where it meets the others
 
-🟠 **Reality before representation.** An old yes is not a permission.<br>→ [A passed test is not a finished job.](a-better-runtime.md)
+🟠 **Reality before representation.** An old yes is not a permission.<br>→ [Can a better runtime make the model matter less?](a-better-runtime.md) A passed test is not a finished job.
 
-🟣 **Unknown is an answer.** Not having heard the news has a time limit.<br>→ [A supplier that is not in the document leaves the field empty.](what-stays-fixed.md)
+🟣 **Unknown is an answer.** Not having heard the news has a time limit.<br>→ [What should stay deterministic when intelligence is probabilistic?](what-stays-fixed.md) A supplier that is not in the document leaves the field empty.
 
 ---
 

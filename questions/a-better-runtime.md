@@ -45,9 +45,9 @@ Nothing private is needed for this answer. All of it is linked above.
 
 ## Where it meets the others
 
-🔵 **Products outlive models.** In about 260 runs, nothing built around a weak model was shown to make it finish more.<br>→ [A plain rule beat a model at its own job. In another trial, the rules lost.](what-stays-fixed.md)
+🔵 **Products outlive models.** In about 260 runs, nothing built around a weak model was shown to make it finish more.<br>→ [What should stay deterministic when intelligence is probabilistic?](what-stays-fixed.md) A plain rule beat a model at its own job. In another trial, the rules lost.
 
-🟠 **Reality before representation.** A passed test is not a finished job.<br>→ [A note is not the deed.](dies-halfway.md)
+🟠 **Reality before representation.** A passed test is not a finished job.<br>→ [If it dies halfway, what may the next one assume?](dies-halfway.md) A note is not the deed.
 
 ---
 

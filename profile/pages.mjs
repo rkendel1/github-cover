@@ -7,10 +7,10 @@ export const links = (s, up) => s
   .replace(/\]\(([\w-]+):([^)#\s]+)#(\d+)-(\d+)\)/g, (_, repo, path, a, b) => { if (!COMMITS[repo]) throw new Error(`no commit for ${repo}`); return `](https://github.com/rkendel1/${repo}/blob/${COMMITS[repo]}/${path}#L${a}${a === b ? '' : `-L${b}`})`; })
   .replace(/\]\(=([\w-]+)\)/g, `](${up}evidence/$1.md)`).replace(/\]\(\?([\w-]+)\)/g, `](${up}questions/$1.md)`);
 const KIND = { code: ['Public implementation', 'The real code. You can open it.'], copy: ['Public reproduction', 'Written for these pages. It is not the original, and proves nothing about it.'] };
-const STATE = { shown: ['●', 'Shown in public'], part: ['◐', 'Shown in part'], open: ['○', 'Not shown'] };
+const STATE = { shown: 'Shown in public', part: 'Shown in part', open: 'Not shown' };
 
 /** The lines through one question. Each says what was found here, and leads to the next stop. After the last one comes the first. */
-const crossing = (q) => LINES.filter((l) => q.id in l.stops).map((l) => { const at = Object.keys(l.stops), next = at[(at.indexOf(q.id) + 1) % at.length]; return `${l.mark} **${l.name}.** ${bare(l.stops[q.id])}<br>→ [${bare(l.stops[next])}](${next}.md)`; }).join('\n\n');
+const crossing = (q) => LINES.filter((l) => q.id in l.stops).map((l) => { const at = Object.keys(l.stops), next = at[(at.indexOf(q.id) + 1) % at.length]; return `${l.mark} **${l.name}.** ${bare(l.stops[q.id])}<br>→ [${QUESTIONS.find((o) => o.id === next).question}](${next}.md) ${bare(l.stops[next])}`; }).join('\n\n');
 
 function investigation(q) {
   return links(`[← All the questions](../README.md)
@@ -65,7 +65,7 @@ Everything in the heap on the profile can be replaced: the model, the server, th
 
 A test like that is only useful when it can be failed. So this is how far the public evidence gets today.
 
-${Object.entries(STATE).map(([k, [mark, says]]) => `## ${mark} ${says}\n\n${NINE.filter((t) => t[2] === k).map(([when, then, , shows, lacks]) => `**${when} → ${then.charAt(0).toLowerCase()}${then.slice(1)}**<br>${shows}<br><sub>Missing: ${lacks.charAt(0).toLowerCase()}${lacks.slice(1)}</sub>`).join('\n\n')}`).join('\n\n')}
+${Object.entries(STATE).map(([k, says]) => `## ${says}\n\n${NINE.filter((t) => t[2] === k).map(([when, then, , shows, lacks]) => `**${when} → ${then.charAt(0).toLowerCase()}${then.slice(1)}**<br>${shows}<br><sub>Missing: ${lacks.charAt(0).toLowerCase()}${lacks.slice(1)}</sub>`).join('\n\n')}`).join('\n\n')}
 
 ---
 
@@ -89,7 +89,7 @@ ${LINES.map((l) => `${l.mark} **${l.name}.** ${Object.entries(l.stops).map(([id,
 
 Nine things happen to software sooner or later. The Durable Representation Manifesto has a test for each of them, and this is how far the public evidence gets:
 
-${Object.entries(STATE).map(([k, [mark, says]]) => `${mark} **${says}:** ${nine(k)}`).join('<br>\n')}
+${Object.entries(STATE).map(([k, says]) => `**${says}:** ${nine(k)}`).join('<br>\n')}
 
 [The nine tests, and what is still missing →](questions/nine-tests.md)
 

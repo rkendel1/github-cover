@@ -47,9 +47,9 @@ Then both models ran again. Every accepted sentence about the decisions that nee
 
 ## Where it meets the others
 
-🟢 **Capability over coupling.** A running program follows a name to its next model.<br>→ [Shared work gets a new address and keeps its name.](still-the-same.md)
+🟢 **Capability over coupling.** A running program follows a name to its next model.<br>→ [If every part has been replaced, is it still the same software?](still-the-same.md) Shared work gets a new address and keeps its name.
 
-🔵 **Products outlive models.** With the model switched off, the task for tomorrow is still made.<br>→ [In about 260 runs, nothing built around a weak model was shown to make it finish more.](a-better-runtime.md)
+🔵 **Products outlive models.** With the model switched off, the task for tomorrow is still made.<br>→ [Can a better runtime make the model matter less?](a-better-runtime.md) In about 260 runs, nothing built around a weak model was shown to make it finish more.
 
 ---
 

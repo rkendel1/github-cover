@@ -50,9 +50,9 @@ It also meant that every restart of the controller took the applications down fo
 
 ## Where it meets the others
 
-🟠 **Reality before representation.** A note is not the deed.<br>→ [The same name is not the same copy.](which-copy.md)
+🟠 **Reality before representation.** A note is not the deed.<br>→ [When you leave with your work, which copy is the real one?](which-copy.md) The same name is not the same copy.
 
-🟣 **Unknown is an answer.** Four of eleven crashes end as “uncertain”.<br>→ [A calculation that cannot be carried over becomes a question.](before-it-helps.md)
+🟣 **Unknown is an answer.** Four of eleven crashes end as “uncertain”.<br>→ [How much must a person understand before it helps them?](before-it-helps.md) A calculation that cannot be carried over becomes a question.
 
 ---
 

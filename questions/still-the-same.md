@@ -53,9 +53,9 @@ Neither project says that the one led to the other. Side by side, they show what
 
 ## Where it meets the others
 
-🟢 **Capability over coupling.** Shared work gets a new address and keeps its name.<br>→ [The same orders went through on two foundations.](how-much-can-go.md)
+🟢 **Capability over coupling.** Shared work gets a new address and keeps its name.<br>→ [How much complexity can go before capability goes with it?](how-much-can-go.md) The same orders went through on two foundations.
 
-🟠 **Reality before representation.** A fingerprint is not the product.<br>→ [An old yes is not a permission.](still-say-no.md)
+🟠 **Reality before representation.** A fingerprint is not the product.<br>→ [What is the last moment you can still say no?](still-say-no.md) An old yes is not a permission.
 
 ---
 

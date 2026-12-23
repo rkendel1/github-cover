@@ -54,9 +54,9 @@ Then it was pointed at two products that it had not been built for. One of them,
 
 ## Where it meets the others
 
-🟠 **Reality before representation.** An answer is not a change.<br>→ [A fingerprint is not the product.](still-the-same.md)
+🟠 **Reality before representation.** An answer is not a change.<br>→ [If every part has been replaced, is it still the same software?](still-the-same.md) A fingerprint is not the product.
 
-🟣 **Unknown is an answer.** A lost reply is written down as “unknown”.<br>→ [Not having heard the news has a time limit.](still-say-no.md)
+🟣 **Unknown is an answer.** A lost reply is written down as “unknown”.<br>→ [What is the last moment you can still say no?](still-say-no.md) Not having heard the news has a time limit.
 
 ---
 

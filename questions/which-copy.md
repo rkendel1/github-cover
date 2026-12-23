@@ -47,9 +47,9 @@ What lets a workspace go from one installation to another is an earlier decision
 
 ## Where it meets the others
 
-🟢 **Capability over coupling.** The work can be taken along. Who had access to it stays behind.<br>→ [A running program follows a name to its next model.](without-the-model.md)
+🟢 **Capability over coupling.** The work can be taken along. Who had access to it stays behind.<br>→ [What is left when you take the model away?](without-the-model.md) A running program follows a name to its next model.
 
-🟠 **Reality before representation.** The same name is not the same copy.<br>→ [The manual is not the world.](beyond-the-screen.md)
+🟠 **Reality before representation.** The same name is not the same copy.<br>→ [What counts as done when it is a parcel, or a phone call?](beyond-the-screen.md) The manual is not the world.
 
 ---
 

@@ -48,9 +48,9 @@ The best one is about parcels. For a print to the United States, “Standard” 
 
 ## Where it meets the others
 
-🟠 **Reality before representation.** The manual is not the world.<br>→ [An answer is not a change.](who-looks.md)
+🟠 **Reality before representation.** The manual is not the world.<br>→ [When software says “done”, who goes back and looks?](who-looks.md) An answer is not a change.
 
-🟣 **Unknown is an answer.** Half a coastline is reported, and not completed.<br>→ [A lost reply is written down as “unknown”.](who-looks.md)
+🟣 **Unknown is an answer.** Half a coastline is reported, and not completed.<br>→ [When software says “done”, who goes back and looks?](who-looks.md) A lost reply is written down as “unknown”.
 
 ---
 
