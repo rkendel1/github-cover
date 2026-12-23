@@ -1,1 +1,0 @@
-window.arrived.script = true;

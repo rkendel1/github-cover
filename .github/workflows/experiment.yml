@@ -1,0 +1,27 @@
+name: Run experiments
+# Shared by the workflows that need it. Runs a public test suite as it is, and again for each wrong version of one line.
+# Code from another repository executes only here and in bench.yml. It can read this public repository and nothing else.
+on:
+  workflow_call:
+    inputs: { list: { type: string, required: true, description: 'A JSON list of { id, question }, written by our own code' } }
+permissions: {}
+jobs:
+  run:
+    name: ${{ matrix.experiment.question }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read }
+    # One run of each experiment at a time. A second one waits. A third replaces the one that waits.
+    concurrency: { group: 'experiment-${{ matrix.experiment.id }}-${{ github.event_name }}', cancel-in-progress: false }
+    strategy: { fail-fast: false, matrix: { experiment: '${{ fromJSON(inputs.list) }}' } }
+    env: { EXPERIMENT: '${{ matrix.experiment.id }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: x
+        run: jq -r --argjson id "$EXPERIMENT" '.experiments[] | select(.id == $id) | "node=\(.node)"' experiments/experiments.json >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with: { node-version: '${{ steps.x.outputs.node }}', package-manager-cache: false }
+      - run: node experiments/run.mjs "$EXPERIMENT" "$RUNNER_TEMP/out/experiment-$EXPERIMENT.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: 'experiment-${{ matrix.experiment.id }}', path: '${{ runner.temp }}/out', retention-days: 14 }

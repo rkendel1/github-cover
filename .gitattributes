@@ -1,4 +1,2 @@
-originals/** linguist-vendored
-*.wasm binary
-*.xlsx binary
-originals/** -text
+# The files on the bench are exact copies, so that a changed line is the only difference.
+bench/* -text

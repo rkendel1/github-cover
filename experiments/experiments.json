@@ -1,0 +1,361 @@
+{
+ "experiments": [
+  {
+   "id": 1,
+   "slug": "identity",
+   "question": "Can software move without losing its identity?",
+   "repo": "rkendel1/portability",
+   "commit": "602cd139354dda877b76a15327089ff84902bdb0",
+   "node": 22,
+   "setup": [
+    "rustup target add wasm32-unknown-unknown",
+    "go version",
+    "npm ci --no-audit --no-fund",
+    "cargo build --workspace --tests --locked"
+   ],
+   "test": [
+    "cargo test --locked -p app-runtime --lib",
+    "cargo test --locked -p app --test cross_language rust_and_go"
+   ],
+   "needs": "Node 22, Rust and Go",
+   "file": "crates/app-runtime/src/lib.rs",
+   "line": "if sha256(&wasm) != manifest.artifact.sha256 {",
+   "wrong": [
+    {
+     "line": "if false {",
+     "says": "Do not compare at all.",
+     "expect": "caught"
+    },
+    {
+     "line": "if sha256(&wasm)[..8] != manifest.artifact.sha256[..8] {",
+     "says": "Compare only the first 8 of the 64 characters.",
+     "expect": "past"
+    },
+    {
+     "line": "if sha256(&wasm).len() != manifest.artifact.sha256.len() {",
+     "says": "Check that it looks like a hash.",
+     "expect": "caught"
+    },
+    {
+     "line": "if sha256(&wasm) == manifest.artifact.sha256 {",
+     "says": "Refuse the right file and accept the wrong one.",
+     "expect": "caught"
+    }
+   ],
+   "bench": "lib.rs",
+   "sha256": "201464a7c6b513de8054ea68d27058d8bb591cfcd3ca7d04f4560c2eeb174b44",
+   "at": 724
+  },
+  {
+   "id": 2,
+   "slug": "cent",
+   "question": "Would anyone notice one wrong cent?",
+   "repo": "rkendel1/xls-intel",
+   "commit": "caf82003154f7440d1b309be9747ac960f175348",
+   "node": 26,
+   "setup": [
+    "npm ci --no-audit --no-fund"
+   ],
+   "test": [
+    "node --import tsx --test tests/engine.test.ts"
+   ],
+   "measure": "node --import tsx --input-type=module -e 'import { readFileSync } from \"node:fs\"; import { inspect } from \"./engine/inspect.ts\"; const r = inspect(new Uint8Array(readFileSync(\"fixtures/order-tracker.xlsx\")), \"order-tracker.xlsx\", { now: Date.UTC(2026, 11, 1) }).recompute; console.log(`measured ${r.matched} of ${r.checked}`);'",
+   "needs": "Node 26",
+   "file": "engine/calc.ts",
+   "line": "case \"+\": return a + b;",
+   "wrong": [
+    {
+     "line": "case \"+\": return a + b + 0.01;",
+     "says": "Add a cent to every +.",
+     "expect": "caught"
+    },
+    {
+     "line": "case \"+\": return Math.trunc(a + b);",
+     "says": "Drop the cents.",
+     "expect": "caught"
+    },
+    {
+     "line": "case \"+\": return b + a;",
+     "says": "Add them the other way round.",
+     "expect": "past"
+    },
+    {
+     "line": "case \"+\": return a + b > 1e6 ? 0 : a + b;",
+     "says": "Forget every sum above a million.",
+     "expect": "past"
+    },
+    {
+     "line": "case \"+\": return Math.round((a + b) * 100) / 100;",
+     "says": "Round every sum to a whole cent.",
+     "expect": "past"
+    }
+   ],
+   "bench": "calc.ts",
+   "sha256": "cfd91c3d2a154f9540ea014eddd3cfa83453e0886f52e8140ed07ba199cceaf5",
+   "at": 675
+  },
+  {
+   "id": 3,
+   "slug": "provider",
+   "question": "Can an application change its AI provider without restarting?",
+   "repo": "rkendel1/resolver",
+   "commit": "775d44cd186d048348262b0fee46a80eb54c5fd9",
+   "node": 26,
+   "setup": [
+    "npm install --no-package-lock --no-audit --no-fund",
+    "npm run build"
+   ],
+   "test": [
+    "npx vitest run packages/server/test/live.test.ts"
+   ],
+   "needs": "Node 26",
+   "file": "packages/client/src/client.ts",
+   "line": "if (hit && !hit.invalid && age < hit.result.ttlSeconds * 1000) return hit.result;",
+   "wrong": [
+    {
+     "line": "if (hit) return hit.result;",
+     "says": "Keep the first answer forever.",
+     "expect": "caught"
+    },
+    {
+     "line": "if (hit && age < hit.result.ttlSeconds * 1000) return hit.result;",
+     "says": "Ignore the notice that something changed.",
+     "expect": "caught"
+    },
+    {
+     "line": "if (hit && !hit.invalid) return hit.result;",
+     "says": "Never let an answer expire. Wait for a notice.",
+     "expect": "past"
+    },
+    {
+     "line": "if (hit && false) return hit.result;",
+     "says": "Remember nothing, and ask every time.",
+     "expect": "past"
+    }
+   ],
+   "bench": "client.ts",
+   "sha256": "617b57d4eb5b66f2b28647437bee914bc93dc87dc8f3f89cdd7744af95c356dc",
+   "at": 338
+  },
+  {
+   "id": 4,
+   "slug": "done",
+   "question": "It said “saved”. Was it?",
+   "repo": "rkendel1/bx",
+   "commit": "852ff5a1e7245cac0b1d73322971e348da2362d0",
+   "node": 26,
+   "setup": [
+    "npm ci --no-audit --no-fund"
+   ],
+   "test": [
+    "npm test"
+   ],
+   "needs": "Node 26",
+   "file": "feltkit/runs.ts",
+   "line": "const checked = r.effect === \"read\" || a.verified === true;",
+   "wrong": [
+    {
+     "line": "const checked = true;",
+     "says": "Count everything as checked.",
+     "expect": "caught"
+    },
+    {
+     "line": "const checked = r.effect === \"read\" || a.outcome === \"succeeded\";",
+     "says": "Believe the application when it says that it worked.",
+     "expect": "caught"
+    },
+    {
+     "line": "const checked = r.effect === \"read\" || a.verified !== false;",
+     "says": "Take silence as a yes.",
+     "expect": "caught"
+    },
+    {
+     "line": "const checked = a.verified === true;",
+     "says": "Ask for a read-back even after reading.",
+     "expect": "past"
+    }
+   ],
+   "bench": "runs.ts",
+   "sha256": "d75b32af71a55a31f99a6240ff1f465553992ec85e7b45b5249a868bb5d996a5",
+   "at": 128
+  },
+  {
+   "id": 5,
+   "slug": "carrier",
+   "question": "Do you have to trust whoever hands you the file?",
+   "repo": "rkendel1/distribution-protocol",
+   "commit": "19d57958854194eb727a89d5f3ffb0a143b60054",
+   "node": 22,
+   "setup": [
+    "npm ci --no-audit --no-fund"
+   ],
+   "test": [
+    "npm run test:conformance"
+   ],
+   "needs": "Node 22",
+   "file": "packages/protocol/src/acquire.mjs",
+   "line": "if (result.digest !== digest) {",
+   "wrong": [
+    {
+     "line": "if (false) {",
+     "says": "Do not compare at all.",
+     "expect": "caught"
+    },
+    {
+     "line": "if (result.digest.slice(0, 15) !== digest.slice(0, 15)) {",
+     "says": "Compare only the first 8 of the 64 characters.",
+     "expect": "past"
+    },
+    {
+     "line": "if (result.digest.length !== digest.length) {",
+     "says": "Check that it looks like a hash.",
+     "expect": "caught"
+    },
+    {
+     "line": "if (result.digest !== digest && result.size !== expectedSize) {",
+     "says": "Let it through if the size is right.",
+     "expect": "caught"
+    }
+   ],
+   "bench": "acquire.mjs",
+   "sha256": "bf00344a201189c1a97726009c58a54f7c41679ba823b7e6be2d814dd0f3cfa2",
+   "at": 197
+  },
+  {
+   "id": 6,
+   "slug": "quotation",
+   "question": "Can a made-up quotation pass as evidence?",
+   "repo": "rkendel1/boundry-review",
+   "commit": "69da2d85f96199808243d30b8bfef9fcd3d7465d",
+   "node": 22,
+   "setup": [
+    "python3 -m venv .venv",
+    ".venv/bin/pip install -q -e . pytest"
+   ],
+   "test": [
+    ".venv/bin/python -m pytest -q"
+   ],
+   "needs": "Python 3",
+   "file": "src/boundry_review/assessment.py",
+   "line": "if ne not in _norm(region):",
+   "wrong": [
+    {
+     "line": "if False:",
+     "says": "Accept every quotation without looking.",
+     "expect": "caught"
+    },
+    {
+     "line": "if ne not in _norm(text):",
+     "says": "Look anywhere in the file, and not only near the cited line.",
+     "expect": "caught"
+    },
+    {
+     "line": "if not any(w in _norm(region) for w in ne.split()):",
+     "says": "Accept it if a single word of it is there.",
+     "expect": "caught"
+    },
+    {
+     "line": "if ne.lower() not in _norm(region).lower():",
+     "says": "Ignore capital letters.",
+     "expect": "past"
+    },
+    {
+     "line": "if ne[:12] not in _norm(region):",
+     "says": "Check only the first 12 characters.",
+     "expect": "past"
+    }
+   ],
+   "bench": "assessment.py",
+   "sha256": "30f2c0142ffb80f989ce0621ec14cc526d5b473f5973fd16691f1e10e75c7c31",
+   "at": 114
+  },
+  {
+   "id": 7,
+   "slug": "unsure",
+   "question": "51% of what?",
+   "repo": "rkendel1/browser-agent-runtime",
+   "commit": "772198c85eac1a1b4c5b8067607ab0e770ea3473",
+   "node": 22,
+   "setup": [
+    "npm ci --no-audit --no-fund"
+   ],
+   "test": [
+    "npx vitest run"
+   ],
+   "needs": "Node 22",
+   "file": "src/runtime/DecisionRuntime.ts",
+   "line": "export const LOW_OPTION_MASS_THRESHOLD = 0.5;",
+   "wrong": [
+    {
+     "line": "export const LOW_OPTION_MASS_THRESHOLD = 0;",
+     "says": "Never raise the flag.",
+     "expect": "caught"
+    },
+    {
+     "line": "export const LOW_OPTION_MASS_THRESHOLD = 1;",
+     "says": "Raise it almost always.",
+     "expect": "caught"
+    },
+    {
+     "line": "export const LOW_OPTION_MASS_THRESHOLD = 0.2;",
+     "says": "Raise it only below 20%.",
+     "expect": "past"
+    },
+    {
+     "line": "export const LOW_OPTION_MASS_THRESHOLD = 0.9;",
+     "says": "Raise it below 90%.",
+     "expect": "past"
+    }
+   ],
+   "bench": "DecisionRuntime.ts",
+   "sha256": "5f2e3d337aa2519a03149e5bbf7e2b6b4d00e057dba0d531365874e8fcc71bb8",
+   "at": 188
+  },
+  {
+   "id": 8,
+   "slug": "parts",
+   "question": "What still works when you take something away?",
+   "folder": "reproductions/invoices",
+   "node": 22,
+   "setup": [
+    "npm ci --no-audit --no-fund --ignore-scripts"
+   ],
+   "test": [
+    "node --test --test-reporter=tap invoices.test.mjs"
+   ],
+   "needs": "Node 22",
+   "file": "invoices.mjs",
+   "line": "const found = await payments.named(invoice.service).look(id);",
+   "wrong": [
+    {
+     "line": "const found = !(await (await payments.find()).pay({ invoice: id, amount: invoice.amount })).refused;",
+     "says": "After silence, pay again to find out.",
+     "expect": "caught"
+    },
+    {
+     "line": "const found = true;",
+     "says": "After silence, assume that it was paid.",
+     "expect": "caught"
+    },
+    {
+     "line": "const found = await (await payments.find()).look(id);",
+     "says": "Ask the service that is in charge now, and not the one that was asked to pay.",
+     "expect": "caught"
+    },
+    {
+     "find": "await effect.begin({ invoice: id, service: service.name });",
+     "line": "",
+     "says": "Do not write down that a payment is about to happen.",
+     "expect": "caught"
+    },
+    {
+     "find": "s.number({ minimum: 0.01 })",
+     "line": "s.number({ minimum: 0 })",
+     "says": "Accept an invoice for nothing.",
+     "expect": "past"
+    }
+   ],
+   "at": 46
+  }
+ ]
+}

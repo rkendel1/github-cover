@@ -1,4 +1,4 @@
-name: Visitor re-run
+name: A visitor asked
 # Anyone with a GitHub account can start this by opening an issue. So nothing in it can change this repository:
 # no job here has write access to its contents.
 #   hear:   reads the title and applies the limits
@@ -9,22 +9,22 @@ on:
 permissions: {}
 jobs:
   hear:
-    if: startsWith(github.event.issue.title, 'Re-run exhibit ')
+    if: startsWith(github.event.issue.title, 'Run experiment ')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: { contents: read, issues: read, actions: read }
-    outputs: { ask: '${{ steps.h.outputs.ask }}', exhibit: '${{ steps.h.outputs.exhibit }}', list: '${{ steps.h.outputs.list }}', earlier: '${{ steps.h.outputs.earlier }}' }
+    outputs: { ask: '${{ steps.h.outputs.ask }}', experiment: '${{ steps.h.outputs.experiment }}', list: '${{ steps.h.outputs.list }}', earlier: '${{ steps.h.outputs.earlier }}' }
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with: { persist-credentials: false }
       - id: h
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: node exhibits/hear.mjs >> "$GITHUB_OUTPUT"
+        run: node experiments/hear.mjs >> "$GITHUB_OUTPUT"
   run:
     needs: hear
     if: needs.hear.outputs.ask == 'run'
     permissions: { contents: read }
-    uses: ./.github/workflows/exhibit.yml
+    uses: ./.github/workflows/experiment.yml
     with: { list: '${{ needs.hear.outputs.list }}' }
   answer:
     needs: [hear, run]
@@ -35,7 +35,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ASK: ${{ needs.hear.outputs.ask }}
-      EXHIBIT: ${{ needs.hear.outputs.exhibit }}
+      EXPERIMENT: ${{ needs.hear.outputs.experiment }}
       EARLIER: ${{ needs.hear.outputs.earlier }}
       RESULT: ${{ needs.run.result }}
       ISSUE: ${{ github.event.issue.number }}
@@ -46,4 +46,4 @@ jobs:
         if: env.ASK == 'run'
         continue-on-error: true
         with: { path: '${{ runner.temp }}/results' }
-      - run: node exhibits/answer.mjs "$RUNNER_TEMP/results"
+      - run: node experiments/answer.mjs "$RUNNER_TEMP/results"

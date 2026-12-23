@@ -1,0 +1,1 @@
+{"name":"invoices-reproduction","private":true,"type":"module","scripts":{"test":"node --test invoices.test.mjs","trace":"node trace.mjs"},"dependencies":{"@appport/authorization":"1.4.1","@appport/core":"1.15.0","@appport/protocol":"1.9.0","@appport/resolver":"0.4.3","@appport/resolver-client":"0.3.2","@appport/schema":"1.2.3","@feltdb/core":"0.26.0"}}

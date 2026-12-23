@@ -1,21 +1,35 @@
-name: Record
-# The only workflow that can write to this repository. Visitors cannot start it: it runs on a schedule,
-# or when someone with write access starts it or pushes a change to the exhibits, the proofs or the record on a branch.
-#   run:    runs all exhibits
+name: Every experiment
+# The only workflow that can write to this repository. Visitors cannot start it: it runs on a schedule, or when
+# someone with write access starts it or changes the experiments on a branch.
+#   run:    runs all of them
 #   record: checks the numbers and redraws the profile. It never runs the code under test
 on:
   schedule: [{ cron: '23 5 * * 1' }]
   workflow_dispatch:
   push:
     branches-ignore: [main]
-    paths: ['exhibits/**', 'proofs/proofs.json', 'record/**', '.github/workflows/exhibit.yml', '.github/workflows/record.yml']
+    paths: ['experiments/**', 'reproductions/**', '.github/workflows/experiment.yml', '.github/workflows/record.yml']
 permissions: {}
 jobs:
-  run:
+  list:
+    name: List them
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions: { contents: read }
-    uses: ./.github/workflows/exhibit.yml
-    with: { list: '[1,2,3,4,5,6,7]' }
+    outputs: { all: '${{ steps.l.outputs.all }}' }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - id: l
+        run: echo "all=$(jq -c '[.experiments[] | { id, question }]' experiments/experiments.json)" >> "$GITHUB_OUTPUT"
+  run:
+    name: Try to get a wrong line past
+    needs: list
+    permissions: { contents: read }
+    uses: ./.github/workflows/experiment.yml
+    with: { list: '${{ needs.list.outputs.all }}' }
   record:
+    name: Write it down
     needs: run
     if: always() && github.ref == 'refs/heads/main' && needs.run.result != 'cancelled'
     runs-on: ubuntu-latest
@@ -32,7 +46,7 @@ jobs:
         with: { path: '${{ runner.temp }}/results' }
       - name: Redraw the profile from the record
         run: |
-          node exhibits/record.mjs "$RUNNER_TEMP/results"
+          node experiments/record.mjs "$RUNNER_TEMP/results"
           npm ci --prefix profile --no-audit --no-fund --ignore-scripts
           node profile/build.mjs
       - name: Commit the record and the drawings, and nothing else
@@ -40,11 +54,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md proofs assets record
+          git add README.md questions assets record
           git diff --cached --quiet && exit 0
-          git commit --quiet -m 'Record: weekly run of every exhibit'
+          git commit --quiet -m 'Record: this week’s run of every experiment'
           git pull --rebase --autostash --quiet origin main
           git push --quiet "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main
       # The profile keeps the last good result, with its date. A failure here is how the owner hears about it.
-      - name: Every exhibit passed, and caught its broken line
-        run: node exhibits/record.mjs --all-good "$RUNNER_TEMP/results"
+      - name: Every experiment ran, and every wrong line did what the page says
+        run: node experiments/record.mjs --as-expected "$RUNNER_TEMP/results"
