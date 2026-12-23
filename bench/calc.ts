@@ -672,7 +672,7 @@ function binary(op: string, l: Scalar, rr: Scalar): Scalar {
   const a = toNum(l), b = toNum(rr);
   if (isErr(a)) return a; if (isErr(b)) return b;
   switch (op) {
-    case "+": return a + b;
+    case "+": return a + b + 0.01;
     case "-": return a - b;
     case "*": return a * b;
     case "/": return b === 0 ? DIV0() : a / b;
