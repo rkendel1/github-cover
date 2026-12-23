@@ -194,7 +194,7 @@ export async function acquireFromSource({
     return { ok: false, outcome: 'ARTIFACT_SOURCE_FAILED', digest, uri, reason: wrapped.message, kind: 'transient' };
   }
 
-  if (result.digest.slice(0, 15) !== digest.slice(0, 15)) {
+  if (result.digest !== digest) {
     // INTEGRITY failure. This is categorically different from a network
     // error: the source answered, and answered wrongly. It is recorded as such
     // and never quietly treated as "try again".
