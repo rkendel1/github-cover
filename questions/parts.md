@@ -1,0 +1,46 @@
+[← All questions](../README.md#eight-questions)
+
+# What still works when you take something away?
+
+An application needs somewhere to keep things, somebody who says who may do what, and services outside. What does it know about them? Take one away and see.
+
+[This one](../reproductions/invoices/invoices.mjs) handles invoices: submit, approve, pay. It was written for this page and runs on published packages. Everything was there until the step in question. Then one part went away, and that step was tried.
+
+| Taken away | Submit | Approve | Pay |
+| --- | --- | --- | --- |
+| Nothing | 🟩 | 🟩 | 🟩 |
+| The store | ⬜ “The store does not answer” | ⬜ “The store does not answer” | ⬜ “The store does not answer” |
+| Whoever says who may do what | ⬜ “Nobody can say who may do this” | ⬜ “Nobody can say who may do this” | ⬜ “Nobody can say who may do this” |
+| The answer to “which payment service?” | 🟩 | 🟩 | ⬜ “Nobody can say which payment service to use” |
+| The payment service | 🟩 | 🟩 | 🟧 “outcome unknown” |
+
+<sub>🟩 it worked &nbsp; ⬜ it refused, in these words &nbsp; 🟧 it does not know, and says so</sub>
+
+Nothing was paid without permission or without a record. Without the payment service, everything up to paying goes on.
+
+## Put something else in its place
+
+| Replaced | Submit | Approve | Pay |
+| --- | --- | --- | --- |
+| Another store | 🟩 | ⬜ “There is no invoice 1042” | ⬜ “There is no invoice 1042” |
+| Another payment service | 🟩 | 🟩 | 🟩 |
+
+The payment service can be another one from one moment to the next. The store can as well, and new invoices work. But invoice 1042 stayed in the old one. Changing the part is easy. Moving what was in it is a job of its own, and this application does not do it.
+
+How it manages: it names [what it needs](../reproductions/invoices/invoices.mjs#L31), and never who provides it. [A test](../reproductions/invoices/invoices.test.mjs#L48) reads the source to make sure.
+
+## One change that got past
+
+The smallest amount is a cent: `s.number({ minimum: 0.01 })`. With `s.number({ minimum: 0 })`, all 14 tests still pass, and an invoice for nothing can be approved and paid. The four others are in [It said “saved”. Was it?](done.md#take-the-caution-away)
+
+## What this shows, and what it does not
+
+| | |
+| --- | --- |
+| **Implemented** | A public reproduction. The operations run on the published AppPort package, the records on FeltDB, and the choice of service comes from a real Resolver server. Permissions are a short list, because AuthBoundry needs a server that is not public |
+| **Tested** | 14 tests |
+| **Observed** | All pass in the [run of 23 December 2026](https://github.com/rkendel1/github-cover/actions/runs/51427647451). The tables above: [recorded answers](../record/without.json) |
+| **Independently reproduced** | Not yet. [Be the first](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=I%20ran%20it%20myself). `npm ci && npm test` in [the folder](../reproductions/invoices) is enough |
+| **Not established** | That the private products behave like this. A reproduction is not the original. Nothing here shows a write that survives a crash, or two people changing the same invoice |
+
+[Give a reason why this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=What%20still%20works%20when%20you%20take%20something%20away%3F) · [Change the line yourself](check.md#change-a-line-yourself) · Next: [Which reason could be wrong without changing the decision?](decision.md)

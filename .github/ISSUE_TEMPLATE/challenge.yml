@@ -1,0 +1,18 @@
+name: This is wrong
+description: Say which claim does not hold, or what is missing before you would believe it.
+labels: [challenge]
+body:
+  - type: input
+    id: question
+    attributes: { label: Which question or claim? }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [A wrong line that got past the tests, The evidence does not show what is claimed, I ran it and got something else, I ran it and got the same, Something else would have to be shown]
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why?, description: 'A link to a line, a run or a commit helps most.' }
+    validations: { required: true }

@@ -1,20 +1,21 @@
-// Writes the profile from the record: README.md, the proof pages and every plate.
-//   node build.mjs            (the workflow passes GITHUB_REPOSITORY, so a rename needs no edit)
+// Writes README.md, questions/ and assets/ from record/ and experiments/. The same record always gives the same files.
+//   node profile/build.mjs
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { approved, saveCopy } from './approval.mjs';
-import { header, proofPlate } from './draw.mjs';
-import { proofPage, readme } from './pages.mjs';
+import * as draw from './draw.mjs';
+import { pages, QUESTIONS } from './pages.mjs';
 import { resultOf } from './state.mjs';
-const at = (p) => new URL(`../${p}`, import.meta.url), json = (p) => JSON.parse(readFileSync(at(p), 'utf8'));
-const { proofs } = json('proofs/proofs.json'), { exhibits } = json('exhibits/exhibits.json'), excerpts = json('proofs/excerpts.json'), record = json('record/runs.json'), config = json('profile/config.json');
-const ctx = { repo: process.env.GITHUB_REPOSITORY || config.repo, site: config.site, draft: !approved() };
-mkdirSync(at('assets'), { recursive: true });
-for (const f of readdirSync(at('assets'))) if (f.endsWith('.svg')) rmSync(at(`assets/${f}`));
-const plate = (n, make) => { for (const narrow of [false, true]) writeFileSync(at(`assets/${n}${narrow ? '-narrow' : ''}.svg`), make(narrow)); };
-plate('open', (narrow) => { const h = header(narrow); ctx.open = /<title>([^<]*)/.exec(h)[1]; return h; });
-const cases = proofs.map((proof) => { const exhibit = exhibits.find((e) => e.id === proof.id); return { proof, exhibit, excerpt: excerpts[proof.id], result: resultOf(exhibit, record), file: `${proof.slug}.md` }; });
-for (const c of cases) plate(`proof-${c.proof.id}`, (narrow) => { const p = proofPlate(c.proof, c.result, narrow); c.alt = p.alt; return p.svg; });
-for (const c of cases) writeFileSync(at(`proofs/${c.file}`), proofPage(c, cases, ctx));
-writeFileSync(at('README.md'), readme({ ...ctx, exhibits: cases.map((c) => `[${c.proof.name}](proofs/${c.file})`).join(', ') }));
-saveCopy();
-console.log(`${cases.length} proofs for ${ctx.repo}, ${cases.filter((c) => c.result).length} with a result. ${ctx.draft ? 'Draft: the words are not approved' : 'The words are approved'}`);
+const root = new URL('../', import.meta.url), text = (p) => readFileSync(new URL(p, root), 'utf8'), json = (p) => JSON.parse(text(p));
+const parse = (csv) => { const [head, ...rows] = csv.trim().split('\n').map((l) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'))); return rows.map((r) => Object.fromEntries(head.filter(Boolean).map((h, i) => [h, r[i]]))); };
+const { experiments } = json('experiments/experiments.json'), runs = json('record/runs.json');
+const data = { experiments, results: Object.fromEntries(experiments.map((x) => [x.slug, resultOf(x, runs)])), graph: json('record/graph.json'), commit: json('record/commit.json'), cells: parse(text('record/cells.csv')), quotations: json('record/quotations.json').quotations, payment: json('record/payment.json'), without: json('record/without.json'), breaks: json('record/breaks.json'), app: text('reproductions/invoices/invoices.mjs').split('\n') };
+const missing = experiments.filter((x) => !data.results[x.slug]).map((x) => x.slug); if (missing.length) throw new Error(`no result as expected for: ${missing.join(', ')}`);
+const code = { first: data.commit.line - 1, at: 1, lines: ["switch (op) {", "case \"+\": return a + b;", "case \"-\": return a - b;"] };
+const files = {}; for (const theme of ['light', 'dark']) for (const size of ['wide', 'narrow']) {
+  const n = size === 'narrow', put = (name, svg) => { files[`assets/${name}-${theme}-${size}.svg`] = svg; };
+  put('opening', draw.opening({ ...data, code }, theme, n)); put('cent', draw.wall(data.cells, theme, n)); put('unsure', draw.mass(theme, n));
+  QUESTIONS.forEach((q, i) => put(`ask-${q.slug}`, draw.strip({ question: q.question, marks: q.from.flatMap((s) => data.results[s].wrong.map((w) => w.result)), note: q.note }, theme, n, i === 0)));
+}
+Object.assign(files, pages(data));
+for (const d of ['assets/', 'questions/']) { mkdirSync(new URL(d, root), { recursive: true }); for (const f of readdirSync(new URL(d, root))) if (!files[d + f]) rmSync(new URL(d + f, root)); }
+for (const [path, body] of Object.entries(files)) writeFileSync(new URL(path, root), body);
+console.log(`${Object.keys(files).length} files, README ${Math.round(files['README.md'].length / 100) / 10} kB`);

@@ -9,7 +9,7 @@ jobs:
   run:
     name: ${{ matrix.experiment.question }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions: { contents: read }
     # One run of each experiment at a time. A second one waits. A third replaces the one that waits.
     concurrency: { group: 'experiment-${{ matrix.experiment.id }}-${{ github.event_name }}', cancel-in-progress: false }

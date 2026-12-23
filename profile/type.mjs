@@ -7,7 +7,6 @@ const file = (p) => new URL(`./node_modules/@fontsource-variable/${p}`, import.m
 const open = async (p) => fontkit.create(Buffer.from(await wawoff.decompress(readFileSync(file(p)))));
 const sources = {
   sans: await open('archivo/files/archivo-latin-wdth-normal.woff2'),
-  serif: await open('source-serif-4/files/source-serif-4-latin-opsz-normal.woff2'),
 };
 const cache = new Map();
 export function face(name, axes) {
@@ -15,9 +14,6 @@ export function face(name, axes) {
   if (!cache.has(key)) cache.set(key, sources[name].getVariation(axes));
   return cache.get(key);
 }
-export const wide = (w = 800) => face('sans', { wdth: 125, wght: w });
-export const plain = (w = 500) => face('sans', { wdth: 100, wght: w });
-export const said = (size) => face('serif', { opsz: Math.min(60, Math.max(8, size)), wght: 400 });
 
 // Each letter is stored once per plate and reused, which makes the files about a fifth of the size.
 let glyphs = new Map();
