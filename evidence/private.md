@@ -34,16 +34,23 @@ flowchart LR
 
 <sub>Filled: public code. Solid border: private source, and its published package runs in one of the experiments. Dashed: private, and no experiment here runs it.</sub>
 
-| | What it is for | What you can look at | What is missing |
-| --- | --- | --- | --- |
-| **Resolver** | Which model, key or service a name means now | **Public implementation:** [resolver](https://github.com/rkendel1/resolver) | [The question about it](provider.md) says what is not shown |
-| **FeltDB** | The state that an application depends on | **Published package, in a public reproduction:** [at work](parts.md), and [killed in the middle of it](crash.md). [npm](https://www.npmjs.com/package/@feltdb/core) | A power cut. Two servers that change the same record |
-| **AppPort** | What an application can do, as contracts for people, programs and models | **Published package, in a public reproduction:** [at work](parts.md). [npm](https://www.npmjs.com/package/appport) | A run with AuthBoundry behind it |
-| **AuthBoundry** | Who may do what, for whom, under which conditions | **Published package, in a public reproduction:** [a permission is taken back](revoke.md). npm: [server](https://www.npmjs.com/package/@authboundry/local), [client](https://www.npmjs.com/package/@authboundry/core) | An agent with a real model that asks, and is refused. In the public tests it is a loop, or a stand-in |
-| **AppBoundry** | Checks a finished application, starts it, watches it, stops it | **Redacted evidence:** [one deployment on a local test setup](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#the-deployed-application), with stand-ins for the container and for DNS. The [package](https://www.npmjs.com/package/@appport/appboundry) is published | A deployment that anyone can repeat |
-| **FeltKit** | Builds applications on the other parts | **Private implementation.** The [package](https://www.npmjs.com/package/@feltdb/feltkit) is published, and [bx](done.md), a public application built with it, runs its tests on it | The source of the tool |
-| **Org EVE** | An agent that works across the applications of an organization. In bx it may propose a change, and may not approve one | **Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). In the first, one test failed, and it was relaxed afterwards. **Public implementation:** [the test in bx, with a stand-in, that its role cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130) | Runs with other models, and in real use |
-| **Intent** | Turns what somebody wants, once it is allowed, into a controlled operation | **Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/) | The code, and any record of it running |
+## What you can look at
+
+**Resolver.** Which model, key or service a name means now.<br>**Public implementation:** [resolver](https://github.com/rkendel1/resolver).<br><sub>Missing: [see the question about it](provider.md).</sub>
+
+**FeltDB.** The state that an application depends on.<br>**Published package, in a public reproduction:** [at work](parts.md), and [killed in the middle of it](crash.md). [npm](https://www.npmjs.com/package/@feltdb/core).<br><sub>Missing: a power cut. Two servers that change the same record.</sub>
+
+**AppPort.** What an application can do, as contracts for people, programs and models.<br>**Published package, in a public reproduction:** [at work](parts.md). [npm](https://www.npmjs.com/package/appport).<br><sub>Missing: a run with AuthBoundry behind it.</sub>
+
+**AuthBoundry.** Who may do what, for whom, under which conditions.<br>**Published package, in a public reproduction:** [a permission is taken back](revoke.md). npm: [server](https://www.npmjs.com/package/@authboundry/local), [client](https://www.npmjs.com/package/@authboundry/core).<br><sub>Missing: an agent with a real model that asks, and is refused. In the public tests it is a loop, or a stand-in.</sub>
+
+**AppBoundry.** Checks a finished application, starts it, watches it, stops it.<br>**Redacted evidence:** [one deployment on a local test setup](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#the-deployed-application), with stand-ins for the container and for DNS. The [package](https://www.npmjs.com/package/@appport/appboundry) is published.<br><sub>Missing: a deployment that anyone can repeat.</sub>
+
+**FeltKit.** Builds applications on the other parts.<br>**Private implementation.** The [package](https://www.npmjs.com/package/@feltdb/feltkit) is published, and [bx](done.md), a public application built with it, runs its tests on it.<br><sub>Missing: the source of the tool.</sub>
+
+**Org EVE.** An agent that works across the applications of an organization. In bx it may propose a change, and may not approve one.<br>**Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). In the first, one test failed, and it was relaxed afterwards. **Public implementation:** [the test in bx, with a stand-in, that its role cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130).<br><sub>Missing: runs with other models, and in real use.</sub>
+
+**Intent.** Turns what somebody wants, once it is allowed, into a controlled operation.<br>**Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/).<br><sub>Missing: the code, and any record of it running.</sub>
 
 Boundry's own statement is on [its evidence page](https://boundry.company/stack/evidence/): no capability there should be read as operationally verified.
 

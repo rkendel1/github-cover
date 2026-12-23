@@ -66,6 +66,9 @@ function room(q, size, W, n) {
 }
 const letters = (v, x, y, fill, each = () => '') => v.at.map((c, i) => { const px = x + c.x, d = outline(c.font, c.ch, c.s, r1(px) * 1, y + c.dy).d; return `<g${fill ? ` fill="${typeof fill === 'function' ? fill(c.ch, i) : fill}"` : ''}${c.turn ? ` transform="rotate(${r1(c.turn)} ${r1(px + c.w / 2)} ${r1(y + c.dy - c.s * 0.3)})"` : ''}>${each(c, i) ? `<g${each(c, i)}>${d}</g>` : d}</g>`; }).join('');
 
+/** Where a word stands before its letters are swapped: evenly spaced, in a line as long as the one that takes its place. */
+const before = (row, v, size) => { const w = row.map((o) => measure(tight, o.text, size)), k = row.indexOf(v), air = row.length > 1 ? (row.at(-1).x + row.at(-1).w - w.reduce((a, b) => a + b)) / (row.length - 1) : 0; return w.slice(0, k).reduce((a, b) => a + b + air, 0); };
+
 /** One question: a strip on the profile, or `alone` at the top of its own page, where it begins to move at once. */
 export function question(P, k, theme, alone = false) {
   begin(); const C = THEMES[theme], s = P.strips[k], { W, narrow: n } = P, { size, lead, pad } = s, how = s.acts.how, t0 = r3(alone ? 0.9 : P.landed + 0.5 + k * 1.1); let b = '', css = '';
@@ -76,7 +79,7 @@ export function question(P, k, theme, alone = false) {
     const y = base(r), x = v.x + (how === 'out' ? (v.i >= s.acts.on[0] ? (n ? 0 : 40) : 14) : 0);
     if (how === 'gone' && v.how) b += `<g fill="none" stroke="${C.quiet}" stroke-width="1.4">${outline(tight, v.text, size, x, y).d}</g><g class="p f">${flat(v, x, y)}</g>`;
     else if (how === 'claim' && v.how) { const box = `x="${r1(x - size * 0.1)}" y="${r1(y - size * 0.82)}" width="${r1(measure(tight, v.text.replace(/[,.]$/, ''), size) + size * 0.2)}" height="${r1(size * 1.02)}" rx="8"`; b += `<rect ${box} fill="none" stroke="${C.g[3]}" stroke-width="2.5" stroke-dasharray="7 5"/><rect class="p f" ${box} fill="${C.g[theme === 'light' ? 2 : 3]}"/>${words(tight, v.text.replace(/[,.]$/, ''), size, x, y, C.ink)}${words(tight, v.text.at(-1), size, x + measure(tight, v.text.slice(0, -1), size) + size * 0.13, y, C.ink)}`; }
-    else if (how === 'swap') { const turn = (i) => ` style="--i:${r3(((v.i * 7 + i * 13) % 29) / 29)}"`, plain = wordOf(v.text, '', size, 1); b += letters(plain, x + (v.w - plain.w) / 2, y, C.ink, (c, i) => ` class="p f"${turn(i)}`) + letters(v, x, y, C.ink, (c, i) => ` class="w"${turn(i)}`); }
+    else if (how === 'swap') { const turn = (i) => ` style="--i:${r3(((r + (x + v.at[i].x) / W) / s.rows.length) * 0.85 + ((v.i * 7 + i * 13) % 29) / 193)}"`; b += letters(wordOf(v.text, '', size, 1), before(row, v, size), y, C.ink, (c, i) => ` class="p f"${turn(i)}`) + letters(v, x, y, C.ink, (c, i) => ` class="w"${turn(i)}`); }
     else if (how === 'loose' && v.how) b += letters(v, x, y, C.hot, (c, i) => ` class="j" style="--i:${(i * 7) % 10}"`);
     else if (how === 'thin') b += letters(v, x, y, (ch) => (VOWEL.test(ch) ? C.line : C.ink), (c) => (VOWEL.test(c.ch) ? ' class="v"' : ''));
     else if (how === 'shrink' && v.how) b += letters(v, x, y, C.hot);
