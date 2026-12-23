@@ -1,4 +1,4 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # Can software move without losing its identity?
 
@@ -26,21 +26,21 @@ curl -sL https://raw.githubusercontent.com/rkendel1/github-cover/main/record/hel
 
 ## Two places that compare
 
-**Before it starts.** [portability](https://github.com/rkendel1/portability) copies the file and its manifest to another folder and runs it there. [The test](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-cli/tests/cross_language.rs#L10) checks that it is still the same application. [Another one](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-runtime/src/lib.rs#L1674) swaps the file, and it must not start.
+**Before it starts.** [portability](https://github.com/rkendel1/portability) copies the file and its manifest to another folder and runs it there. [The test](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-cli/tests/cross_language.rs#L10) checks that it is still the same application. It also [swaps the file](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-cli/tests/cross_language.rs#L251-L263), and then it must not start.
 
-**When it arrives.** [distribution-protocol](https://github.com/rkendel1/distribution-protocol) gets releases from more than one registry. [Two registries that share nothing](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/conformance/src/federation.test.mjs#L100-L123) have to name the same file, and wrong bytes are refused and not kept.
+**When it arrives.** [distribution-protocol](https://github.com/rkendel1/distribution-protocol) gets releases from more than one registry. [Two registries that share nothing](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/conformance/src/federation.test.mjs#L100-L123) have to name the same file. [Wrong bytes](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/conformance/src/acquire-stream.test.mjs#L190) are refused, and not kept.
 
 | Instead of comparing the two | portability | distribution-protocol |
 | --- | --- | --- |
 | Do not compare at all | Caught by 2 of 26 | Caught by 2 of 330 |
-| Check only that it looks like a hash | Caught by 2 of 26 | Caught by 2 of 330 |
+| Compare only the length | Caught by 2 of 26 | Caught by 2 of 330 |
 | **Compare the first 8 of the 64 characters** | **Got past all 26** | **Got past all 330** |
 | Let it through if the size is right | | Caught by 1 of 330 |
 | Refuse the right file, accept the wrong one | Caught by 3 of 26 | |
 
-Two separate projects, and the same line gets past both. Eight characters are enough to notice an accident. They are not enough against somebody who looks for a second file with the same beginning, and no test here plays that part.
+Two separate projects, and the same change gets past both. Eight characters are enough to notice an accident. They are not enough against somebody who looks for a second file with the same beginning, and no test here plays that part.
 
-Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-runtime/src/lib.rs#L724), [distribution-protocol](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/protocol/src/acquire.mjs#L197). It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/001e7441b9361dce9671ddef552d22e87c026c4d), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430726166) that turned green, because no test noticed.
+Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda877b76a15327089ff84902bdb0/crates/app-runtime/src/lib.rs#L724), [distribution-protocol](https://github.com/rkendel1/distribution-protocol/blob/19d57958854194eb727a89d5f3ffb0a143b60054/packages/protocol/src/acquire.mjs#L197). One of these is public as [a commit](https://github.com/rkendel1/github-cover/commit/001e7441b9361dce9671ddef552d22e87c026c4d). [Its run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430726166) turned green, because no test noticed.
 
 ## What this shows, and what it does not
 
@@ -50,6 +50,6 @@ Lines: [portability](https://github.com/rkendel1/portability/blob/602cd139354dda
 | **Tested** | 26 tests in Rust, 330 in JavaScript. Two example programs, in Rust and Go. Two registries in memory, reached over HTTP |
 | **Observed** | All pass: [run of 23 December 2026](https://github.com/rkendel1/github-cover/actions/runs/51427647451) |
 | **Independently reproduced** | Not yet. [Be the first](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=I%20ran%20it%20myself). The two commands above are a start |
-| **Not established** | That it runs on another kind of machine. It was moved between folders of one Linux computer. That a program is harmless: an identity says which file it is, and not whether to trust it |
+| **Not established** | That it runs on another kind of machine. It was moved between folders of one Linux computer. That a program is harmless: an identity says which file it is, and not whether to trust it. In portability, the identity of an application also covers its manifest. Only the tests of these two parts were run here, and both repositories have more |
 
 [Give a reason why this is wrong](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=Can%20software%20move%20without%20losing%20its%20identity%3F) · [Change the line yourself](check.md#change-a-line-yourself) · Next: [What still works when you take something away?](parts.md)

@@ -20,15 +20,15 @@
 1. [Fork this repository](https://github.com/rkendel1/github-cover/fork).
 2. Open **Actions** in your fork, and turn workflows on.
 3. Open a file in `bench/`, for example `calc.ts`. Click the pencil, change one line, and commit.
-4. The workflow **Bench** puts your file into the repository that it came from, and runs the tests of that repository.
+4. The workflow **Bench** puts your file into a fresh copy of the repository that it came from, and runs the tests named in [experiments.json](../experiments/experiments.json).
 
-Red means that the tests noticed. Green means that your line got past them. If it is wrong and it got past, [say so](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml): this page is made for that.
+Red means that the tests noticed, or that it could not be built. The summary says which. Green means that your line got past them. If it is wrong and it got past, [say so](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml): this page is made for that.
 
 It runs in your account, and nothing in this repository can be changed that way.
 
 ## Start a run here
 
-Open an issue with the title `Run experiment 2`, or use [this form](https://github.com/rkendel1/github-cover/issues/new?template=run.yml). GitHub runs the experiment and posts the result in the issue. Only the number is read. Each experiment runs at most once an hour, and each person can start three a day.
+Open an issue with the title `Run experiment 2`, or use [this form](https://github.com/rkendel1/github-cover/issues/new?template=run.yml). GitHub runs the experiment and posts the result in the issue. Of what you write, only the number in the title is used. There are limits: about one run an hour for each experiment, three requests a day for each person, and 30 for everyone.
 
 | | Question | Needs | About |
 | --- | --- | --- | --- |
@@ -44,10 +44,10 @@ Open an issue with the title `Run experiment 2`, or use [this form](https://gith
 ## Run it on your own machine
 
 ```bash
-git clone https://github.com/rkendel1/github-cover && cd github-cover && node experiments/run.mjs 2
+git clone https://github.com/rkendel1/github-cover && cd github-cover && node experiments/run.mjs 2 result.json
 ```
 
-It fetches the original repository at a fixed commit, runs its tests, and then runs them again for each wrong line. The lines are in [experiments.json](../experiments/experiments.json).
+It fetches the original repository at a fixed commit, runs its tests, and then runs them again for each changed line. The lines are in [experiments.json](../experiments/experiments.json).
 
 ## What the words mean
 
@@ -59,4 +59,4 @@ It fetches the original repository at a fixed commit, runs its tests, and then r
 | **Independently reproduced** | Somebody who has nothing to do with it got the same result |
 | **Not established** | Nothing here shows it |
 
-Every number on these pages is drawn from [the record](../record). A workflow runs all experiments [every week](https://github.com/rkendel1/github-cover/actions/workflows/record.yml) and redraws the pages.
+The test results come from [the record](../record). A workflow repeats the experiments [every week](https://github.com/rkendel1/github-cover/actions/workflows/record.yml) and updates them. The other recordings were made once, in December 2026.

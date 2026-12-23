@@ -1,0 +1,237 @@
+[← Profile](../README.md)
+
+# 79 repositories, 13 questions
+
+These are the public repositories that were started in this account since 4 August 2026 and that use, or belong to, [Boundry](https://boundry.company)'s products. Not on the list: projects that began as a copy of somebody else's, starters with nothing else in them, and work with no tie to Boundry.
+
+Three things to know before you read it:
+
+- **Where a repository stands is a reading**, not a measurement. It comes from what its README says.
+- **Being on this list is not a proof that it works.** Some are first drafts, and one is only a design. Where a part of an answer was tested here, a link says so.
+- **Coding agents made most of the commits.** Of 3,992 commits, merges included, 2,424 carry an agent's name and 1,524 carry Randy Kendel's. Counted on 23 December 2026.
+
+## What should still be true tomorrow?
+
+> … configuration as explicit, typed, deterministic, durable application state
+
+<sub>from the README of env</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**feltdb_intent**](https://github.com/rkendel1/feltdb_intent) | An engine that keeps what was asked for, and finds the gaps in it | 12 Aug | 4 |
+| [**template-saas**](https://github.com/rkendel1/template-saas) | A starter for a customer portal that keeps its state in FeltDB | 21 Aug | 11 |
+| [**fleltdb-loop**](https://github.com/rkendel1/fleltdb-loop) | Plan, execute, evaluate, repeat, with every round stored | 23 Aug | 16 |
+| [**env**](https://github.com/rkendel1/env) | Configuration that has a type, a history and one place to live | 4 Sep | 9 |
+| [**appport-services**](https://github.com/rkendel1/appport-services) | Keys, jobs, schedules, secrets, webhooks, files and notifications that outlast a restart | 10 Sep | 258 |
+| [**nextjs-full-stack-template**](https://github.com/rkendel1/nextjs-full-stack-template) | A small starter about one thing: orders that are not lost | 23 Sep | 4 |
+| [**reality-runtime**](https://github.com/rkendel1/reality-runtime) | A small runtime in which the stored state is the authority | 27 Sep | 20 |
+
+A part of this is tested here: [What still works when you take something away?](parts.md)
+
+## How much of this needs a model?
+
+> The agent observes reality instead of asking the model to invent it.
+
+<sub>from the README of secret-agent</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**easy_llm_code**](https://github.com/rkendel1/easy_llm_code) | A coding agent that looks at the project before it starts | 13 Aug | 29 |
+| [**rust-ml-runtime**](https://github.com/rkendel1/rust-ml-runtime) | Runs models on your own machine and returns typed decisions, without Python | 20 Sep | 139 |
+| [**chip-rs**](https://github.com/rkendel1/chip-rs) | An agent that checks every request before it is carried out | 6 Oct | 165 |
+| [**secret-agent**](https://github.com/rkendel1/secret-agent) | A coding agent whose model can be swapped. Knowledge and authority stay outside of it | 15 Oct | 29 |
+| [**stack-agent**](https://github.com/rkendel1/stack-agent) | The agent loop and the model connection, in one program | 17 Oct | 320 |
+| [**feltkit-write**](https://github.com/rkendel1/feltkit-write) | A writing assistant that checks with rules and a dictionary. A model only for tone, and only if you turn it on | 9 Dec | 19 |
+
+A part of this is tested here: [51% of what?](unsure.md)
+
+## Is it still the same program over there?
+
+> Publish once. Verify everywhere. Resolve anywhere.
+
+<sub>from the README of distribution-protocol</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**portability**](https://github.com/rkendel1/portability) | Packs an application as WebAssembly and runs it without a container | 5 Sep | 46 |
+| [**appwer**](https://github.com/rkendel1/appwer) | A task board, built to be packed, certified and moved | 8 Sep | 6 |
+| [**compute**](https://github.com/rkendel1/compute) | One way to run work, on WebAssembly or on ordinary processes | 24 Sep | 408 |
+| [**homebrew-compute**](https://github.com/rkendel1/homebrew-compute) | Installs Compute, and verifies what it installs | 29 Sep | 33 |
+| [**distribution-protocol**](https://github.com/rkendel1/distribution-protocol) | Sign a release once, and let anyone prove that they have exactly those bytes | 4 Oct | 21 |
+| [**feltkit-eve**](https://github.com/rkendel1/feltkit-eve) | An engineering agent whose work runs as a portable WebAssembly file. Built on Vercel's Eve | 25 Nov | 24 |
+
+A part of this is tested here: [Can software move without losing its identity?](identity.md)
+
+## What if the thing you depend on changes?
+
+> DNS for everything that changes.
+
+<sub>from the README of resolver</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**mailport**](https://github.com/rkendel1/mailport) | One way to send email. Who delivers it is a setting | 10 Sep | 42 |
+| [**github-integration**](https://github.com/rkendel1/github-integration) | What GitHub can do for an application, declared in one place | 19 Sep | 23 |
+| [**resolver**](https://github.com/rkendel1/resolver) | An application asks for a name. What the name points to can change while it runs | 29 Oct | 69 |
+| [**resolver-control**](https://github.com/rkendel1/resolver-control) | Who may change what a name points to, and what would break | 11 Nov | 27 |
+| [**managed-integrations**](https://github.com/rkendel1/managed-integrations) | Keeps connections between other people's systems correct when either side changes | 23 Nov | 85 |
+
+A part of this is tested here: [Can an application change its AI provider without restarting?](provider.md)
+
+## Who is worth talking to?
+
+> … every match explains itself
+
+<sub>from the README of vc</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**cold**](https://github.com/rkendel1/cold) | Five facts in, one email out. Not released | 6 Oct | 75 |
+| [**vc**](https://github.com/rkendel1/vc) | Founders find investors, and every match says why | 10 Oct | 19 |
+| [**relationship-agent**](https://github.com/rkendel1/relationship-agent) | Introduces two people only after both have agreed | 9 Nov | 6 |
+| [**linkedout**](https://github.com/rkendel1/linkedout) | Answers questions about your network from your own records | 19 Nov | 11 |
+
+Nothing about this question is tested on these pages.
+
+## Who said it could do that?
+
+> When it wants to change something, it proposes; you approve
+
+<sub>from the README of personalOS</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**short_url**](https://github.com/rkendel1/short_url) | Short links without an account. The key in your browser proves that they are yours | 4 Aug | 83 |
+| [**personalOS**](https://github.com/rkendel1/personalOS) | A personal assistant that proposes, and waits for a yes | 11 Nov | 143 |
+| [**ultimate-mcp**](https://github.com/rkendel1/ultimate-mcp) | People set the direction, agents do what is authorized. A plan and a first proof | 16 Nov | 12 |
+| [**boundry-mesh**](https://github.com/rkendel1/boundry-mesh) | A private network that knows who is in it. Designed, not built | 17 Nov | 1 |
+
+Nothing about this question is tested on these pages.
+
+## What is all this, exactly?
+
+> What packages and crates do we publish?
+
+<sub>from the README of boundry-maint</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**stack-ui**](https://github.com/rkendel1/stack-ui) | How everything from Boundry looks | 12 Oct | 100 |
+| [**boundry**](https://github.com/rkendel1/boundry) | The company's website | 1 Nov | 28 |
+| [**boundry-maint**](https://github.com/rkendel1/boundry-maint) | Every package, who uses it, and which version | 4 Nov | 46 |
+| [**boundry-intel**](https://github.com/rkendel1/boundry-intel) | Every product and repository, and who says so | 9 Nov | 21 |
+
+Nothing about this question is tested on these pages.
+
+## Could a small business run on it?
+
+> The interesting part is what happens when the paperwork doesn't match.
+
+<sub>from the README of supply-desk</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**text-me**](https://github.com/rkendel1/text-me) | Answers your phone, and asks you when it must | 26 Sep | 140 |
+| [**supply-desk**](https://github.com/rkendel1/supply-desk) | Orders, deliveries and invoices, and what to do when they disagree | 2 Nov | 15 |
+| [**felt-ops**](https://github.com/rkendel1/felt-ops) | Purchasing, finance, policies and customers in one application | 3 Nov | 30 |
+| [**voice-agent**](https://github.com/rkendel1/voice-agent) | Answers a business's calls and texts, and books real free slots | 5 Nov | 17 |
+| [**tableOS**](https://github.com/rkendel1/tableOS) | Tables, reservations, menus and guests of a restaurant | 11 Nov | 7 |
+| [**ledger**](https://github.com/rkendel1/ledger) | Double-entry books. A mistake is reversed, never edited | 11 Nov | 16 |
+| [**get-it**](https://github.com/rkendel1/get-it) | Buy the finished result, with evidence that the work was done | 12 Nov | 7 |
+| [**saaskit**](https://github.com/rkendel1/saaskit) | Plans, prices, usage and payments for software that is sold by subscription | 16 Nov | 19 |
+
+Nothing about this question is tested on these pages.
+
+## Can people and agents share a room?
+
+> Agents are participants, not a feature.
+
+<sub>from the README of frame</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**workspace**](https://github.com/rkendel1/workspace) | A first shared workspace, and a list of what was missing | 5 Nov | 26 |
+| [**multiplayer**](https://github.com/rkendel1/multiplayer) | Talk becomes tasks, agents take some of them, and the work leaves evidence | 5 Nov | 53 |
+| [**frame**](https://github.com/rkendel1/frame) | A social network in which some of the accounts are agents | 14 Nov | 21 |
+| [**TaskFlow**](https://github.com/rkendel1/TaskFlow) | Issue tracking. Agents use the same functions and permissions as people | 14 Nov | 18 |
+| [**meetings**](https://github.com/rkendel1/meetings) | Video calls that agents can be admitted to. A starter | 18 Nov | 60 |
+| [**eve-builder**](https://github.com/rkendel1/eve-builder) | The shared workspace again, with one agent in the room | 30 Nov | 24 |
+| [**collab-space**](https://github.com/rkendel1/collab-space) | A canvas with its own address, for people and for agents | 9 Dec | 67 |
+| [**hub**](https://github.com/rkendel1/hub) | Your day, the team, meetings and canvases behind one sign-in | 14 Dec | 44 |
+
+Nothing about this question is tested on these pages.
+
+## The agent says it is done. Is it?
+
+> The product never reports a pass because the agent says it succeeded.
+
+<sub>from the README of agent-obstacle</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**devtools**](https://github.com/rkendel1/devtools) | Finds out why a web page did what it did | 25 Aug | 81 |
+| [**ai-playwright**](https://github.com/rkendel1/ai-playwright) | Say what to check. It uses a real browser, and keeps what it saw | 13 Sep | 121 |
+| [**factory**](https://github.com/rkendel1/factory) | Runs a task once, within limits, and stores the evidence | 19 Sep | 125 |
+| [**da-prompt**](https://github.com/rkendel1/da-prompt) | From an idea to a running application. Each step is verified by running code | 12 Oct | 60 |
+| [**agent-obstacle**](https://github.com/rkendel1/agent-obstacle) | Real tasks for agents, and a judge that does not ask the agent | 28 Oct | 51 |
+| [**boundry-ci**](https://github.com/rkendel1/boundry-ci) | Builds, installs, checks, and takes it back if it fails | 16 Nov | 35 |
+| [**handoff**](https://github.com/rkendel1/handoff) | What the agent reported and what GitHub shows are two separate records | 23 Nov | 13 |
+| [**boundry-review**](https://github.com/rkendel1/boundry-review) | Reviews software by fixed standards, and looks up what it quotes | 11 Dec | 15 |
+
+A part of this is tested here: [Can a made-up quotation pass as evidence?](quotation.md) · [It said “saved”. Was it?](done.md)
+
+## What is important right now?
+
+> Signal keeps answering that question as the information changes.
+
+<sub>from the README of signal</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**algo**](https://github.com/rkendel1/algo) | Five steps in a fixed order. The first is to question the requirement | 21 Aug | 9 |
+| [**pna**](https://github.com/rkendel1/pna) | Turns what happened into decisions that are ready to be made | 17 Sep | 14 |
+| [**web-monitor**](https://github.com/rkendel1/web-monitor) | Watches a page, and tells you when it changes | 22 Sep | 47 |
+| [**stream**](https://github.com/rkendel1/stream) | Give it an address. It works out what changed, and why that matters to you | 27 Sep | 15 |
+| [**signal**](https://github.com/rkendel1/signal) | Asks exactly this question, all the time, about everything you connected | 17 Nov | 25 |
+| [**competition**](https://github.com/rkendel1/competition) | Reads what a competitor plans from its sitemap | 17 Nov | 6 |
+| [**watcher**](https://github.com/rkendel1/watcher) | Helps to decide what to watch tonight | 12 Dec | 10 |
+| [**web-signal**](https://github.com/rkendel1/web-signal) | Reddit and YouTube without the bait and the repeats | 16 Dec | 10 |
+
+Nothing about this question is tested on these pages.
+
+## Do you have to start over?
+
+> … without its developer changing anything
+
+<sub>from the README of bx</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**pax**](https://github.com/rkendel1/pax) | Looks at a project and says what is in it, whatever it is written in | 18 Sep | 61 |
+| [**appworks**](https://github.com/rkendel1/appworks) | Finds what an existing application can do, and replaces it piece by piece | 19 Oct | 126 |
+| [**lomi**](https://github.com/rkendel1/lomi) | Reads documents, and checks every value against the passage it came from | 26 Nov | 69 |
+| [**agent-search**](https://github.com/rkendel1/agent-search) | Finds services that already exist, and shows the evidence for each | 9 Dec | 41 |
+| [**xls-intel**](https://github.com/rkendel1/xls-intel) | Works out the process in a spreadsheet, and proposes an application for it | 21 Dec | 52 |
+| [**bx**](https://github.com/rkendel1/bx) | Learns what a web application does while you use it | 23 Dec | 5 |
+
+A part of this is tested here: [Would anyone notice one wrong cent?](cent.md), and argued here: [Which reason could be wrong without changing the decision?](decision.md)
+
+## What would you make if it were easy?
+
+> When you're bored, make something.
+
+<sub>from the README of color-by-number</sub>
+
+| | | Started | Commits |
+| --- | --- | --- | --- |
+| [**color-by-number**](https://github.com/rkendel1/color-by-number) | Color by number, alone or in turns with a friend | 1 Dec | 34 |
+| [**route-print**](https://github.com/rkendel1/route-print) | A map of a place or a journey that matters, ready to print | 14 Dec | 11 |
+| [**pattern-lab**](https://github.com/rkendel1/pattern-lab) | Push, swirl and pinch a pattern until you like it | 15 Dec | 12 |
+| [**hackground**](https://github.com/rkendel1/hackground) | Runs a hackathon, from sign-up to the winners | 15 Dec | 8 |
+| [**become**](https://github.com/rkendel1/become) | Your own voice, reading what you wrote to yourself | 23 Dec | 20 |
+
+Nothing about this question is tested on these pages.
+
+---
+
+[Say where one of them belongs instead](https://github.com/rkendel1/github-cover/issues/new?template=challenge.yml&question=A%20repository%20that%20answers%20a%20different%20question)

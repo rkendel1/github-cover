@@ -14,29 +14,27 @@ export const QUESTIONS = [
 const picture = (name, alt, up = '') => `<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-narrow.svg"><source media="(max-width: 640px)" srcset="${up}assets/${name}-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="${up}assets/${name}-dark-wide.svg"><img src="${up}assets/${name}-light-wide.svg" width="100%" alt="${alt.replace(/"/g, '&quot;')}"></picture>`;
 const html = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`), n = (v) => v.toLocaleString('en-US');
 
-export function pages({ experiments, results, graph, commit, cells, quotations, payment, without, breaks, app }) {
+export function pages({ experiments, results, work, made, cells, quotations, payment, without, breaks, app }) {
   const X = Object.fromEntries(experiments.map((x) => [x.slug, x]));
   const at = (x, path) => (x.repo ? `https://github.com/${x.repo}/blob/${x.commit}/${path}` : `../${path}`), line = (x) => (x.repo ? at(x, `${x.file}#L${x.at}`) : `../${x.folder}/${x.file}#L${x.at}`), test = (s, name) => at(X[s], X[s].tests[name]);
   const all = (s) => results[s].written.passed, said = (s, i) => { const w = results[s].wrong[i]; return w.result === 'past' ? `Got past all ${all(s)}` : `Caught by ${w.failed}`; };
   const run = (s) => `[run of ${day(results[s].at)}](${results[s].url})`, names = (s, i) => results[s].wrong[i].by.map((b) => `[${b.split(' > ').at(-1).split('::').at(-1).replace(/_/g, '\\_')}](${test(s, b)})`);
   const tried = (s, why) => ['| Instead of the real line | The tests |', '| --- | --- |', ...X[s].wrong.map((w, i) => `| ${w.says}${w.line ? `<br><code>${html(w.line).replace(/\|/g, '&#124;')}</code>` : ''} | ${results[s].wrong[i].result === 'past' ? `**${said(s, i)}.**` : `${said(s, i)}.`}${why?.[i] ? ` ${why[i]}` : ''} |`)].join('\n');
-  const red = (s) => (breaks[s] ? `It was also done for real, once: [the changed line](${REPO}/commit/${breaks[s].commit}), and [the run on GitHub](${breaks[s].run}) that turned ${breaks[s].red ? 'red' : 'green, because no test noticed'}.` : '');
-  const head = (slug, lead) => { const q = QUESTIONS.find((v) => v.slug === slug); return `[← All questions](../README.md#eight-questions)\n\n# ${q.question}\n\n${lead}\n`; };
-  const foot = (slug, rows) => { const i = QUESTIONS.findIndex((v) => v.slug === slug), next = QUESTIONS[(i + 1) % QUESTIONS.length]; return `\n## What this shows, and what it does not\n\n| | On this question |\n| --- | --- |\n${Object.entries(rows).map(([k, v]) => `| **${k}** | ${v} |`).join('\n')}\n\n[Give a reason why this is wrong](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent(QUESTIONS[i].question)}) ${QUESTIONS[i].from.length ? '· [Change the line yourself](check.md#change-a-line-yourself) ' : ''}· Next: [${next.question}](${next.slug}.md)\n`; };
-  const nobody = `Not yet. [Be the first](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent('I ran it myself')})`, wrongs = experiments.flatMap((x) => results[x.slug].wrong), past = wrongs.filter((w) => w.result === 'past').length, sum = Math.max(...cells.map((c) => +c['saved in the workbook']).filter(Number.isFinite)), k2 = cells.find((c) => c.sheet === 'Orders' && c.cell === 'K2'), bad = cells.filter((c) => c.changed);
-  const out = {}, C = X.cent, day1 = 'https://github.com/rkendel1?tab=overview&from=2026-12-21&to=2026-12-21', born = `https://github.com/${commit.repo}`;
+  const red = (s) => (breaks[s] ? `One of these is public as [a commit](${REPO}/commit/${breaks[s].commit}). [Its run on GitHub](${breaks[s].run}) turned ${breaks[s].red ? 'red' : 'green, because no test noticed'}.` : '');
+  const head = (slug, lead) => { const q = QUESTIONS.find((v) => v.slug === slug); return `[← All questions](../README.md#cross-examine-me)\n\n# ${q.question}\n\n${lead}\n`; };
+  const foot = (slug, rows) => { const i = QUESTIONS.findIndex((v) => v.slug === slug), next = QUESTIONS[(i + 1) % QUESTIONS.length]; return `\n## What this shows, and what it does not\n\n| | On this question |\n| --- | --- |\n${Object.entries(rows).map(([k, v]) => `| **${k}** | ${v} |`).join('\n')}\n\n[Give a reason why this is wrong](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent(QUESTIONS[i].question)}) ${QUESTIONS[i].from.some((v) => X[v].bench) ? '· [Change the line yourself](check.md#change-a-line-yourself) ' : ''}· Next: [${next.question}](${next.slug}.md)\n`; };
+  const nobody = `Not yet. [Be the first](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent('I ran it myself')})`, wrongs = experiments.flatMap((x) => results[x.slug].wrong), past = wrongs.filter((w) => w.result === 'past').length, k2 = cells.find((c) => c.sheet === 'Orders' && c.cell === 'K2'), bad = cells.filter((c) => c.changed);
+  const out = {}, C = X.cent, f1 = (re) => `../reproductions/invoices/invoices.mjs#L${app.findIndex((l) => re.test(l)) + 1}`, total = work.questions.flatMap((q) => Object.keys(q.repositories)).length, repos = Object.values(made.repositories), uses = repos.filter((v) => v.uses.length).length, add = (k) => repos.reduce((t, v) => t + v[k], 0), slug = (h) => h.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s/g, '-'), started = (d) => `${+d.slice(8)} ${['Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d.slice(5, 7) - 8]}`;
 
-  out['README.md'] = `<a href="#cross-examine-me">${picture('opening', `Software was never the destination. Making capability accessible is. Below: a contribution graph with ${n(graph.total)} contributions. The view falls through one day, 21 December 2026, into a commit that a coding agent made that day with 10,405 new lines, and stops at one line: case "+": return a + b;`)}</a>
-
-<sub>The same way down, on foot: [the year](https://github.com/rkendel1) → [the day](${day1}) → [the commit](${born}/commit/${commit.commit}) → [the line](${born}/blob/${commit.commit}/${commit.file}#L${commit.line})</sub>
+  out['README.md'] = `<a href="questions/work.md">${picture('wall', `A wall of ${total} bricks, one for each public repository started since 4 August 2026. They fall, and behind them it says: Software was never the destination. Making capability accessible is.`)}</a>${work.questions.map((q) => `<a href="questions/work.md#${slug(q.question)}">${picture(`fell-${q.id}`, `${q.question} ${Object.keys(q.repositories).join(', ')}.`)}</a>`).join('')}<a href="questions/private.md">${picture('ground', 'Underneath, and private: FeltDB, FeltKit, AppPort, AuthBoundry, AppBoundry, Org EVE and Intent.')}</a>
 
 I'm Randy Kendel. I founded [Boundry](https://boundry.company), and I build systems that turn intent into working software.
 
-Most of that software is private, so this page is built from what anyone can check: public code, the tests that guard it, and ${wrongs.length} small changes to that code, each run against those tests. ${past} of them got past.
+<sub>${total} public repositories, in the order in which they were started. The question that each one lands on is a reading of its README. [All ${total}, in one line each →](questions/work.md)</sub>
 
 ## Cross-examine me.
 
-This is the line. It adds two numbers in [a spreadsheet engine](https://github.com/${C.repo}), and [${all('cent')} tests](${at(C, 'tests/engine.test.ts')}) guard it.
+A question is not an answer. This is one of the answers. The line adds two numbers in [a spreadsheet engine](https://github.com/${C.repo}), and [${all('cent')} tests](${at(C, 'tests/engine.test.ts')}) guard it.
 
 \`\`\`ts
 ${C.line}
@@ -44,42 +42,58 @@ ${C.line}
 
 Here are five changes to it. **Which ones got past all ${all('cent')} tests?** Decide first, then open them.
 
-${C.wrong.map((w, i) => `<details><summary><code>${html(w.line.replace('case "+": ', ''))}</code></summary><br>\n\n**${said('cent', i)}${results.cent.wrong[i].result === 'past' ? '' : ` of ${all('cent')}`}.** ${[`Cell K2 of the sample workbook holds ${k2['saved in the workbook']}. With this line it comes to ${k2['with + 0.01']}, and ${bad.length} of the ${cells.length} formulas no longer match.`, `${bad.length} of the ${cells.length} formulas in the sample workbook lost their cents.`, 'And it should: it is not wrong. Both orders give the same number.', `The largest number in the sample workbook is ${n(sum)}, so a million never comes up there.`, 'Nothing in these tests depends on less than a cent, so they cannot tell.'][i]}\n\n</details>`).join('\n')}
+${C.wrong.map((w, i) => `<details><summary><code>${html(w.line.replace('case "+": ', ''))}</code></summary><br>\n\n**${said('cent', i)}${results.cent.wrong[i].result === 'past' ? '' : ` of ${all('cent')}`}.** ${[`Cell K2 of the sample workbook holds ${k2['saved in the workbook']}. With this line it comes to ${k2['with + 0.01']}, and ${bad.length} of the ${cells.length} formulas that can be checked no longer match.`, `${bad.length} of the ${cells.length} formulas that can be checked lost their cents.`, 'And it should: it is not wrong. Both orders give the same number.', 'No plus in these tests comes near a million. The largest result is 1,704.94.', 'No plus in these tests gives anything finer than a cent, so they cannot tell.'][i]}\n\n</details>`).join('\n')}
 
-A change that gets past shows where the evidence ends. [See all ${cells.length} formulas →](questions/cent.md)
+A wrong change that gets past shows where the evidence ends. There were ${wrongs.length} changes like these, to eight answers:
 
-## Eight questions
+| | |
+| --- | --- |
+${QUESTIONS.map((q) => `| [${q.question}](questions/${q.slug}.md) | ${q.note ? 'An argument, not a test' : q.from.map((s) => results[s].wrong.map((w) => (w.result === 'caught' ? '🟩' : '🟧')).join('')).join(' ')} |`).join('\n')}
 
-<sub>🟩 a change that the tests noticed &nbsp; 🟧 a change that got past them</sub>
-
-${QUESTIONS.map((q) => `<a href="questions/${q.slug}.md">${picture(`ask-${q.slug}`, `${q.question} ${q.note ?? q.from.map((s) => `${results[s].wrong.filter((w) => w.result === 'caught').length} changes noticed, ${results[s].wrong.filter((w) => w.result === 'past').length} got past.`).join(' ')}`)}</a>`).join('')}
+<sub>🟩 the tests noticed &nbsp; 🟧 it got past them</sub>
 
 ## What you can't check here
 
-FeltDB, AppPort, AuthBoundry, AppBoundry, FeltKit, Org EVE and Intent are private. A description of them is not evidence. [What is public about each, what is rebuilt in the open, and what is only described →](questions/private.md)
+The source of FeltDB, AppPort, AuthBoundry, AppBoundry, FeltKit, Org EVE and Intent is private. A description of them is not evidence. [What is public about each →](questions/private.md)
 
-## Still open
-
-- Nobody outside has repeated these runs.
-- Every experiment uses fixed inputs. None of them measures real use.
-- No public run shows a person, an agent and a permission that is refused, all together.
+Also open: nobody outside has repeated these runs, every experiment uses fixed inputs, and no public run shows a working agent that AuthBoundry refuses.
 
 ## Your move
 
-- **[Get a wrong line past](questions/check.md#change-a-line-yourself).** Fork this repository, change one line with GitHub's pencil, and the original tests run on your fork.
+- **[Get a wrong line past](questions/check.md#change-a-line-yourself).** Fork this repository, turn its workflows on, and change one line with GitHub's pencil. The original tests run on it.
 - **[Say where this is wrong](${REPO}/issues/new?template=challenge.yml).** It becomes a public issue.
 - **[Run one again](${REPO}/issues/new?template=run.yml).** Open an issue, and the result is posted in it.
-- **[Or only look](questions/check.md#what-you-can-see-without-an-account).** All code, tests, changes and results open without an account.
+- **[Or only look](questions/check.md#what-you-can-see-without-an-account).** The code, tests, changes and results on these pages open without an account.
 `;
 
-  out['questions/cent.md'] = `${head('cent', 'A workbook runs part of a business. When software replaces it, every number has to survive. One line of the new engine is used for every plus.')}
+  const tested = { tomorrow: ['parts'], model: ['unsure'], moves: ['identity'], change: ['provider'], done: ['quotation', 'done'], over: ['cent', 'decision'] }, ask = (v) => QUESTIONS.find((q) => q.slug === v);
+  out['questions/work.md'] = `[← Profile](../README.md)
+
+# ${total} repositories, ${work.questions.length} questions
+
+These are the public repositories that were started in this account since 4 August 2026 and that use, or belong to, [Boundry](https://boundry.company)'s products. Not on the list: projects that began as a copy of somebody else's, starters with nothing else in them, and work with no tie to Boundry.
+
+Three things to know before you read it:
+
+- **Where a repository stands is a reading**, not a measurement. It comes from what its README says.
+- **Being on this list is not a proof that it works.** Some are first drafts, and one is only a design. Where a part of an answer was tested here, a link says so.
+- **Coding agents made most of the commits.** Of ${n(add('commits'))} commits, merges included, ${n(add('agent'))} carry an agent's name and ${n(add('person'))} carry Randy Kendel's. Counted on ${day(made.at)}.
+
+${work.questions.map((q) => `## ${q.question}\n\n> ${/^[a-z]/.test(q.quote[1]) ? '… ' : ''}${q.quote[1]}\n\n<sub>from the README of ${q.quote[0]}</sub>\n\n| | | Started | Commits |\n| --- | --- | --- | --- |\n${Object.entries(q.repositories).map(([name, [at, says]]) => `| [**${name}**](https://github.com/rkendel1/${name}) | ${says} | ${started(at)} | ${n(made.repositories[name].commits)} |`).join('\n')}\n\n${tested[q.id] ? `A part of this is tested here: ${tested[q.id].filter((v) => !ask(v).note).map((v) => `[${ask(v).question}](${v}.md)`).join(' · ')}${tested[q.id].filter((v) => ask(v).note).map((v) => `, and argued here: [${ask(v).question}](${v}.md)`).join('')}` : 'Nothing about this question is tested on these pages.'}`).join('\n\n')}
+
+---
+
+[Say where one of them belongs instead](${REPO}/issues/new?template=challenge.yml&question=${encodeURIComponent('A repository that answers a different question')})
+`;
+
+  out['questions/cent.md'] = `${head('cent', 'A workbook runs part of a business. When software replaces it, every number has to survive. One line of the new engine handles every plus sign in a formula.')}
 ${picture('cent', `${cells.length} squares, one for each formula that can be checked. ${bad.length} in column K of the sheet Orders changed when a cent was added to every plus.`, '../')}
 
 That is what happens with \`+ 0.01\` in that line. ${bad.length} of ${cells.length} formulas come out wrong, and ${results.cent.wrong[0].failed} of the ${all('cent')} tests fail.
 
 ## Find the wrong number yourself
 
-**[Open the ${cells.length} formulas](../record/cells.csv)** and type \`yes\` into GitHub's search box above the table.
+**[Open the ${cells.length} formulas](../record/cells.csv)** and type \`changed\` into GitHub's search box above the table.
 
 Take K2. The workbook has ${k2['saved in the workbook']}, and the engine gets ${k2['saved in the workbook']} as well. Its formula is \`${k2.formula}\`. That is two plus signs, so the extra cent counts twice, and the result is ${k2['with + 0.01']}.
 
@@ -87,19 +101,19 @@ Take K2. The workbook has ${k2['saved in the workbook']}, and the engine gets ${
 
 [The line](${line(C)}), as it is: \`${C.line}\`
 
-${tried('cent', [`Among them: ${names('cent', 0)[0]}.`, '', 'It is not wrong. Both orders give the same number.', `The largest number in the workbook is ${n(sum)}, so a million never comes up.`, 'Nothing in these tests depends on less than a cent.'])}
+${tried('cent', [`Among them: ${names('cent', 0)[0]}.`, '', 'It is not wrong. Both orders give the same number.', 'No plus in these tests comes near a million. The largest result is 1,704.94.', 'No plus in these tests gives anything finer than a cent.'])}
 
 ${red('cent')}
 ${foot('cent', {
     Implemented: `The engine, in [public code](https://github.com/${C.repo}/tree/${C.commit}/engine). No model is involved`, Tested: `${all('cent')} tests. ${cells.length} formulas of one sample workbook, against the values that LibreOffice had saved in it`, Observed: `All ${all('cent')} pass, and ${results.cent.written.measured?.join(' of ')} formulas match, in the ${run('cent')}`, 'Independently reproduced': nobody,
-    'Not established': "That other workbooks work. 14 more formulas depend on today's date and are left out. Each formula starts from the saved values of the cells that it reads, so a chain of errors would not show",
+    'Not established': "That other workbooks work. 14 more formulas depend on today's date and are left out. In this comparison each formula starts from the saved values of the cells that it reads, so a chain of errors would not show. One of the 19 tests does follow such chains. The repository has more tests than these 19, and they were not run here",
   })}`;
 
   const Q = X.quotation;
   out['questions/quotation.md'] = `${head('quotation', 'A reviewer, human or model, says something about a program and quotes the code to prove it. These four quotations are about [one real file](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts).')}
-**Which ones would you accept?** Open them when you have decided. The answers come from [the original check](${line(Q)}), which was given exactly these four.
+**Which ones would you accept?** Open them when you have decided. The answers come from [the original check](${line(Q)}). It was given these quotations and their places. It does not read the claims.
 
-${quotations.map((q, i) => `**${i + 1}. “${q.claim}”**\n\n\`\`\`ts\n${q.quotation}\n\`\`\`\n<sub>cited as ${q.at}</sub>\n\n<details><summary>What did the check say?</summary><br>\n\n**${q.result === 'confirmed' ? 'Kept.' : 'Thrown out.'}** ${['The quotation is there, and it supports the claim.', 'The line has never said this. `approved` was written over `verified`. The claim would have sounded right.', 'These words are in the file, but in line 123 and not near line 20. A quotation has to be where it says it is.', 'The quotation is real. The claim is absurd. This check only asks whether the words are there. Whether they prove anything is a different question, and somebody else has to answer it.'][i]}\n\n[Look at that line](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/${q.at.replace(':', '#L')})\n\n</details>\n`).join('\n')}
+${quotations.map((q, i) => `**${i + 1}. “${q.claim}”**\n\n\`\`\`ts\n${q.quotation}\n\`\`\`\n<sub>cited as ${q.at}</sub>\n\n<details><summary>What did the check say?</summary><br>\n\n**${q.result === 'confirmed' ? 'Kept.' : 'Thrown out.'}** ${['The quotation is there. That it supports the claim is how this page reads it, and not something that the check says.', 'The line has never said this. `approved` was written over `verified`. The claim would have sounded right.', 'These words are in the file, but in line 123 and not near line 20. A quotation has to be where it says it is.', 'The quotation is real. The claim is absurd. This check only asks whether the words are there. Whether they prove anything is a different question, and somebody else has to answer it.'][i]}\n\n[Look at that line](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/${q.at.replace(':', '#L')})\n\n</details>\n`).join('\n')}
 ## Five ways to weaken the check
 
 [The line](${line(Q)}), as it is: \`${Q.line}\`
@@ -121,11 +135,11 @@ This is a recording. A small application was asked to pay invoice 1042, and the 
 sequenceDiagram
 ${order.map((p) => `  ${p === 'ada' ? 'actor' : 'participant'} ${p} as ${who[p]}`).join('\n')}
 ${show(payment.steps.slice(0, payment.before))}
-  Note over ${order[0]},${order.at(-1)}: Nobody knows. The program says so.
+  Note over ${order[0]},${order.at(-1)}: The application does not know, and says so.
 ${show(payment.steps.slice(payment.before))}
 \`\`\`
 
-The money moved ${payment.payments === 1 ? 'once' : `${payment.payments} times`}. The program wrote down that it was about to pay, admitted that it did not know, and asked the service that it had asked before. It never paid again to find out.
+The payment was made ${payment.payments === 1 ? 'once' : `${payment.payments} times`}, by a made-up service. The program wrote down that it was about to pay, admitted that it did not know, and asked the service that it had asked before. It never paid again to find out.
 
 ## Take the caution away
 
@@ -133,7 +147,9 @@ The money moved ${payment.payments === 1 ? 'once' : `${payment.payments} times`}
 
 ${['| Instead | The tests |', '| --- | --- |', ...X.parts.wrong.slice(0, 4).map((w, i) => `| ${w.says} | ${said('parts', i)} of ${all('parts')}. ${names('parts', i)[i === 3 ? 2 : 0]} |`)].join('\n')}
 
-## The same question in somebody else's application
+The last of these is a change to [another line](${f1(/await effect\.begin/)}), the one that makes the note.
+
+## The same question inside other people's applications
 
 [bx](https://github.com/${D.repo}) works inside web applications that it did not write. When one of them answers “saved”, that is not enough: a change counts as checked only after it was read back.
 
@@ -153,6 +169,8 @@ ${foot('done', {
 
   const U = X.unsure;
   out['questions/unsure.md'] = `${head('unsure', 'A model is asked for yes or no. The program reports: yes, 51%. That sounds like a close call. It was something else.')}
+The numbers are an example from a test, and were chosen for it.
+
 ${picture('unsure', 'The program reports yes 51% and no 49%. As shares of everything the model could have said next, yes got 9%, no got 9%, and 82% went to neither of them.', '../')}
 
 Yes and no shared 18% between them. The other 82% went to \`The\`: the model was about to start a sentence. Divide 9 by 18, and it looks like an opinion.
@@ -179,7 +197,7 @@ ${foot('unsure', {
 
   const P = X.provider;
   out['questions/provider.md'] = `${head('provider', 'A program asks for `ref://prod/chat/model` and gets whichever model that is today: provider, name and key. To be fast, it remembers the answer. To be right, it has to know when to forget it.')}
-All of that is one line in [resolver](https://github.com/${P.repo}).
+The decision to use an answer again is one line in [resolver](https://github.com/${P.repo}).
 
 \`\`\`ts
 if (hit                                         // Do I have an answer?
@@ -195,7 +213,7 @@ if (hit                                         // Do I have an answer?
 
 ${tried('provider', ['The program never hears about the new provider.', 'It would find out later, when the answer expires. The test does not wait that long.', 'In these tests the notice always arrives.', 'It is slower, not wrong. No test here counts how often it asks.'])}
 
-Only the five tests about changes were run here. The rest of the repository has more.
+Only the five tests in this file were run here. The repository has more.
 
 ${red('provider')}
 ${foot('provider', {
@@ -227,24 +245,24 @@ curl -sL ${where} | perl -pe 's/counter1/counter2/' | shasum -a 256
 
 ## Two places that compare
 
-**Before it starts.** [portability](https://github.com/${I.repo}) copies the file and its manifest to another folder and runs it there. [The test](${test('identity', 'rust_and_go_examples_build_run_and_persist_state')}) checks that it is still the same application. [Another one](${test('identity', 'tests::manifest_artifact_hash_mismatch_stops_execution')}) swaps the file, and it must not start.
+**Before it starts.** [portability](https://github.com/${I.repo}) copies the file and its manifest to another folder and runs it there. [The test](${test('identity', 'rust_and_go_examples_build_run_and_persist_state')}) checks that it is still the same application. It also [swaps the file](https://github.com/${I.repo}/blob/${I.commit}/crates/app-cli/tests/cross_language.rs#L251-L263), and then it must not start.
 
-**When it arrives.** [distribution-protocol](https://github.com/${R.repo}) gets releases from more than one registry. [Two registries that share nothing](https://github.com/${R.repo}/blob/${R.commit}/packages/conformance/src/federation.test.mjs#L100-L123) have to name the same file, and wrong bytes are refused and not kept.
+**When it arrives.** [distribution-protocol](https://github.com/${R.repo}) gets releases from more than one registry. [Two registries that share nothing](https://github.com/${R.repo}/blob/${R.commit}/packages/conformance/src/federation.test.mjs#L100-L123) have to name the same file. [Wrong bytes](https://github.com/${R.repo}/blob/${R.commit}/packages/conformance/src/acquire-stream.test.mjs#L190) are refused, and not kept.
 
 | Instead of comparing the two | ${I.repo.split('/')[1]} | ${R.repo.split('/')[1]} |
 | --- | --- | --- |
 | Do not compare at all | ${said('identity', 0)} of ${all('identity')} | ${said('carrier', 0)} of ${all('carrier')} |
-| Check only that it looks like a hash | ${said('identity', 2)} of ${all('identity')} | ${said('carrier', 2)} of ${all('carrier')} |
+| Compare only the length | ${said('identity', 2)} of ${all('identity')} | ${said('carrier', 2)} of ${all('carrier')} |
 | **Compare the first 8 of the 64 characters** | **${said('identity', 1)}** | **${said('carrier', 1)}** |
 | Let it through if the size is right | | ${said('carrier', 3)} of ${all('carrier')} |
 | Refuse the right file, accept the wrong one | ${said('identity', 3)} of ${all('identity')} | |
 
-Two separate projects, and the same line gets past both. Eight characters are enough to notice an accident. They are not enough against somebody who looks for a second file with the same beginning, and no test here plays that part.
+Two separate projects, and the same change gets past both. Eight characters are enough to notice an accident. They are not enough against somebody who looks for a second file with the same beginning, and no test here plays that part.
 
 Lines: [portability](${line(I)}), [distribution-protocol](${line(R)}). ${red('carrier')}
 ${foot('identity', {
     Implemented: 'Both comparisons, in the public code linked above', Tested: `${all('identity')} tests in Rust, ${all('carrier')} in JavaScript. Two example programs, in Rust and Go. Two registries in memory, reached over HTTP`, Observed: `All pass: ${run('identity')}`, 'Independently reproduced': `${nobody}. The two commands above are a start`,
-    'Not established': 'That it runs on another kind of machine. It was moved between folders of one Linux computer. That a program is harmless: an identity says which file it is, and not whether to trust it',
+    'Not established': 'That it runs on another kind of machine. It was moved between folders of one Linux computer. That a program is harmless: an identity says which file it is, and not whether to trust it. In portability, the identity of an application also covers its manifest. Only the tests of these two parts were run here, and both repositories have more',
   })}`;
 
   const A = X.parts, f = (re) => `../reproductions/invoices/invoices.mjs#L${app.findIndex((l) => re.test(l)) + 1}`, cell = (v) => (['submitted', 'approved', 'paid'].includes(v) ? '🟩' : v.includes('outcome is unknown') ? '🟧 “outcome unknown”' : `⬜ “${v.replace(/\.$/, '')}”`);
@@ -257,6 +275,8 @@ ${Object.entries(without).filter(([k]) => !k.includes('in its place')).map(([k, 
 
 <sub>🟩 it worked &nbsp; ⬜ it refused, in these words &nbsp; 🟧 it does not know, and says so</sub>
 
+Without the answer to “which payment service?”, a payment still goes through for up to two seconds, if the application has just asked. After that it is refused, as shown.
+
 Nothing was paid without permission or without a record. Without the payment service, everything up to paying goes on.
 
 ## Put something else in its place
@@ -267,13 +287,13 @@ ${Object.entries(without).filter(([k]) => k.includes('in its place')).map(([k, v
 
 The payment service can be another one from one moment to the next. The store can as well, and new invoices work. But invoice 1042 stayed in the old one. Changing the part is easy. Moving what was in it is a job of its own, and this application does not do it.
 
-How it manages: it names [what it needs](${f(/services: { records, payments }/)}), and never who provides it. [A test](${test('parts', 'the service that was asked to pay is the one that is asked again, even after it was replaced').replace(/#L\d+/, '#L48')}) reads the source to make sure.
+How it manages: it names [what it needs](${f(/services: { records, payments }/)}), and never who provides it. [A test](${test('parts', 'the service that was asked to pay is the one that is asked again, even after it was replaced').replace(/#L\d+/, '#L48')}) searches the source for the names of stores, services and models.
 
 ## One change that got past
 
 The smallest amount is a cent: \`${A.wrong[4].find}\`. With \`${A.wrong[4].line}\`, all ${all('parts')} tests still pass, and an invoice for nothing can be approved and paid. The four others are in [It said “saved”. Was it?](done.md#take-the-caution-away)
 ${foot('parts', {
-    Implemented: 'A public reproduction. The operations run on the published AppPort package, the records on FeltDB, and the choice of service comes from a real Resolver server. Permissions are a short list, because AuthBoundry needs a server that is not public', Tested: `${all('parts')} tests`, Observed: `All pass in the ${run('parts')}. The tables above: [recorded answers](../record/without.json)`, 'Independently reproduced': `${nobody}. \`npm ci && npm test\` in [the folder](../reproductions/invoices) is enough`,
+    Implemented: 'A public reproduction. The operations run on the published AppPort package, the records on FeltDB, and the choice of service comes from a real Resolver server. Permissions are a short list. AuthBoundry is not connected here', Tested: `${all('parts')} tests`, Observed: `All pass in the ${run('parts')}. The tables above: [recorded answers](../record/without.json)`, 'Independently reproduced': `${nobody}. \`npm ci && npm test\` in [the folder](../reproductions/invoices) is enough`,
     'Not established': 'That the private products behave like this. A reproduction is not the original. Nothing here shows a write that survives a crash, or two people changing the same invoice',
   })}`;
 
@@ -281,7 +301,7 @@ ${foot('parts', {
     ['Assumption', 'Chromium needs more memory. The record gives no measurement.', 'The decision stands, and costs less than the record says.'],
     ['Fact', '[Obscura 0.2.8 let three kinds of request through](TEST): a stylesheet link, a CSS `@import` and a dynamic `import()`.', 'Then the strongest reason is gone. Obscura is no longer ruled out, and not shown to be safe either. Run the test again.', true],
     ['Fact', 'Obscura has a mode that is made to avoid being detected.', 'The decision stands. This was an extra reason.'],
-    ['Assumption', 'The test page tries every way in which a page can ask for something.', 'This is the weakest point. Then “nothing got out” means by none of the ways that were tried. The design does not lean on that list alone: Chromium also starts without the ability to look up an address.', true],
+    ['Assumption', 'The test page tries every way in which a page can ask for something.', 'This is the weakest point, and the decision needs it. Then “nothing got out” means by none of the ways that were tried. The design does not lean on that list alone: Chromium also starts without the ability to look up an address.', true],
     ['Assumption', 'The full Playwright package downloads browsers when it is installed.', 'The decision about the engine stands. And this one is wrong: the published package 1.63.0 has no such step.'],
     ['Fact', 'In the same test, nothing from Chromium got out.', 'Then the choice has no more evidence than the engine it turned down. Run the test again.', true],
     ['Interpretation', 'A proxy could have closed the three gaps.', 'The decision stands, and gets simpler: there was no second way to use Obscura.'],
@@ -289,7 +309,7 @@ ${foot('parts', {
     ['Interpretation', 'Obscura may draw pages differently from what people see.', 'The decision stands. This was an extra reason.'],
   ];
   out['questions/decision.md'] = `${head('decision', 'A search service had to open web pages in a real browser, and no page may reach the machine’s own network. Four options were on the table. The choice was **Chromium, with every request intercepted**.')}
-These are the reasons. **Pick the one that you trust least.** Then open it and see what happens to the decision if you are right.
+These are the statements behind it. **Pick the one that you trust least.** Then open it and see what happens to the decision if you are right.
 
 ${why.map(([type, text, then]) => `<details><summary><b>${type}.</b> ${text.replace(/\[(.+?)\]\(TEST\)/, '$1').replace(/`(.+?)`/g, (_, c) => `<code>${html(c)}</code>`)}</summary><br>\n\n> ${then}\n\n</details>`).join('\n')}
 
@@ -313,7 +333,9 @@ ${foot('decision', {
 
 # What you can't check
 
-Most of the work is private. These four labels say what you are looking at.
+The products that everything else stands on are private. ${n(uses)} of the ${total} public repositories on [the list](work.md) declare at least one of their published packages. That shows that they are used there. It does not show what is inside them.
+
+Four labels say what you are looking at.
 
 | Label | What it means |
 | --- | --- |
@@ -337,22 +359,22 @@ flowchart LR
   classDef part fill:transparent,stroke:#2da44e,stroke-width:3px
   classDef closed fill:transparent,stroke:#8c959f,stroke-dasharray:4
   class R open
-  class P,F part
-  class I,E,A,K,B closed
+  class P,F,K part
+  class I,E,A,B closed
 \`\`\`
 
-<sub>Filled: public code. Solid border: private, and its published package runs in [a public reproduction](parts.md). Dashed: private, and nothing on these pages runs it.</sub>
+<sub>Filled: public code. Solid border: private source, and its published package runs in one of the experiments. Dashed: private, and nothing on these pages runs it.</sub>
 
 | | What it is for | What you can look at | What is missing |
 | --- | --- | --- | --- |
 | **Resolver** | Which model, key or service a name means now | **Public implementation:** [resolver](https://github.com/rkendel1/resolver) | [The question about it](provider.md) says what is not shown |
-| **FeltDB** | The state that an application depends on | **Public reproduction:** [the published package at work](parts.md) | A write that survives a crash. Two servers that change the same record |
-| **AppPort** | What an application can do, as contracts for people, programs and models | **Public reproduction:** [the published package at work](parts.md) | A run with AuthBoundry behind it |
-| **AuthBoundry** | Who may do what, for whom, under which conditions | **Private implementation.** The [package](https://www.npmjs.com/package/@authboundry/core) is published | One public run with a person, an agent, and a permission that is refused |
-| **AppBoundry** | Checks a finished application, starts it, watches it, stops it | **Redacted evidence:** [one deployment on a local test setup](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#the-deployed-application), with stand-ins for the container and for DNS | A deployment that anyone can repeat |
-| **FeltKit** | Builds applications on the other parts | **Private implementation.** An [application built with it](https://github.com/rkendel1/bx) is public | The tool itself |
-| **Org EVE** | An agent that works across the applications of an organization. It can propose, and not approve. It derives from eve, Vercel's open-source framework | **Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). **Public implementation:** [the test that it cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130), in bx | Runs with other models, and in real use |
-| **Intent** | Turns what somebody wants, once it is allowed, into a controlled operation | **Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/) | Everything |
+| **FeltDB** | The state that an application depends on | **Published package, in a public reproduction:** [at work](parts.md). [npm](https://www.npmjs.com/package/@feltdb/core) | A write that survives a crash. Two servers that change the same record |
+| **AppPort** | What an application can do, as contracts for people, programs and models | **Published package, in a public reproduction:** [at work](parts.md). [npm](https://www.npmjs.com/package/appport) | A run with AuthBoundry behind it |
+| **AuthBoundry** | Who may do what, for whom, under which conditions | **Private implementation.** The [package](https://www.npmjs.com/package/@authboundry/core) is published | A public run in which a working agent asks and AuthBoundry refuses. In the public tests the agent is a scripted stand-in |
+| **AppBoundry** | Checks a finished application, starts it, watches it, stops it | **Redacted evidence:** [one deployment on a local test setup](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#the-deployed-application), with stand-ins for the container and for DNS. The [package](https://www.npmjs.com/package/@appport/appboundry) is published | A deployment that anyone can repeat |
+| **FeltKit** | Builds applications on the other parts | **Private implementation.** The [package](https://www.npmjs.com/package/@feltdb/feltkit) is published, and [bx](done.md), a public application built with it, runs its tests on it | The source of the tool |
+| **Org EVE** | An agent that works across the applications of an organization. In bx it may propose a change, and may not approve one | **Redacted evidence:** [two runs with one small model](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/docs/EVIDENCE.md#org-eve). **Public implementation:** [the test in bx, with a stand-in, that its role cannot approve](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/tests/unit/authority.test.ts#L107-L130) | Runs with other models, and in real use |
+| **Intent** | Turns what somebody wants, once it is allowed, into a controlled operation | **Private implementation.** [Its place on Boundry's map](https://boundry.company/stack/) | The code, and any record of it running |
 
 Boundry's own statement is on [its evidence page](https://boundry.company/stack/evidence/): no capability there should be read as operationally verified.
 
@@ -381,15 +403,15 @@ Boundry's own statement is on [its evidence page](https://boundry.company/stack/
 1. [Fork this repository](${REPO}/fork).
 2. Open **Actions** in your fork, and turn workflows on.
 3. Open a file in \`bench/\`, for example \`calc.ts\`. Click the pencil, change one line, and commit.
-4. The workflow **Bench** puts your file into the repository that it came from, and runs the tests of that repository.
+4. The workflow **Bench** puts your file into a fresh copy of the repository that it came from, and runs the tests named in [experiments.json](../experiments/experiments.json).
 
-Red means that the tests noticed. Green means that your line got past them. If it is wrong and it got past, [say so](${REPO}/issues/new?template=challenge.yml): this page is made for that.
+Red means that the tests noticed, or that it could not be built. The summary says which. Green means that your line got past them. If it is wrong and it got past, [say so](${REPO}/issues/new?template=challenge.yml): this page is made for that.
 
 It runs in your account, and nothing in this repository can be changed that way.
 
 ## Start a run here
 
-Open an issue with the title \`Run experiment 2\`, or use [this form](${REPO}/issues/new?template=run.yml). GitHub runs the experiment and posts the result in the issue. Only the number is read. Each experiment runs at most once an hour, and each person can start three a day.
+Open an issue with the title \`Run experiment 2\`, or use [this form](${REPO}/issues/new?template=run.yml). GitHub runs the experiment and posts the result in the issue. Of what you write, only the number in the title is used. There are limits: about one run an hour for each experiment, three requests a day for each person, and 30 for everyone.
 
 | | Question | Needs | About |
 | --- | --- | --- | --- |
@@ -398,10 +420,10 @@ ${experiments.map((x) => `| ${x.id} | ${x.question} | ${x.needs} | ${x.repo ? `[
 ## Run it on your own machine
 
 \`\`\`bash
-git clone ${REPO} && cd github-cover && node experiments/run.mjs 2
+git clone ${REPO} && cd github-cover && node experiments/run.mjs 2 result.json
 \`\`\`
 
-It fetches the original repository at a fixed commit, runs its tests, and then runs them again for each wrong line. The lines are in [experiments.json](../experiments/experiments.json).
+It fetches the original repository at a fixed commit, runs its tests, and then runs them again for each changed line. The lines are in [experiments.json](../experiments/experiments.json).
 
 ## What the words mean
 
@@ -413,7 +435,7 @@ It fetches the original repository at a fixed commit, runs its tests, and then r
 | **Independently reproduced** | Somebody who has nothing to do with it got the same result |
 | **Not established** | Nothing here shows it |
 
-Every number on these pages is drawn from [the record](../record). A workflow runs all experiments [every week](${REPO}/actions/workflows/record.yml) and redraws the pages.
+The test results come from [the record](../record). A workflow repeats the experiments [every week](${REPO}/actions/workflows/record.yml) and updates them. The other recordings were made once, in December 2026.
 `;
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.replace(/\n{3,}/g, '\n\n')]));
 }

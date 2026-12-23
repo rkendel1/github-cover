@@ -1,10 +1,10 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # Can an application change its AI provider without restarting?
 
 A program asks for `ref://prod/chat/model` and gets whichever model that is today: provider, name and key. To be fast, it remembers the answer. To be right, it has to know when to forget it.
 
-All of that is one line in [resolver](https://github.com/rkendel1/resolver).
+The decision to use an answer again is one line in [resolver](https://github.com/rkendel1/resolver).
 
 ```ts
 if (hit                                         // Do I have an answer?
@@ -25,7 +25,7 @@ if (hit                                         // Do I have an answer?
 | Never let an answer expire. Wait for a notice.<br><code>if (hit &amp;&amp; !hit.invalid) return hit.result;</code> | **Got past all 5.** In these tests the notice always arrives. |
 | Remember nothing, and ask every time.<br><code>if (hit &amp;&amp; false) return hit.result;</code> | **Got past all 5.** It is slower, not wrong. No test here counts how often it asks. |
 
-Only the five tests about changes were run here. The rest of the repository has more.
+Only the five tests in this file were run here. The repository has more.
 
 ## What this shows, and what it does not
 

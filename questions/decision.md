@@ -1,10 +1,10 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # Which reason could be wrong without changing the decision?
 
 A search service had to open web pages in a real browser, and no page may reach the machine’s own network. Four options were on the table. The choice was **Chromium, with every request intercepted**.
 
-These are the reasons. **Pick the one that you trust least.** Then open it and see what happens to the decision if you are right.
+These are the statements behind it. **Pick the one that you trust least.** Then open it and see what happens to the decision if you are right.
 
 <details><summary><b>Assumption.</b> Chromium needs more memory. The record gives no measurement.</summary><br>
 
@@ -23,7 +23,7 @@ These are the reasons. **Pick the one that you trust least.** Then open it and s
 </details>
 <details><summary><b>Assumption.</b> The test page tries every way in which a page can ask for something.</summary><br>
 
-> This is the weakest point. Then “nothing got out” means by none of the ways that were tried. The design does not lean on that list alone: Chromium also starts without the ability to look up an address.
+> This is the weakest point, and the decision needs it. Then “nothing got out” means by none of the ways that were tried. The design does not lean on that list alone: Chromium also starts without the ability to look up an address.
 
 </details>
 <details><summary><b>Assumption.</b> The full Playwright package downloads browsers when it is installed.</summary><br>

@@ -1,12 +1,12 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # Can a made-up quotation pass as evidence?
 
 A reviewer, human or model, says something about a program and quotes the code to prove it. These four quotations are about [one real file](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts).
 
-**Which ones would you accept?** Open them when you have decided. The answers come from [the original check](https://github.com/rkendel1/boundry-review/blob/69da2d85f96199808243d30b8bfef9fcd3d7465d/src/boundry_review/assessment.py#L114), which was given exactly these four.
+**Which ones would you accept?** Open them when you have decided. The answers come from [the original check](https://github.com/rkendel1/boundry-review/blob/69da2d85f96199808243d30b8bfef9fcd3d7465d/src/boundry_review/assessment.py#L114). It was given these quotations and their places. It does not read the claims.
 
-**1. “A run counts as checked only after its effect was read back.”**
+**1. “A change counts as checked only after it was read back.”**
 
 ```ts
 const checked = r.effect === "read" || a.verified === true;
@@ -15,7 +15,7 @@ const checked = r.effect === "read" || a.verified === true;
 
 <details><summary>What did the check say?</summary><br>
 
-**Kept.** The quotation is there, and it supports the claim.
+**Kept.** The quotation is there. That it supports the claim is how this page reads it, and not something that the check says.
 
 [Look at that line](https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts#L128)
 
@@ -78,7 +78,7 @@ if (outcome === "succeeded") {
 | Ignore capital letters.<br><code>if ne.lower() not in _norm(region).lower():</code> | **Got past all 195.** A quotation in the wrong case would be kept. |
 | Check only the first 12 characters.<br><code>if ne[:12] not in _norm(region):</code> | **Got past all 195.** The rest of the quotation could say anything. |
 
-It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/f0aec1d33fa1a8bd41ddff3b5a035d7d3b9582b6), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430705865) that turned red.
+One of these is public as [a commit](https://github.com/rkendel1/github-cover/commit/f0aec1d33fa1a8bd41ddff3b5a035d7d3b9582b6). [Its run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430705865) turned red.
 
 ## What this shows, and what it does not
 

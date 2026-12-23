@@ -1,4 +1,4 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # It said “saved”. Was it?
 
@@ -27,7 +27,7 @@ sequenceDiagram
   service--xapp: no answer
   app--xlog: outcome: unknown
   app--xada: outcome unknown, Service One did not answer
-  Note over ada,log: Nobody knows. The program says so.
+  Note over ada,log: The application does not know, and says so.
   ada->>app: settle 1042
   app->>authority: may ada settle?
   authority->>app: yes
@@ -38,7 +38,7 @@ sequenceDiagram
   app->>ada: paid
 ```
 
-The money moved once. The program wrote down that it was about to pay, admitted that it did not know, and asked the service that it had asked before. It never paid again to find out.
+The payment was made once, by a made-up service. The program wrote down that it was about to pay, admitted that it did not know, and asked the service that it had asked before. It never paid again to find out.
 
 ## Take the caution away
 
@@ -51,7 +51,9 @@ The money moved once. The program wrote down that it was about to pay, admitted 
 | Ask the service that is in charge now, and not the one that was asked to pay. | Caught by 1 of 14. [the service that was asked to pay is the one that is asked again, even after it was replaced](../reproductions/invoices/invoices.test.mjs#L36) |
 | Do not write down that a payment is about to happen. | Caught by 5 of 14. [a payment that ends in silence is recorded as unknown, looked up, and never made twice](../reproductions/invoices/invoices.test.mjs#L22) |
 
-## The same question in somebody else's application
+The last of these is a change to [another line](../reproductions/invoices/invoices.mjs#L36), the one that makes the note.
+
+## The same question inside other people's applications
 
 [bx](https://github.com/rkendel1/bx) works inside web applications that it did not write. When one of them answers “saved”, that is not enough: a change counts as checked only after it was read back.
 
@@ -68,7 +70,7 @@ There are three answers here as well: it was read back, it was not, and nobody s
 | Take silence as a yes.<br><code>const checked = r.effect === "read" &#124;&#124; a.verified !== false;</code> | **Got past all 21.** In every test that finishes a change, somebody says yes or no. Silence is never tried. |
 | Ask for a read-back even after reading.<br><code>const checked = a.verified === true;</code> | Caught by 7. Then reading would need a second reading. |
 
-It was also done for real, once: [the changed line](https://github.com/rkendel1/github-cover/commit/7eb500c7e87b24591abc8248436f833ae943f31c), and [the run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430717667) that turned red.
+One of these is public as [a commit](https://github.com/rkendel1/github-cover/commit/7eb500c7e87b24591abc8248436f833ae943f31c). [Its run on GitHub](https://github.com/rkendel1/github-cover/actions/runs/51430717667) turned red.
 
 ## What this shows, and what it does not
 

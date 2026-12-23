@@ -1,8 +1,10 @@
-[← All questions](../README.md#eight-questions)
+[← All questions](../README.md#cross-examine-me)
 
 # 51% of what?
 
 A model is asked for yes or no. The program reports: yes, 51%. That sounds like a close call. It was something else.
+
+The numbers are an example from a test, and were chosen for it.
 
 <picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="../assets/unsure-dark-narrow.svg"><source media="(max-width: 640px)" srcset="../assets/unsure-light-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="../assets/unsure-dark-wide.svg"><img src="../assets/unsure-light-wide.svg" width="100%" alt="The program reports yes 51% and no 49%. As shares of everything the model could have said next, yes got 9%, no got 9%, and 82% went to neither of them."></picture>
 

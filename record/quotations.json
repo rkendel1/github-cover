@@ -2,7 +2,7 @@
  "subject": "https://github.com/rkendel1/bx/blob/852ff5a1e7245cac0b1d73322971e348da2362d0/feltkit/runs.ts",
  "quotations": [
   {
-   "claim": "A run counts as checked only after its effect was read back.",
+   "claim": "A change counts as checked only after it was read back.",
    "at": "feltkit/runs.ts:128",
    "quotation": "const checked = r.effect === \"read\" || a.verified === true;",
    "result": "confirmed"
